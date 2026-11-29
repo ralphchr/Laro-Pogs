@@ -178,6 +178,15 @@ static func store_sign() -> ImageTexture:
 	return _finish(image)
 
 
+## A hand-painted direction board for the way out of an area. 48x16.
+static func direction_sign(text: String) -> ImageTexture:
+	var image := _blank(48, 16)
+	image.fill(CREAM)
+	_rect(image, Rect2i(1, 1, 46, 14), BLUE)
+	PixelFont.draw_centered(image, text, 5, Color.WHITE)
+	return _finish(image)
+
+
 ## Poster for an invented soft drink. 32x32.
 static func soda_poster() -> ImageTexture:
 	var image := _poster(YELLOW, BLUE)
