@@ -261,6 +261,64 @@ static func piko_grid() -> ImageTexture:
 	return _finish(image)
 
 
+## Lupa: the school yard's dry, trampled earth. Paler than the street's verge, with cracks and pebbles.
+static func lupa() -> ImageTexture:
+	var image := _speckled(Color("9c7c5a"), 0.06, 141)
+	_scatter(image, SOIL.lightened(0.35), 8, 142)
+	_scatter(image, SOIL.darkened(0.3), 9, 143)
+	var rng := _rng(144)
+	for crack: int in 3:
+		var at := Vector2i(rng.randi_range(1, 10), rng.randi_range(1, 13))
+		for step: int in rng.randi_range(2, 4):
+			image.set_pixelv(at + Vector2i(step, step % 2), SOIL.darkened(0.4))
+	return _finish(image)
+
+
+## Jalousie window: slanted glass louvres in a painted frame. 16x16.
+static func jalousie_window() -> ImageTexture:
+	var image := _blank(TILE, TILE)
+	var glass := Color("a8c8c0")
+	for slat: int in 5:
+		var top := 1 + slat * 3
+		_rect(image, Rect2i(1, top, 14, 1), glass.lightened(0.35))
+		_rect(image, Rect2i(1, top + 1, 14, 1), glass)
+		_rect(image, Rect2i(1, top + 2, 14, 1), glass.darkened(0.35))
+	_frame(image, Rect2i(0, 0, TILE, TILE), GREEN.darkened(0.2))
+	_rect(image, Rect2i(7, 1, 2, 14), GREEN.darkened(0.2))
+	return _finish(image)
+
+
+## The national flag: blue over red, a white triangle at the hoist with a sun and three stars. 24x12.
+static func flag() -> ImageTexture:
+	var image := _blank(24, 12)
+	_rect(image, Rect2i(0, 0, 24, 6), BLUE)
+	_rect(image, Rect2i(0, 6, 24, 6), RED)
+	for column: int in 10:
+		var half := 6 - int(column * 0.6)
+		_rect(image, Rect2i(column, 6 - half, 1, half * 2), Color.WHITE)
+	for star: Vector2i in [Vector2i(1, 2), Vector2i(1, 9), Vector2i(7, 5), Vector2i(3, 5), Vector2i(3, 6)]:
+		image.set_pixelv(star, YELLOW)
+	return _finish(image)
+
+
+## Chalk doodles on the ground: a tic-tac-toe game in progress and a sun. 48x24.
+static func chalk_doodles() -> ImageTexture:
+	var image := _blank(48, 24)
+	for line: int in [6, 12]:
+		_rect(image, Rect2i(1, line, 17, 1), CHALK)
+		_rect(image, Rect2i(line, 1, 1, 17), CHALK)
+	for cross: Vector2i in [Vector2i(2, 2), Vector2i(8, 8), Vector2i(14, 2)]:
+		for step: int in 3:
+			image.set_pixelv(cross + Vector2i(step, step), CHALK)
+			image.set_pixelv(cross + Vector2i(2 - step, step), CHALK)
+	for ring: Vector2i in [Vector2i(8, 2), Vector2i(2, 14)]:
+		_frame(image, Rect2i(ring, Vector2i(3, 3)), CHALK)
+	_frame(image, Rect2i(30, 6, 7, 7), CHALK)
+	for ray: Vector2i in [Vector2i(33, 3), Vector2i(33, 15), Vector2i(27, 9), Vector2i(39, 9)]:
+		image.set_pixelv(ray, CHALK)
+	return _finish(image)
+
+
 ## Dense leaves for trees and bushes.
 static func leaves() -> ImageTexture:
 	var image := _speckled(LEAF.darkened(0.15), 0.1, 111)
