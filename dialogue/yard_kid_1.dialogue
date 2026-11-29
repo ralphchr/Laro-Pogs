@@ -1,0 +1,14 @@
+~ start
+if GameState.has_flag("beat_rival_3")
+	Dodong: Tinalo mo si Maricel?! Isusulat ka na niya sa notebook niya, panalo pa!
+else
+	Dodong: Uy, bago! Kay Maricel ka ba? 'Wag kang lalapit sa kanya nang walang bilang.
+	Dodong: Lahat ng tira niya, nakatala. Nakakatakot, 'di ba?
+Dodong: Ako, wala akong notebook. Malaki lang ang taya, tapos bahala na!
+- Sige, taya tayo!
+	Dodong: Yan! Walang atrasan, ha!
+	do SceneFlow.request_match("yard_kid_1")
+	=> END
+- Hindi muna.
+	Dodong: Duwag... biro lang! Dito lang ako, balikan mo ko mamaya.
+	=> END
