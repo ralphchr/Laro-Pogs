@@ -73,6 +73,8 @@ func _show_opponent_menu(title: String) -> void:
 	_menu_title.text = title
 	for child: Node in _menu_box.get_children():
 		if child != _menu_title:
+			# Out of the box at once, so child 1 below is a new button, not one waiting to be freed.
+			_menu_box.remove_child(child)
 			child.queue_free()
 	for template: OpponentTemplate in _opponents:
 		var button := Button.new()
