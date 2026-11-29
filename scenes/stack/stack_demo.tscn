@@ -12,8 +12,8 @@ script = ExtResource("1")
 [node name="Hint" type="Label" parent="."]
 offset_left = 16.0
 offset_top = 12.0
-offset_right = 416.0
+offset_right = 900.0
 offset_bottom = 35.0
-text = "Space: slam    F1: tuning panel"
+text = "Space: slam    M: you miss (opponent gets stack)    O: they miss (you get it)    F1: tuning panel"
 
 [node name="TuningPanel" parent="." instance=ExtResource("3")]
