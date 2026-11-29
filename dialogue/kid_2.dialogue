@@ -1,0 +1,14 @@
+~ start
+if GameState.has_flag("beat_rival_1")
+	Boyet: Grabe, tinalo mo si Jun-Jun. Buong hapon siyang tahimik.
+else
+	Boyet: Barkada ko si Jun-Jun. Malupit 'yun, lalo na sa dalawang tira.
+	Boyet: Gusto mong lumaban sa kanya? Mag-warm up ka muna sa'kin.
+Boyet: Ano, isang laro?
+- Game.
+	Boyet: Ayos. Chill lang tayo. Pero akin ang mapapanalunan ko, ha.
+	do SceneFlow.request_match("kid_2")
+	=> END
+- Pass muna.
+	Boyet: Sige lang. 'Di naman aalis ang semento.
+	=> END

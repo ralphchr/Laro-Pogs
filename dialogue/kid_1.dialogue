@@ -1,0 +1,14 @@
+~ start
+if GameState.has_flag("beat_rival_1")
+	Neneng: Totoo ba?! Tinalo mo si Jun-Jun? Ang galing mo!
+else
+	Neneng: Hi! May pogs ka rin? Yung sa'kin, may kumikinang!
+	Neneng: Ingat ka kay Jun-Jun, ha. Wala pang nananalo sa kanya.
+Neneng: Laro tayo! Konti lang muna, ha?
+- Sige, game!
+	Neneng: Yehey! Walang iyakan pag natalo, ha.
+	do SceneFlow.request_match("kid_1")
+	=> END
+- Mamaya na lang.
+	Neneng: Sige. Dito lang ako. Bawal ako lumayo, sabi ni Mama.
+	=> END

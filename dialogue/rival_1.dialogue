@@ -1,0 +1,19 @@
+~ start
+if GameState.has_flag("beat_rival_1")
+	Jun-Jun: O, si {{GameState.player_name}}. Yung naka-tsamba sa'kin.
+	Jun-Jun: Pawis lang kamay ko nu'n, ha. Bawi ako ngayon!
+	Jun-Jun: Dalawang tira pa rin, sa semento. Walang nagbago.
+else
+	Jun-Jun: Uy, bagong kalaban. Ikaw si {{GameState.player_name}}, 'di ba?
+	Jun-Jun: Ako ang hari ng kalyeng 'to. Wala pang tumatalo sa'kin.
+	Jun-Jun: May rule ako dito. Dalawang tira.
+	Jun-Jun: Kada turn, dalawang beses kang titira bago lumipat. Pati ako.
+	Jun-Jun: Semento pa 'to. Walang daya, walang palusot.
+Jun-Jun: Ano, laban ka? For keeps!
+- Game. Laban!
+	Jun-Jun: Walang bawian, ha. Pag nakuha ko, akin na.
+	do SceneFlow.request_match("rival_1")
+	=> END
+- Saka na muna.
+	Jun-Jun: Takot ka lang! Sige, mag-practice ka muna.
+	=> END

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://die5qft538wr4"
+path="res://.godot/imported/mang_celso.dialogue-29807cdc5037b1bc53f1a81948914759.tres"
+
+[deps]
+
+source_file="res://dialogue/mang_celso.dialogue"
+dest_files=["res://.godot/imported/mang_celso.dialogue-29807cdc5037b1bc53f1a81948914759.tres"]
+
+[params]
+
+defaults=true

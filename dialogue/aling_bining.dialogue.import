@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://csricpukuq1ty"
+path="res://.godot/imported/aling_bining.dialogue-d9169001d6cf5a15d2286439455b5b1f.tres"
+
+[deps]
+
+source_file="res://dialogue/aling_bining.dialogue"
+dest_files=["res://.godot/imported/aling_bining.dialogue-d9169001d6cf5a15d2286439455b5b1f.tres"]
+
+[params]
+
+defaults=true

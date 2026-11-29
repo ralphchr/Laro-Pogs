@@ -1,0 +1,8 @@
+~ start
+Mang Celso: Bote, dyaryo! Bote, dyaryooo!
+Mang Celso: O, {{GameState.player_name}}. May kalakal ka ba para sa'kin?
+Mang Celso: Daming nakakalat sa kalyeng 'to. Bote, tansan, lumang dyaryo.
+Mang Celso: Silip-silipin mo sa tabi-tabi. Sayang naman.
+Mang Celso: Dalhin mo rito, papalitan ko ng pogs.
+do SceneFlow.open_screen("magbobote")
+=> END

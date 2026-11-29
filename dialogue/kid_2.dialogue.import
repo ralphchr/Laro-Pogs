@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bpejli3ekvq5i"
+path="res://.godot/imported/kid_2.dialogue-28a2b4aec283d8a8695b65b5f1a90d44.tres"
+
+[deps]
+
+source_file="res://dialogue/kid_2.dialogue"
+dest_files=["res://.godot/imported/kid_2.dialogue-28a2b4aec283d8a8695b65b5f1a90d44.tres"]
+
+[params]
+
+defaults=true

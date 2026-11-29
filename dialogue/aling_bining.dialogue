@@ -1,0 +1,7 @@
+~ start
+Aling Bining: O, {{GameState.player_name}}! Ang aga mo, ah. Kumain ka na ba?
+Aling Bining: May bagong dating na blind pack. Sarado pa, kaya sorpresa.
+Aling Bining: Minsan may rare sa loob niyan. 'Yung kumikinang pa!
+Aling Bining: Pogs ang bayad, ha. At bawal ang utang!
+do SceneFlow.open_screen("sari_sari")
+=> END
