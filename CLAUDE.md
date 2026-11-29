@@ -30,7 +30,7 @@ Tests extend `TestCase` and use `check()` / `check_eq()`. New logic needs tests 
 | `scripts/flow/`, `scenes/flow/`, `tests/test_flow*.gd` | `feat/flow-world` | `SceneFlow`, and the street with its residents, menus and HUD. |
 | `scripts/title/`, `scenes/title/`, `tests/test_title*.gd` | `feat/title` | Title screen: new game and continue. |
 | `scripts/match/`, `scenes/match/`, `tests/test_match*.gd` | `feat/match-story` | The match scene, played against an NPC from the street. |
-| `scripts/ui/`, `scenes/ui/`, `scripts/stack/`, `scenes/stack/` | integration | Phase-1 match widgets (finished). |
+| `scripts/ui/`, `scenes/ui/`, `scripts/stack/`, `scenes/stack/`, `scenes/match/`, `tests/test_match_style*.gd` | `feat/match-style` | Make the match look like the street (theme, backdrop). Small wiring edits in `scripts/match/match_controller.gd` only. Brief: `docs/tasks/int-match-style.md`. |
 | `project.godot`, `tests/test_skeleton.gd` | integration | Project settings and contract tests. |
 | `docs/GDD.md` | the owner (Ralph) | Never edit. |
 
