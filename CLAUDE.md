@@ -34,12 +34,12 @@ Tests extend `TestCase` and use `check()` / `check_eq()`. New logic needs tests 
 | `project.godot`, `tests/test_skeleton.gd` | integration | Project settings and contract tests. |
 | `docs/GDD.md` | the owner (Ralph) | Never edit. |
 
-**Phase 3, wave 1 owners (these override the rows above for the files named):**
+**Phase 3, wave 2 owners (these override the rows above for the files named):**
 | Branch | Owns | Brief |
 |---|---|---|
-| `feat/house-rules` | `scripts/rules/`, `scripts/match/`, `scenes/match/`, `scripts/ui/`, `scenes/ui/`, `tests/test_rules*.gd`, `tests/test_match*.gd`, `tests/test_ui*.gd` | `docs/tasks/phase3-house-rules.md` |
-| `feat/areas` | `scripts/flow/`, `scenes/flow/`, `scripts/overworld/`, `scenes/overworld/`, `scenes/areas/`, `scripts/art/`, `data/areas/`, `tests/test_areas*.gd`, `tests/test_flow*.gd`, `tests/test_overworld*.gd` | `docs/tasks/phase3-areas.md` |
-| `feat/tournament` | `scripts/state/tournament.gd`, `scripts/rules/bracket.gd`, `tests/test_tournament*.gd`, small additive edits to `scripts/state/game_state.gd` | `docs/tasks/phase3-tournament.md` |
+| `feat/pog-catalogue` | `scripts/state/pog_catalogue.gd`, `scripts/state/album_sets.gd`, `scripts/screens/bag_screen.gd`, `scenes/screens/bag_screen.tscn`, `tests/test_catalogue*.gd`, `tests/test_album*.gd`, small additive edits to `scripts/state/game_state.gd` | `docs/tasks/phase3-pog-catalogue.md` |
+| `feat/rival-2` | `data/npcs/`, `data/opponents/`, `dialogue/`, `scripts/npc/`, `scenes/npc/`, `scenes/areas/court.tscn`, `scripts/overworld/court*.gd`, `scripts/flow/scene_flow.gd`, `tests/test_npc*.gd`, `tests/test_rival2*.gd`, small additive edit to `scripts/state/game_state.gd` (`current_area`) | `docs/tasks/phase3-rival-2.md` |
+| `feat/school-yard` | `scenes/areas/school_yard.tscn`, `scripts/overworld/school_yard*.gd`, `data/areas/school_yard.tres`, `scenes/overworld/street.tscn`, `scripts/overworld/street*.gd`, `scripts/art/pixel_textures.gd` (new textures only), `data/npcs/rival_3.tres`, `data/npcs/yard_kid_*.tres`, `data/opponents/rival_3.tres`, `data/opponents/yard_*.tres`, `dialogue/rival_3.dialogue`, `dialogue/yard_kid_*.dialogue`, `tests/test_school_yard*.gd` | `docs/tasks/phase3-school-yard.md` |
 
 **Only edit files your branch owns.** If you need a contract in `scripts/core/` changed, don't change it. Write what you need and why under **"Contract change needed"** in your PR description, and work around it in your own files.
 
