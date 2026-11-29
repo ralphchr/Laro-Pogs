@@ -1,0 +1,20 @@
+~ start
+if GameState.has_flag("beat_rival_4")
+	Biboy: O, {{GameState.player_name}}. Nilagyan ko ng bagong pako 'yung mesa mula nung tinalo mo 'ko.
+	Biboy: Hindi naman mesa ang may sala. Tiningnan ko lang, para sigurado.
+	Biboy: Ganun pa rin dito. Ikaw ang pipili ng ibabaw.
+else
+	Biboy: Sandali lang, isisingit ko lang 'tong karton sa paa ng mesa... Ayan. Pantay na.
+	Biboy: Ako si Biboy. Ako gumawa nitong mesa, galing sa tira-tirang plywood.
+	Biboy: Dito sa mesa ko, ikaw ang mag-aayos. Bago tayo magsimula, pipiliin mo kung aling pog mo ang nasa ibabaw.
+	Biboy: Walang balasa. Nasa taas lahat ng taya mo, nasa ilalim ang akin.
+	Biboy: 'Yung pinakataas, 'yun ang pinakamadaling bumaliktad. Kaya 'wag mong ipatong doon 'yung ayaw mong mawala.
+	Biboy: Matalbog din ang plywood. Mas madaling tumihaya ang pogs, sa'yo man o sa'kin.
+Biboy: Tatlo hanggang anim ang taya ko. Laro tayo?
+- Game. Aayusin ko na.
+	Biboy: Sige. Dahan-dahan sa pagpatong, ikaw rin ang makikinabang.
+	do SceneFlow.request_match("rival_4")
+	=> END
+- Saka na muna.
+	Biboy: Walang problema. May aayusin pa naman akong bangko rito.
+	=> END
