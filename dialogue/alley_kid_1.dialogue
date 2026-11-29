@@ -1,0 +1,14 @@
+~ start
+if GameState.has_flag("beat_rival_4")
+	Pia: Natalo mo si Kuya Biboy? Ayun, pinapakinis niya ulit 'yung mesa.
+else
+	Pia: Shh, tulog 'yung pusa doon sa dulo, sa may kahon. Dahan-dahan lang.
+	Pia: Si Kuya Biboy 'yung nasa mesa. Siya rin nag-ayos ng bangko namin.
+Pia: Nag-aaral pa lang ako mag-pogs. Gusto mo akong kalaban?
+- Sige, laro tayo.
+	Pia: Yay! Konti lang ang taya ko, ha.
+	do SceneFlow.request_match("alley_kid_1")
+	=> END
+- Mamaya na lang.
+	Pia: Okay. Hahanapin ko muna 'yung isa pang pusa.
+	=> END
