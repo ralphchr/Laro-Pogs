@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hand_picker.tscn" id="4_hand"]
 [ext_resource type="PackedScene" path="res://scenes/ui/slam_input.tscn" id="5_slam"]
 [ext_resource type="PackedScene" path="res://scenes/stack/tuning_panel.tscn" id="6_tuning"]
+[ext_resource type="Theme" path="res://scenes/screens/screens_theme.tres" id="7_street"]
+[ext_resource type="Theme" path="res://scenes/ui/match_theme.tres" id="8_match"]
 
 [node name="Match" type="Node"]
 script = ExtResource("1_ctrl")
@@ -15,6 +17,8 @@ script = ExtResource("1_ctrl")
 [node name="UI" type="CanvasLayer" parent="."]
 
 [node name="Hud" type="Label" parent="UI"]
+theme = ExtResource("8_match")
+theme_type_variation = &"HudLabel"
 offset_left = 16.0
 offset_top = 12.0
 offset_right = 700.0
@@ -26,15 +30,19 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("7_street")
 
 [node name="Panel" type="PanelContainer" parent="UI/Menu"]
 layout_mode = 2
 
 [node name="Box" type="VBoxContainer" parent="UI/Menu/Panel"]
+custom_minimum_size = Vector2(480, 0)
 layout_mode = 2
+theme_override_constants/separation = 12
 
 [node name="Title" type="Label" parent="UI/Menu/Panel/Box"]
 layout_mode = 2
+autowrap_mode = 3
 horizontal_alignment = 1
 
 [node name="StakePicker" parent="UI" instance=ExtResource("3_stake")]
