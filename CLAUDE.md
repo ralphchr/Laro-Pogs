@@ -2,7 +2,7 @@
 
 ## Read first
 - **[docs/GDD.md](docs/GDD.md) is the law.** Build only what it describes. Its §11 cut list is forbidden: never add those features, not even "for later".
-- Current phase: **2 — vertical slice** (GDD §10): the street area, rival 1 (Jun-Jun), the sari-sari store, the magbobote, real art and post-processing. Do **not** build other areas, rivals 2–6, the tournament, album sets, pog face art or audio yet.
+- Current phase: **3 — content** (GDD §10). The plan and what needs the owner's approval are in [docs/PHASE3.md](docs/PHASE3.md). Build only the wave that file says is current. Rivals 2–6, areas and pog designs beyond what a brief names wait for the owner's approval of the content proposal. Pog face art and audio are still later.
 - Your task brief, if you were given one, is in [docs/tasks/](docs/tasks/). It names the files you own.
 - **Coordinating session** (not a branch agent)? Start with [docs/HANDOFF.md](docs/HANDOFF.md) and keep its Status section current: the owner switches Claude accounts often.
 
@@ -33,6 +33,13 @@ Tests extend `TestCase` and use `check()` / `check_eq()`. New logic needs tests 
 | `scripts/ui/`, `scenes/ui/`, `scripts/stack/`, `scenes/stack/`, `scenes/match/`, `tests/test_match_style*.gd` | `feat/match-style` | Make the match look like the street (theme, backdrop). Small wiring edits in `scripts/match/match_controller.gd` only. Brief: `docs/tasks/int-match-style.md`. |
 | `project.godot`, `tests/test_skeleton.gd` | integration | Project settings and contract tests. |
 | `docs/GDD.md` | the owner (Ralph) | Never edit. |
+
+**Phase 3, wave 1 owners (these override the rows above for the files named):**
+| Branch | Owns | Brief |
+|---|---|---|
+| `feat/house-rules` | `scripts/rules/`, `scripts/match/`, `scenes/match/`, `scripts/ui/`, `scenes/ui/`, `tests/test_rules*.gd`, `tests/test_match*.gd`, `tests/test_ui*.gd` | `docs/tasks/phase3-house-rules.md` |
+| `feat/areas` | `scripts/flow/`, `scenes/flow/`, `scripts/overworld/`, `scenes/overworld/`, `scenes/areas/`, `scripts/art/`, `data/areas/`, `tests/test_areas*.gd`, `tests/test_flow*.gd`, `tests/test_overworld*.gd` | `docs/tasks/phase3-areas.md` |
+| `feat/tournament` | `scripts/state/tournament.gd`, `scripts/rules/bracket.gd`, `tests/test_tournament*.gd`, small additive edits to `scripts/state/game_state.gd` | `docs/tasks/phase3-tournament.md` |
 
 **Only edit files your branch owns.** If you need a contract in `scripts/core/` changed, don't change it. Write what you need and why under **"Contract change needed"** in your PR description, and work around it in your own files.
 
