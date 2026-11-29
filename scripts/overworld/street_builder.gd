@@ -41,7 +41,7 @@ func build() -> void:
 	_back_wall()
 	_house(10.2, 4.4, _wood, _rusty, -0.9)
 	_house(15.8, 4.8, _painted(Color("d89aa0")), BlockKit.tiled(PixelTextures.yero_fresh(), Color(0.6, 0.85, 0.7)), 0.3)
-	_basketball(2.5)
+	BlockKit.hoop(_root, Vector3(2.5, 0.0, -3.85))
 	_poso(Vector3(7.0, 0.0, -3.0))
 	_jeepney(Vector3(15.4, 0.0, -1.75))
 	_kariton(Vector3(11.2, 0.0, 2.1))
@@ -138,22 +138,6 @@ func _back_wall() -> void:
 	var places: Array[float] = [-2.5, -0.4, 4.4]
 	for index: int in posters.size():
 		BlockKit.quad(_root, Vector2(1.7, 1.9), Vector3(places[index], 1.02, -4.46), BlockKit.picture(posters[index]))
-
-
-## The ring nailed to a post, with its backboard.
-func _basketball(x: float) -> void:
-	var rim := BlockKit.flat(Color("e86a28"))
-	var paint := BlockKit.flat(PixelTextures.RED)
-	BlockKit.box(_root, Vector3(0.24, 3.4, 0.24), Vector3(x, 1.7, -3.85), _dark_wood)
-	BlockKit.box(_root, Vector3(1.4, 0.95, 0.08), Vector3(x, 3.0, -3.68), BlockKit.tiled(PixelTextures.painted_wall(PixelTextures.CREAM)))
-	for edge: float in [-1.0, 1.0]:
-		BlockKit.box(_root, Vector3(0.6, 0.06, 0.02), Vector3(x, 2.93 + edge * 0.2, -3.63), paint)
-		BlockKit.box(_root, Vector3(0.06, 0.44, 0.02), Vector3(x + edge * 0.28, 2.93, -3.63), paint)
-	BlockKit.ring(_root, 0.24, 0.3, Vector3(x, 2.68, -3.32), rim)
-	for strand: int in 8:
-		var offset := Vector2.from_angle(TAU * strand / 8.0) * 0.22
-		BlockKit.box(_root, Vector3(0.025, 0.36, 0.025), Vector3(x + offset.x, 2.5, -3.32 + offset.y), BlockKit.flat(PixelTextures.CHALK))
-	BlockKit.solid(_root, Vector3(0.3, 3.0, 0.3), Vector3(x, 1.5, -3.85))
 
 
 ## The hand water pump on its concrete slab.

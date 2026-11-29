@@ -91,6 +91,24 @@ static func solid(parent: Node3D, size: Vector3, center: Vector3) -> StaticBody3
 	return body
 
 
+## A basketball ring nailed to a post standing at `post_at`, its backboard toward the back wall (-z).
+static func hoop(parent: Node3D, post_at: Vector3) -> void:
+	var rim := flat(Color("e86a28"))
+	var paint := flat(PixelTextures.RED)
+	var x := post_at.x
+	var z := post_at.z
+	box(parent, Vector3(0.24, 3.4, 0.24), Vector3(x, 1.7, z), tiled(PixelTextures.wood_planks(), Color(0.65, 0.55, 0.5)))
+	box(parent, Vector3(1.4, 0.95, 0.08), Vector3(x, 3.0, z + 0.17), tiled(PixelTextures.painted_wall(PixelTextures.CREAM)))
+	for edge: float in [-1.0, 1.0]:
+		box(parent, Vector3(0.6, 0.06, 0.02), Vector3(x, 2.93 + edge * 0.2, z + 0.22), paint)
+		box(parent, Vector3(0.06, 0.44, 0.02), Vector3(x + edge * 0.28, 2.93, z + 0.22), paint)
+	ring(parent, 0.24, 0.3, Vector3(x, 2.68, z + 0.53), rim)
+	for strand: int in 8:
+		var offset := Vector2.from_angle(TAU * strand / 8.0) * 0.22
+		box(parent, Vector3(0.025, 0.36, 0.025), Vector3(x + offset.x, 2.5, z + 0.53 + offset.y), flat(PixelTextures.CHALK))
+	solid(parent, Vector3(0.3, 3.0, 0.3), Vector3(x, 1.5, z))
+
+
 ## Sets a sprite up as a pixel-art cut-out standing on its parent's origin. It faces the camera
 ## squarely, so its pixels never skew, and is raised so its bottom edge lines up with the ground
 ## while its top leans back only half a height into whatever is behind.
