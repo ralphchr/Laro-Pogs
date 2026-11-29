@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="OpponentTemplate" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/opponent_template.gd" id="1_opponent"]
+[ext_resource type="Script" path="res://scripts/core/slammer_data.gd" id="2_slammer"]
+
+[sub_resource type="Resource" id="Resource_slammer"]
+script = ExtResource("2_slammer")
+id = &"rina_pamato"
+display_name = "Pamato ni Rina"
+bigat = 0.55
+gilid = 0.5
+
+[resource]
+script = ExtResource("1_opponent")
+id = &"rival_2_postgame"
+display_name = "Rina"
+accuracy_mean = 0.66
+accuracy_spread = 0.1
+min_stake = 4
+max_stake = 8
+slammer = SubResource("Resource_slammer")
+refusal_too_small = "Ang konti. Hindi sulit ang pagbibilang ko dyan. Apat man lang."
+refusal_too_big = "Sobra 'yan. Walong pog ang pinakamarami ko."
