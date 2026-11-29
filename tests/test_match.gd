@@ -25,6 +25,36 @@ func test_pre_match_text_warns_only_when_the_bag_is_too_small() -> void:
 	check(not Ctl.pre_match_text(npc, 2).contains("You need at least"), "enough pogs, no warning")
 
 
+func test_every_house_rule_has_text() -> void:
+	var worded: Dictionary = {}
+	for rule: MatchEnums.HouseRule in MatchEnums.HouseRule.values():
+		var npc := NpcData.new()
+		npc.opponent = OpponentTemplate.new()
+		npc.house_rule = rule
+		var text := Ctl.rules_text(npc)
+		check(text.begins_with("%s · House rule: " % npc.surface_name), "rule %d: text has the rule line" % rule)
+		check(not text.ends_with(": "), "rule %d: the rule is worded" % rule)
+		worded[text] = true
+	check_eq(worded.size(), MatchEnums.HouseRule.size(), "every rule reads differently")
+
+
+func test_double_stack_doubles_the_stake_numbers_in_the_text_and_the_check() -> void:
+	var npc := NpcData.new()
+	npc.display_name = "Bong"
+	npc.opponent = OpponentTemplate.new()  # stakes 2-5
+	npc.house_rule = MatchEnums.HouseRule.DOUBLE_STACK
+	var double := MatchEnums.HouseRule.DOUBLE_STACK
+	check(not Ctl.can_stake(3, npc.opponent, double), "3 pogs is one short of 2 pairs")
+	check(Ctl.can_stake(4, npc.opponent, double), "2 pairs is enough")
+	check(Ctl.can_stake(3, npc.opponent), "the same bag is enough without the rule")
+	var short := Ctl.pre_match_text(npc, 3)
+	check(short.contains("4–10 pogs per side"), "doubled stake range shown")
+	check(short.contains("You need at least 4 pogs in your bag."), "doubled minimum shown")
+	check(not Ctl.pre_match_text(npc, 4).contains("You need at least"), "enough pogs, no warning")
+	npc.house_rule = MatchEnums.HouseRule.CHOOSE_TOP
+	check(Ctl.pre_match_text(npc, 2).contains("2–5 pogs per side"), "other rules keep the range")
+
+
 func test_result_text_win_loss_tie() -> void:
 	var win := Ctl.result_text("Jun-Jun", 5, 3, 4, "", "Bagito", "Bagito")
 	check(win.begins_with("Panalo ka!"), "win verdict")
