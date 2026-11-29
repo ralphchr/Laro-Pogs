@@ -1,0 +1,54 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/stack/stack_view.gd" id="1"]
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.12, 0.12, 0.13, 1)
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.45
+
+[sub_resource type="StandardMaterial3D" id="ground_material"]
+albedo_color = Color(0.22, 0.22, 0.22, 1)
+roughness = 1.0
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+material = SubResource("ground_material")
+size = Vector2(20, 20)
+
+[sub_resource type="StandardMaterial3D" id="slammer_material"]
+albedo_color = Color(0.85, 0.65, 0.15, 1)
+metallic = 0.4
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="slammer_mesh"]
+material = SubResource("slammer_material")
+top_radius = 0.22
+bottom_radius = 0.22
+height = 0.06
+
+[node name="StackView" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.642788, 0.766044, 0, -0.766044, 0.642788, 0, 1.97, 1.575)
+current = true
+fov = 45.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, 0.409576, -0.286788, 0, 0.573576, 0.819152, 0.5, -0.709406, 0.496732, 0, 2, 0)
+shadow_enabled = true
+directional_shadow_max_distance = 10.0
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("ground_mesh")
+
+[node name="Pogs" type="Node3D" parent="."]
+
+[node name="Slammer" type="MeshInstance3D" parent="."]
+visible = false
+mesh = SubResource("slammer_mesh")

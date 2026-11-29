@@ -1,0 +1,184 @@
+class_name StackView
+extends Node3D
+## Owner: feat/stack-view. The 3D stack, its camera, and the slam animation (GDD §3.4).
+## Purely cosmetic: the outcome is already decided, this only shows it.
+
+signal outcome_finished
+
+## Grey-box pog size.
+const POG_RADIUS := 0.2
+const POG_HEIGHT := 0.02
+## How far off-centre the slammer lands at aim accuracy 0.
+const MAX_MISS := POG_RADIUS * 1.5
+## Half the height of the Slammer mesh in stack_view.tscn.
+const SLAMMER_HALF_HEIGHT := 0.03
+const DROP_HEIGHT := 0.9
+## High enough for the slammer to bounce out of frame and clear the view.
+const REBOUND_HEIGHT := 1.6
+const YAW_JITTER := 0.15
+
+## Seconds. Drop + stagger + flight stays under 1.5.
+const DROP_TIME := 0.25
+## Spread between the top pog leaving and the bottom one.
+const STAGGER_TIME := 0.2
+const FLIGHT_TIME := 0.8
+
+## Landing distance from the stack as (min, max): flipped and edge pogs, then knocked away ones.
+const NEAR_RING := Vector2(0.65, 0.9)
+const FAR_RING := Vector2(1.3, 1.55)
+## Knocked away pogs fly mostly sideways, within this angle, so they stay on screen.
+const FAR_SPREAD := 0.6
+## Flattens the landing rings in depth, where the camera sees less ground.
+const DEPTH_SQUASH := 0.65
+## Tilt from flat of a pog propped on its edge (75 degrees).
+const EDGE_TILT := PI * 5.0 / 12.0
+## Turn of an edge pog's face from the camera towards the stack (70 degrees).
+const EDGE_YAW := PI * 7.0 / 18.0
+## Peak height of each landing's flight.
+const ARCS := {
+	MatchEnums.Landing.FACE_DOWN: 0.12,
+	MatchEnums.Landing.FACE_UP: 0.55,
+	MatchEnums.Landing.EDGE: 0.55,
+	MatchEnums.Landing.KNOCKED_AWAY: 0.15,
+}
+
+const POG_SHADER: Shader = preload("res://scripts/stack/pog.gdshader")
+
+## Cosmetic randomness (yaw jitter, landing spots). Seed it for repeatable runs.
+var rng := RandomNumberGenerator.new()
+
+var _tween: Tween
+var _pog_mesh := _make_pog_mesh()
+
+
+## Rebuilds the visible stack. Index 0 = top.
+func show_stack(stack: Array[PogData]) -> void:
+	if _tween:
+		_tween.kill()
+	($Slammer as Node3D).hide()
+	for old: Node in $Pogs.get_children():
+		$Pogs.remove_child(old)
+		old.queue_free()
+	for i: int in stack.size():
+		var material := ShaderMaterial.new()
+		material.shader = POG_SHADER
+		material.set_shader_parameter(&"face_color", stack[i].color)
+		var pog := MeshInstance3D.new()
+		pog.mesh = _pog_mesh
+		pog.material_override = material
+		# Face-down: rolled over so the grey back is up.
+		pog.basis = Basis(Vector3.UP, rng.randf_range(-YAW_JITTER, YAW_JITTER)) * Basis(Vector3.RIGHT, PI)
+		pog.position.y = _level_height(stack.size() - 1 - i)
+		$Pogs.add_child(pog)
+
+
+## Animates outcome.stack_before according to outcome.landings, then emits outcome_finished.
+func play_outcome(outcome: SlamOutcome) -> void:
+	show_stack(outcome.stack_before)
+	var hit := slam_point(outcome.attempt.aim_accuracy)
+	var above := hit + Vector3.UP * DROP_HEIGHT
+	var ends := plan_landings(outcome.landings)
+	var slammer := $Slammer as Node3D
+	slammer.position = above
+	slammer.show()
+	_tween = create_tween().set_parallel()
+	_tween.tween_property(slammer, ^"position", hit, DROP_TIME) \
+			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_tween.tween_property(slammer, ^"position", hit + Vector3.UP * REBOUND_HEIGHT, FLIGHT_TIME * 0.5) \
+			.from(hit).set_delay(DROP_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	for i: int in ends.size():
+		var pog := $Pogs.get_child(i) as Node3D
+		var arc: float = ARCS[outcome.landings[i]]
+		_tween.tween_method(_fly.bind(pog, pog.transform, ends[i], arc), 0.0, 1.0, FLIGHT_TIME) \
+				.set_delay(DROP_TIME + STAGGER_TIME * i / ends.size())
+	_tween.finished.connect(_on_slam_finished)
+
+
+## The stack's rect on screen, for SlamInput's aim target: a square centred on the
+## top pog, as wide as the pog appears.
+func get_stack_screen_rect() -> Rect2:
+	var camera := $Camera3D as Camera3D
+	var top := to_global(_top_center())
+	var center := camera.unproject_position(top)
+	var rim := camera.unproject_position(top + camera.global_basis.x * POG_RADIUS)
+	return Rect2(center, Vector2.ZERO).grow(center.distance_to(rim))
+
+
+## Where the slammer strikes the shown stack: off-centre by the aim error.
+func slam_point(aim_accuracy: float) -> Vector3:
+	var direction := Vector3.RIGHT.rotated(Vector3.UP, rng.randf() * TAU)
+	var miss := direction * (1.0 - aim_accuracy) * MAX_MISS
+	return _top_center() + miss + Vector3.UP * SLAMMER_HALF_HEIGHT
+
+
+## Where each shown pog ends up for these landings, in stack order. Face-down pogs
+## restack without gaps; the rest scatter around the stack.
+func plan_landings(landings: Array[MatchEnums.Landing]) -> Array[Transform3D]:
+	var ends: Array[Transform3D] = []
+	var survivors := landings.count(MatchEnums.Landing.FACE_DOWN)
+	var scattered := landings.size() - survivors
+	var angle := rng.randf() * TAU
+	var side := PI * rng.randi_range(0, 1)
+	for i: int in landings.size():
+		var from := ($Pogs.get_child(i) as Node3D).transform
+		# A hair of extra height per pog stops overlapping landers from z-fighting.
+		var ground := POG_HEIGHT * 0.5 + i * 0.001
+		match landings[i]:
+			MatchEnums.Landing.FACE_DOWN:
+				survivors -= 1
+				ends.append(Transform3D(from.basis, Vector3(0.0, _level_height(survivors), 0.0)))
+			MatchEnums.Landing.FACE_UP:
+				angle += TAU / scattered
+				var spot := _spot(angle, NEAR_RING)
+				var flip := Basis(Vector3.UP.cross(spot).normalized(), PI)
+				ends.append(Transform3D(flip * from.basis, spot + Vector3.UP * ground))
+			MatchEnums.Landing.EDGE:
+				angle += TAU / scattered
+				var spot := _spot(angle, NEAR_RING)
+				# Propped on its rim, turned sideways so it does not read as lying flat.
+				var turn := Basis(Vector3.UP, -EDGE_YAW if spot.x > 0.0 else EDGE_YAW)
+				var tilt := turn * Basis(Vector3.RIGHT, PI + EDGE_TILT)
+				var rise := POG_RADIUS * sin(EDGE_TILT) + ground * cos(EDGE_TILT)
+				ends.append(Transform3D(tilt * from.basis, spot + Vector3.UP * rise))
+			MatchEnums.Landing.KNOCKED_AWAY:
+				side += PI
+				var spot := _spot(side + rng.randf_range(-FAR_SPREAD, FAR_SPREAD), FAR_RING)
+				ends.append(Transform3D(from.basis, spot + Vector3.UP * ground))
+	return ends
+
+
+## Tween step: blends a pog between two poses along a parabolic arc.
+func _fly(t: float, pog: Node3D, from: Transform3D, to: Transform3D, arc: float) -> void:
+	var pose := from.interpolate_with(to, t)
+	pose.origin.y += arc * 4.0 * t * (1.0 - t)
+	pog.transform = pose
+
+
+func _on_slam_finished() -> void:
+	($Slammer as Node3D).hide()
+	outcome_finished.emit()
+
+
+func _spot(angle: float, ring: Vector2) -> Vector3:
+	var reach := rng.randf_range(ring.x, ring.y)
+	return Vector3(cos(angle) * reach, 0.0, sin(angle) * reach * DEPTH_SQUASH)
+
+
+## Height of a pog's centre, counting levels up from the ground.
+func _level_height(level: int) -> float:
+	return (level + 0.5) * POG_HEIGHT
+
+
+func _top_center() -> Vector3:
+	return Vector3(0.0, $Pogs.get_child_count() * POG_HEIGHT, 0.0)
+
+
+static func _make_pog_mesh() -> CylinderMesh:
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = POG_RADIUS
+	mesh.bottom_radius = POG_RADIUS
+	mesh.height = POG_HEIGHT
+	# Fine enough that yaw-jittered caps do not peek out between stacked pogs.
+	mesh.radial_segments = 96
+	mesh.rings = 0
+	return mesh
