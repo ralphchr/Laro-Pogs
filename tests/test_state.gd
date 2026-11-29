@@ -88,8 +88,8 @@ func test_catalogue() -> void:
 			ids[pog.id] = true
 			check_eq(pog.rarity, rarity, "%s rarity" % pog.id)
 			check(not pog.display_name.is_empty(), "%s has a name" % pog.id)
-	check_eq(sizes, [10, 3, 2, 1] as Array[int], "designs per rarity")
-	check_eq(ids.size(), 16, "ids are unique")
+	check_eq(sizes, [36, 20, 12, 4] as Array[int], "designs per rarity")
+	check_eq(ids.size(), 72, "ids are unique")
 	var first := PogCatalogue.of_rarity(PogData.Rarity.COMMON)[0]
 	check(PogCatalogue.of_rarity(PogData.Rarity.COMMON)[0] != first, "pogs are instances")
 
