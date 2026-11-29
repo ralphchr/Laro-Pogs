@@ -7,6 +7,8 @@ signal changed
 
 ## The one save slot.
 const SAVE_PATH := "user://save.json"
+## The area a new game, and a save from before areas were saved, starts in.
+const START_AREA := &"street"
 const _SAVE_VERSION := 1
 
 # Economy of the vertical slice (GDD §5).
@@ -60,6 +62,9 @@ var tournament: Tournament
 ## "Set complete: ..." lines (one per line) the bag screen has not shown yet; see take_set_message.
 var last_set_message: String = ""
 
+## The area the player is in (data/areas/<id>.tres). Saved, so Continue puts them back there.
+var current_area: StringName = START_AREA
+
 
 ## Fresh save: name, starting bag and starter slammer.
 func new_game(p_player_name: String) -> void:
@@ -75,6 +80,7 @@ func new_game(p_player_name: String) -> void:
 	flags.clear()
 	npc_pogs.clear()
 	tournament = null
+	current_area = START_AREA
 	changed.emit()
 
 
@@ -310,6 +316,7 @@ func save_game() -> void:
 		"equipped": slammers.find(equipped_slammer),
 		"flags": flags,
 		"npc_pogs": held,
+		"current_area": String(current_area),
 	}
 	if tournament != null:
 		data["tournament"] = tournament.to_dict()
@@ -352,6 +359,7 @@ func load_game() -> bool:
 	for id: String in data["npc_pogs"]:
 		npc_pogs[StringName(id)] = _pogs_from(data["npc_pogs"][id])
 	tournament = Tournament.from_dict(data["tournament"]) if data.has("tournament") else null
+	current_area = StringName(data["current_area"]) if data.has("current_area") else START_AREA
 	changed.emit()
 	return true
 
@@ -436,6 +444,9 @@ func _is_valid_save(data: Variant) -> bool:
 		return false
 	# Added in phase 3: older saves have no tournament entry, which means none in progress.
 	if data.has("tournament") and not Tournament.is_valid_dict(data["tournament"]):
+		return false
+	# Added in phase 3: older saves have no area, which means the street.
+	if data.has("current_area") and not data["current_area"] is String:
 		return false
 	var equipped: float = data["equipped"]
 	return (equipped >= 0 and equipped < data["slammers"].size()

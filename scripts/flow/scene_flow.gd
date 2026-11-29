@@ -7,12 +7,13 @@ const TITLE_SCENE := "res://scenes/title/title.tscn"
 const WORLD_SCENE := "res://scenes/flow/world.tscn"
 const MATCH_SCENE := "res://scenes/match/match.tscn"
 const STREET := &"street"
-## The save file has no field for the area yet, so the current one (unless it is the street) is kept
-## as the story flag "area_<id>", which GameState already saves. Contract change needed: a real field.
-const AREA_FLAG_PREFIX := "area_"
 
-## The area the player is in, shown by the World.
-var current_area: StringName = STREET
+## The area the player is in, shown by the World. It lives in GameState, so it is saved.
+var current_area: StringName:
+	get:
+		return GameState.current_area
+	set(value):
+		GameState.current_area = value
 ## The marker under that area's Entries node where the player arrives. Empty means its PlayerSpawn.
 var current_entry: StringName = &""
 ## The NPC of the match being played. Null when the match scene runs on its own (F6 test mode).
@@ -106,26 +107,18 @@ func _enter_world(area_id: StringName, with_intro: bool) -> void:
 	_change_scene(WORLD_SCENE)
 
 
-## Notes where the player is, in the memory and in the flags that get saved.
+## Notes where the player is; the next save keeps the area.
 func _remember_area(area_id: StringName, entry: StringName) -> void:
 	current_area = area_id
 	current_entry = entry
 	return_position = Vector3.INF
-	for flag: StringName in GameState.flags.keys():
-		if String(flag).begins_with(AREA_FLAG_PREFIX):
-			GameState.flags.erase(flag)
-	if area_id != STREET:
-		GameState.set_flag(StringName(AREA_FLAG_PREFIX + area_id))
 
 
-## The area a loaded save was in; the street when the flag is missing or its area can't be entered.
+## The area a loaded save was in; the street when it has no such area or it can't be entered.
 func _saved_area() -> StringName:
-	for flag: StringName in GameState.flags:
-		var text := String(flag)
-		if text.begins_with(AREA_FLAG_PREFIX) and GameState.flags[flag]:
-			var data := area_data(StringName(text.trim_prefix(AREA_FLAG_PREFIX)))
-			if data and (data.gate_flag == &"" or GameState.has_flag(data.gate_flag)):
-				return data.id
+	var data := area_data(GameState.current_area)
+	if data and (data.gate_flag == &"" or GameState.has_flag(data.gate_flag)):
+		return data.id
 	return STREET
 
 

@@ -32,19 +32,19 @@ func test_unknown_area_refuses() -> void:
 	_reset()
 
 
-func test_current_area_is_kept_in_a_saved_flag() -> void:
+func test_current_area_is_kept_in_the_save_state() -> void:
 	GameState.set_flag(&"beat_rival_1")
 	SceneFlow.travel_to(&"court")
-	check(GameState.has_flag(&"area_court"), "the court sets area_court")
+	check_eq(GameState.current_area, &"court", "the court is the saved area")
 	check_eq(SceneFlow._saved_area(), &"court", "continue puts the player back in the court")
 	SceneFlow.travel_to(&"street")
-	check(not GameState.has_flag(&"area_court"), "going back clears it")
+	check_eq(GameState.current_area, &"street", "going back saves the street")
 	check_eq(SceneFlow._saved_area(), &"street", "and continue opens the street")
 	_reset()
 
 
 func test_a_saved_area_that_is_still_shut_opens_the_street() -> void:
-	GameState.set_flag(&"area_court")
+	GameState.current_area = &"court"
 	check_eq(SceneFlow._saved_area(), &"street", "a gate that is closed is not walked through")
 	_reset()
 
@@ -192,7 +192,6 @@ func _reset() -> void:
 	SceneFlow.current_area = SceneFlow.STREET
 	SceneFlow.current_entry = &""
 	GameState.flags.erase(&"beat_rival_1")
-	GameState.flags.erase(&"area_court")
 
 
 ## Ground footprints of every solid block, grown by the player's radius.
