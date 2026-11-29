@@ -4,6 +4,7 @@
 - **[docs/GDD.md](docs/GDD.md) is the law.** Build only what it describes. Its §11 cut list is forbidden: never add those features, not even "for later".
 - Current phase: **2 — vertical slice** (GDD §10): the street area, rival 1 (Jun-Jun), the sari-sari store, the magbobote, real art and post-processing. Do **not** build other areas, rivals 2–6, the tournament, album sets, pog face art or audio yet.
 - Your task brief, if you were given one, is in [docs/tasks/](docs/tasks/). It names the files you own.
+- **Coordinating session** (not a branch agent)? Start with [docs/HANDOFF.md](docs/HANDOFF.md) and keep its Status section current: the owner switches Claude accounts often.
 
 ## Tech
 - Godot **4.6.2**, GDScript, Forward+. No C#, no plugins or addons unless the GDD names them.
