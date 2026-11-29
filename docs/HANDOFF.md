@@ -83,26 +83,24 @@ _Last updated: 2026-11-29 by the coordinating session._
 - **School yard** (opens with `beat_rival_2`, rainy afternoon) and **rival 3, Maricel**: calm bookkeeper with a notebook. `DOUBLE_STACK`, stakes 4–8 pogs a side, accuracy 0.66. Yard kids Dodong and Ruby. Street has a west exit "To the yard".
 - **Not yet seen by the coordinator on screen:** the bag screen's Sets section, the court with Rina, the yard. The agents checked them on screen.
 
-**Wave 3 started (2026-11-30, autopilot on the second account).** Merged on `main` (PR #26): two **PROVISIONAL** combined house rules (`TWO_SLAMS_MISS_HANDS` for rival 5, `DOUBLE_CHOOSE_TOP` for rival 6; owner may veto, see `docs/PHASE3.md`), `SlamOutcome.handed_over` (pogs a miss hands over, filled by `MatchRules`), tests, and three briefs. Agents running, one branch and PR each, not merged yet:
-| Branch | Brief | What |
-|---|---|---|
-| `feat/alley` | `docs/tasks/phase3-alley.md` | The alley (exit from the court) and rival 4, `CHOOSE_TOP`, plywood table |
-| `feat/creek` | `docs/tasks/phase3-creek.md` | The creek (exit from the school yard) and rival 5, `TWO_SLAMS_MISS_HANDS` |
-| `feat/plaza-finale` | `docs/tasks/phase3-plaza-finale.md` | Fiesta plaza (exit from the street, gate `beat_rival_6`), tournament screen and matches (staked pogs come back), the ending |
+**Wave 3 done and merged (2026-11-30, autopilot on the second account).** Contracts PR #26: two **PROVISIONAL** combined house rules (`TWO_SLAMS_MISS_HANDS` for rival 5, `DOUBLE_CHOOSE_TOP` for rival 6; owner may veto, see `docs/PHASE3.md`) and `SlamOutcome.handed_over`. Then #29 (alley), #31 (creek, a rebased copy of #28) and #32 (plaza and finale, a rebased copy of #30). Tests and CI green on `main`.
+- **Alley + rival 4, Biboy** (exit from the court, opens with `beat_rival_2`, golden hour): handy and considerate, built the mesa from scrap plywood. `CHOOSE_TOP`, stakes 3–6. Sim: 5.0 slams, 42.9% wins (52.5% of decided). Residents `alley_kid_1/2`.
+- **Creek + rival 5, Nonoy** (exit from the school yard, opens with `beat_rival_2`, golden hour, a walkable footbridge): loves bugtong (folk riddles) and explains his rule as one. `TWO_SLAMS_MISS_HANDS` (provisional), stakes 4–8, match length inside 4–8 slams. Residents Inday and Utoy.
+- **Fiesta plaza + tournament + ending** (exit from the street, `FIESTA_NIGHT`, gated by `beat_rival_6`): host Kagawad Liza; tournament board (bracket, fee, Enter, Play next match, prize). Tournament matches have no house rule; staked pogs always come back; a tie replays the round; the kagawad lends commons if the bag is too thin (never kept). The ending is 4 code-painted stills (about 36 s, skippable), played once, then free roam.
+- **Not merged, safe to delete by hand:** remote branches `feat/creek` and `feat/plaza-finale` are the heads of the closed PRs #28 and #30 (their commits are on `main` through the rebased copies).
+- **Open requests:** make `Bracket._ROUND_NAMES` public (the tournament board keeps a copy). Nobody has played a rival 4 match through the top picker by hand.
 
-If they were stopped before opening PRs, their branches may be on GitHub (`git ls-remote --heads origin`); resume each with a new agent on that branch (resume prompt in the first section of Next steps of the old handoff: fetch, `git checkout -B <branch> origin/<branch>`, continue).
 
 **Owner may veto (all in the PRs):** pog names and sets (PR #22), Rina (#21), Maricel and the yard's rainy light (#23). Open decisions for the owner: (1) house rules of rivals 5 (creek) and 6 (hall); (2) `CHOOSE_TOP`: the player's pogs on top of the opponent's (now) or interleaved (only `MatchRules.build_stack` changes); (3) Legends set length (move a rare or legendary out of `AlbumSets._SETS` if too long).
 
 **Known open points:**
 - **Balance:** the GDD's ~70% win-rate gate can't be reached by tuning, because ~17% of matches end in ties. Among decided matches a practiced player wins ~68%. The owner kept the current tuning; whether to count decided matches only is their call.
-- Pog face art, audio, album sets, other areas, rivals 2–6 and the tournament are later phases.
+- Still later: the barangay hall and rival 6, post-game rematches, pog face art, audio.
 
 ## Next steps
-1. **Collect wave 3** (`feat/alley`, `feat/creek`, `feat/plaza-finale`): review each PR (owner table in `CLAUDE.md`, CI green, no AI attribution), rebase-merge in this order: alley, creek, plaza-finale; tests on `main` after each. Check the new areas on screen.
-2. **Wave 4** (briefs first): the barangay hall + rival 6 (`DOUBLE_CHOOSE_TOP`, tiled floor; gate needs rivals 3, 4 and 5 beaten, so `AreaData` needs a multi-flag gate or `GameState` sets one combined flag: coordinator decides and changes the contract); the stack view animating `SlamOutcome.handed_over`; post-game rematches with harder rules.
-3. **Check wave 2 on screen** if not done (bag Sets section, court with Rina, school yard with Maricel).
-4. **Ask the owner** to answer the open decisions (provisional rules for rivals 5 and 6, `CHOOSE_TOP` order, Legends set length) and to playtest.
+1. **Wave 4** (briefs first): the barangay hall + rival 6 (`DOUBLE_CHOOSE_TOP`, tiled floor; gate needs rivals 3, 4 and 5 beaten, so `AreaData` needs a multi-flag gate or `GameState` sets one combined flag: coordinator decides and changes the contract); the stack view animating `SlamOutcome.handed_over`; post-game rematches with harder rules.
+2. **Check waves 2 and 3 on screen** if not done (alley, creek, plaza, tournament board, ending; and the bag Sets section, court with Rina, school yard with Maricel).
+3. **Ask the owner** to answer the open decisions (provisional rules for rivals 5 and 6, `CHOOSE_TOP` order, Legends set length) and to playtest.
 
 ## Autopilot prompt for the next session or account
 Paste this into a new coordinating session. It runs on its own until the 5-hour usage limit is nearly used, then hands over.
@@ -162,6 +160,7 @@ Lessons learned in HANDOFF apply (wait on the CI run itself, not on `gh pr check
 ```
 
 ## Lessons learned (don't repeat these)
+- **Parallel content branches all edit `tests/test_npc.gd`'s `IDS` and `PLAYERS` lists** and conflict. Merge one, then rebase the others keeping every id in alphabetical order. Force-pushing an agent's branch is blocked here, so push the rebased copy as `<branch>-rebased`, open a new PR, close the old one.
 - **`gh pr checks --watch` can return before the checks register.** Wait on the run itself:
   ```bash
   gh run list --branch <b> --limit 1 --json databaseId
