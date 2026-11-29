@@ -260,9 +260,17 @@ func test_combined_rules_act_like_both_parts() -> void:
 	var rng := _rng(SEED)
 	var state := _state(rules, 3, rng)
 	state.house_rule = combo
-	rules.resolve_slam(state, SlamAttempt.make(0.0, 0.0), rng)
+	var outcome := rules.resolve_slam(state, SlamAttempt.make(0.0, 0.0), rng)
 	check(state.is_over(), "two-slams-miss: a miss hands the stack over")
-	check_eq(state.opponent_won.size(), 6, "the other side gets the stack")
+	check_eq(outcome.handed_over.size(), 6, "the outcome lists the handed-over pogs")
+	check_eq(state.opponent_won, outcome.handed_over, "they went to the other side")
+
+
+func test_handed_over_is_empty_without_a_miss_rule() -> void:
+	var rules := MatchRules.new(_bare_tuning())
+	var rng := _rng(SEED)
+	var state := _state(rules, 3, rng)
+	check(rules.resolve_slam(state, SlamAttempt.make(0.0, 0.0), rng).handed_over.is_empty(), "nothing handed over")
 
 
 func test_double_stack_doubles_both_stakes() -> void:

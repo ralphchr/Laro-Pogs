@@ -101,6 +101,7 @@ func resolve_slam(state: MatchState, attempt: SlamAttempt, rng: RandomNumberGene
 	pile.append_array(outcome.won)
 	if outcome.won.is_empty() and state.house_rule in _MISS_HANDS_STACK_RULES:
 		# The miss gives the rest away, which also ends the match: the stack is empty.
+		outcome.handed_over = state.stack.duplicate()
 		(state.opponent_won if player_slammed else state.player_won).append_array(state.stack)
 		state.stack = []
 	state.slam_count += 1
