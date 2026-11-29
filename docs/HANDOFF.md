@@ -47,52 +47,24 @@ _Last updated: 2026-11-29 by the coordinating session._
   - the sari-sari, magbobote and bag screens
 - **Integration contracts:** the full `SceneFlow` API as a stub, and the three briefs `docs/tasks/int-*.md`.
 
-**Resumed 2026-11-29:** three new agents were started on the branches below (sessions `flow-world`, `title-screen`, `match-story`). Next: collect their PRs with `gh pr list` (Next steps 2). If this session is new and no PRs exist yet, check the sessions before starting duplicates.
+**Integration done (2026-11-29):** PRs #5 (title), #6 (flow-world) and #7 (match-story) are merged into `main`, tests green on `main`. The game now starts on the title screen (`run/main_scene`).
+- Title: new game with a name, continue, and a start-over prompt.
+- Flow: `SceneFlow` scene changes, the street `World` with residents, menus, HUD and intro.
+- Match: story match against a street NPC with the player's real pogs, result screen, save.
+- The old agent worktrees under `.claude/worktrees/` are leftovers (Windows refused to delete them). They are safe to remove by hand.
 
-**Paused mid-work.** On 2026-11-29 the owner stopped the three integration agents before they finished. Their work is pushed to GitHub on these branches (no PRs yet). Resume each one with a new agent (see Next steps 1).
-
-| Branch | Brief | Done (committed) | Left to do |
-|---|---|---|---|
-| `feat/flow-world` | `docs/tasks/int-flow-world.md` | SceneFlow scene changes and `npc_data`; the `World` scene with the street; NPCs placed at their spots; player frozen while talking. **Two `wip(flow)` commits are unfinished and untested:** the pending-call queue in `SceneFlow`, and menus plus the bag key in `World`. | Finish and test the two WIP pieces (the WIP commits stay; fix forward in new commits). Then the intro on a new game, the autosave in `_ready`, the HUD, `tests/test_flow.gd`, the visual check, and the PR. |
-| `feat/title` | `docs/tasks/int-title.md` | Title art, new game and continue, start-over confirmation, `tests/test_title.gd`. | Run the tests, do the visual check (with and without a save), fix anything found, open the PR. |
-| `feat/match-story` | `docs/tasks/int-match-story.md` | Story mode against an `NpcData` with a stand-in for test mode; staking from `GameState` with the equipped slammer; the surface, house rule and stake range before staking; the result screen with save and Back to the street. | `tests/test_match.gd` (see the brief), the visual check, and the PR. |
+**Not yet done:** the full playthrough check (Next steps 1): title → new game → intro → walk → junk → sari-sari → Jun-Jun → match → result → street → save and continue. Only each piece was checked on its own; the win, loss and title-change result frames were never seen on screen.
 
 **Known open points:**
 - **Balance:** the GDD's ~70% win-rate gate can't be reached by tuning, because ~17% of matches end in ties. Among decided matches a practiced player wins ~68%. The owner kept the current tuning; whether to count decided matches only is their call.
 - Pog face art, audio, album sets, other areas, rivals 2–6 and the tournament are later phases.
 
 ## Next steps
-1. **Resume the three paused branches in parallel.** Start one agent per branch (`start_session`, `user_asked`, `context: fresh`, `use_worktree: true`, model `claude-sonnet-5-5`) with this prompt, filling in `<branch>`, `<brief>` and the "Left to do" text from the Status table:
-
-   ```
-   Continue the paused task on branch <branch>. First run `git fetch origin` and
-   `git checkout -B <branch> origin/<branch>`, so you build on the commits already there; never start over
-   and never rewrite those commits. Read CLAUDE.md, then <brief>, then only the files it lists.
-   Already done: see the commits on the branch (`git log origin/main..HEAD`). Left to do: <left to do>.
-   Edit only the files the brief says you own. Test with:
-   GODOT="/c/Users/Ralph/Downloads/Godot_v4.6.2-stable_win64.exe/Godot_v4.6.2-stable_win64_console.exe" bash tests/run.sh
-   Owner's git rules (strict): commit bit by bit, one logical change per commit, conventional messages;
-   never add a Co-Authored-By line or any Claude/AI attribution to commits, and no "Generated with
-   Claude Code" footer in the PR. When green and visually checked: `git push origin HEAD:<branch>`,
-   then `gh pr create --head <branch>` into main. Do not merge. Report the PR URL.
-   ```
-
-   Old local worktrees from the paused agents still exist under `.claude/worktrees/` (`feat-flow-world-8343a5`, `feat-title-eaddc3`, `feat-match-story-3a49d2`). Everything in them is pushed, so don't work in them.
-
-   Then collect the PRs with `gh pr list`.
-2. **Review each PR:**
-   - It touches only the files its branch owns.
-   - Its CI passed.
-   - No commit message contains "Co-authored-by" or "Claude".
-   - Its "Contract change needed" notes are handled.
-
-   Then `gh pr merge <n> --rebase --delete-branch`. Run the tests on `main` after each merge.
-3. **Finish the slice (coordinator, through a small PR):**
-   - Set `run/main_scene` in `project.godot` to `res://scenes/title/title.tscn`.
+1. **Finish the slice (coordinator, through a small PR):**
    - Play through with the **godot-visual-verification** skill: title → new game → intro → walk → junk → sari-sari → talk to Jun-Jun → match (two-slams rule) → result → back on the street → save and continue.
    - Fix small issues, or hand bigger ones to an agent.
-4. **Hand it to the owner** to play (GDD §10 slice goal: is the art pipeline working, does the loop feel good?).
-5. **After the owner approves: phase 3 planning.** Contracts and briefs first, then parallel agents (max ~3–4 at a time on Pro usage).
+2. **Hand it to the owner** to play (GDD §10 slice goal: is the art pipeline working, does the loop feel good?).
+3. **After the owner approves: phase 3 planning.** Contracts and briefs first, then parallel agents (max ~3–4 at a time on Pro usage).
 
 ## Lessons learned (don't repeat these)
 - **`gh pr checks --watch` can return before the checks register.** Wait on the run itself:
