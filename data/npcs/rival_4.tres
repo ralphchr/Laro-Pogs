@@ -1,9 +1,10 @@
-[gd_resource type="Resource" script_class="NpcData" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="NpcData" load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/npc_data.gd" id="1_npc"]
 [ext_resource type="Script" path="res://scripts/core/character_look.gd" id="2_look"]
 [ext_resource type="Resource" path="res://dialogue/rival_4.dialogue" id="3_dialogue"]
 [ext_resource type="Resource" path="res://data/opponents/rival_4.tres" id="4_opponent"]
+[ext_resource type="Resource" path="res://data/opponents/rival_4_postgame.tres" id="5_postgame"]
 
 [sub_resource type="Resource" id="Resource_look"]
 script = ExtResource("2_look")
@@ -25,3 +26,5 @@ is_rival = true
 house_rule = 4
 surface_name = "Mesang plywood"
 surface_bonus = 0.04
+postgame_house_rule = 6
+postgame_opponent = ExtResource("5_postgame")
