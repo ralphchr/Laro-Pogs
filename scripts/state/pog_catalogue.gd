@@ -1,7 +1,8 @@
 class_name PogCatalogue
 extends RefCounted
-## Owner: feat/slice-logic. Every pog design in the game (GDD §5). Each call makes new instances:
-## two copies of a design are two PogData with the same id.
+## Owner: feat/slice-logic. Every pog design in the game (GDD §5): 72 designs. Each call makes new
+## instances: two copies of a design are two PogData with the same id. The first 16 rows are the
+## original designs and never move: a new game's bag is the first of each rarity, and saves name them.
 
 ## [id, name, rarity, face colour]
 const _DESIGNS: Array[Array] = [
@@ -21,6 +22,69 @@ const _DESIGNS: Array[Array] = [
 	[&"carabao", "Carabao", PogData.Rarity.RARE, "4a5568"],
 	[&"parol", "Parol", PogData.Rarity.RARE, "e5362f"],
 	[&"gintong_salakot", "Gintong Salakot", PogData.Rarity.LEGENDARY, "ffcf33"],
+	# Added in phase 3, in the album set they belong to (AlbumSets). Transport:
+	[&"bisikleta", "Bisikleta", PogData.Rarity.COMMON, "6f8fd1"],
+	[&"kariton", "Kariton", PogData.Rarity.COMMON, "a0794a"],
+	[&"padyak", "Padyak", PogData.Rarity.COMMON, "c9503c"],
+	[&"tren", "Tren", PogData.Rarity.UNCOMMON, "4d5f7a"],
+	[&"lantsa", "Lantsa", PogData.Rarity.UNCOMMON, "2e8fa8"],
+	[&"habal_habal", "Habal-habal", PogData.Rarity.UNCOMMON, "c46a2d"],
+	[&"eroplano", "Eroplano", PogData.Rarity.RARE, "8fb8e8"],
+	# Merienda:
+	[&"pandesal", "Pandesal", PogData.Rarity.COMMON, "d9a05b"],
+	[&"fishball", "Fishball", PogData.Rarity.COMMON, "e89b3a"],
+	[&"banana_cue", "Banana-cue", PogData.Rarity.COMMON, "c7852f"],
+	[&"taho", "Taho", PogData.Rarity.COMMON, "f1e3c0"],
+	[&"puto", "Puto", PogData.Rarity.COMMON, "f4efe6"],
+	[&"mais", "Mais", PogData.Rarity.COMMON, "f2d13c"],
+	[&"turon", "Turon", PogData.Rarity.UNCOMMON, "b8863b"],
+	[&"bibingka", "Bibingka", PogData.Rarity.UNCOMMON, "e6c27a"],
+	[&"lechon", "Lechon", PogData.Rarity.RARE, "a8431f"],
+	# Street Games:
+	[&"piko", "Piko", PogData.Rarity.COMMON, "6aa84f"],
+	[&"holen", "Holen", PogData.Rarity.COMMON, "5fb3d9"],
+	[&"patintero", "Patintero", PogData.Rarity.COMMON, "d6785e"],
+	[&"tumbang_preso", "Tumbang Preso", PogData.Rarity.UNCOMMON, "8c8c8c"],
+	[&"luksong_tinik", "Luksong Tinik", PogData.Rarity.UNCOMMON, "4f8a3c"],
+	[&"agawan_base", "Agawan Base", PogData.Rarity.UNCOMMON, "d4a017"],
+	[&"sungka", "Sungka", PogData.Rarity.RARE, "7a4a2b"],
+	[&"dama", "Dama", PogData.Rarity.RARE, "2d2d33"],
+	# Nature:
+	[&"niyog", "Niyog", PogData.Rarity.COMMON, "8a6a3b"],
+	[&"saging", "Saging", PogData.Rarity.COMMON, "f0d84a"],
+	[&"tutubi", "Tutubi", PogData.Rarity.COMMON, "3fb39a"],
+	[&"palaka", "Palaka", PogData.Rarity.COMMON, "5aa02c"],
+	[&"alitaptap", "Alitaptap", PogData.Rarity.COMMON, "c8e04a"],
+	[&"paruparo", "Paruparo", PogData.Rarity.UNCOMMON, "e0709c"],
+	[&"maya", "Maya", PogData.Rarity.UNCOMMON, "b58a5a"],
+	[&"kabibe", "Kabibe", PogData.Rarity.UNCOMMON, "f2cfc0"],
+	[&"tarsier", "Tarsier", PogData.Rarity.RARE, "8d7558"],
+	# Fiesta:
+	[&"banderitas", "Banderitas", PogData.Rarity.COMMON, "e84f7e"],
+	[&"lobo", "Lobo", PogData.Rarity.COMMON, "3a9ad9"],
+	[&"torotot", "Torotot", PogData.Rarity.COMMON, "f29b2c"],
+	[&"kampana", "Kampana", PogData.Rarity.COMMON, "c9a227"],
+	[&"kuwitis", "Kuwitis", PogData.Rarity.COMMON, "9b4de0"],
+	[&"tambol", "Tambol", PogData.Rarity.COMMON, "a3382d"],
+	[&"pabitin", "Pabitin", PogData.Rarity.UNCOMMON, "f2a65a"],
+	[&"banda", "Banda", PogData.Rarity.UNCOMMON, "3d5fa8"],
+	[&"perya", "Perya", PogData.Rarity.UNCOMMON, "e05fc1"],
+	[&"higante", "Higante", PogData.Rarity.RARE, "6b4f9e"],
+	# Home and School:
+	[&"lapis", "Lapis", PogData.Rarity.COMMON, "f0c030"],
+	[&"kuwaderno", "Kuwaderno", PogData.Rarity.COMMON, "4f7fc0"],
+	[&"pamaypay", "Pamaypay", PogData.Rarity.COMMON, "d9b86c"],
+	[&"poso", "Poso", PogData.Rarity.UNCOMMON, "5d7f8c"],
+	[&"pisara", "Pisara", PogData.Rarity.UNCOMMON, "2f5d46"],
+	[&"radyo", "Radyo", PogData.Rarity.UNCOMMON, "7a4f3a"],
+	[&"telebisyon", "Telebisyon", PogData.Rarity.RARE, "5a6a7a"],
+	# Legends (with Gintong Salakot; the tournament's Hari ng Fiesta is not here, see Tournament):
+	[&"tikbalang", "Tikbalang", PogData.Rarity.RARE, "5b3f2e"],
+	[&"kapre", "Kapre", PogData.Rarity.RARE, "3d4a2a"],
+	[&"diwata", "Diwata", PogData.Rarity.RARE, "b78bd9"],
+	[&"ibong_adarna", "Ibong Adarna", PogData.Rarity.LEGENDARY, "3fc7e8"],
+	[&"bakunawa", "Bakunawa", PogData.Rarity.LEGENDARY, "8e2f3f"],
+	[&"gintong_pamato", "Gintong Pamato", PogData.Rarity.LEGENDARY, "ffe27a"],
 ]
 
 
@@ -46,3 +110,11 @@ static func commons(count: int, first: int = 0) -> Array[PogData]:
 static func random_of(rarity: PogData.Rarity, rng: RandomNumberGenerator) -> PogData:
 	var designs := of_rarity(rarity)
 	return designs[rng.randi_range(0, designs.size() - 1)]
+
+
+## A new pog of this design, or null when the id is not in the catalogue.
+static func make(id: StringName) -> PogData:
+	for design: Array in _DESIGNS:
+		if design[0] == id:
+			return PogData.make(design[0], design[1], design[2], Color.html(design[3]))
+	return null
