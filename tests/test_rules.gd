@@ -199,6 +199,106 @@ func test_two_slams_passes_the_turn_every_second_slam() -> void:
 	], "[slammer, slams_this_turn after]")
 
 
+func test_miss_hands_stack_ends_the_match_for_the_other_side() -> void:
+	var rules := MatchRules.new(_bare_tuning())
+	for slammer: MatchEnums.Side in [MatchEnums.Side.PLAYER, MatchEnums.Side.OPPONENT]:
+		var rng := _rng(SEED)
+		var state := _state(rules, 3, rng)
+		state.house_rule = MatchEnums.HouseRule.MISS_HANDS_STACK
+		state.turn = slammer
+		var outcome := rules.resolve_slam(state, SlamAttempt.make(0.0, 0.0), rng)
+		var receiver := state.opponent_won if slammer == MatchEnums.Side.PLAYER else state.player_won
+		var slammers_pile := state.player_won if slammer == MatchEnums.Side.PLAYER else state.opponent_won
+		check(outcome.won.is_empty(), "the slam wins nothing")
+		check(state.is_over(), "the match is over")
+		check_eq(receiver.size(), 6, "the other side gets the whole stack")
+		check_eq(slammers_pile.size(), 0, "the slammer gets nothing")
+		check_eq(outcome.stack_before.size(), 6, "the outcome still shows the stack as it was")
+
+
+func test_a_hit_under_miss_hands_stack_keeps_playing() -> void:
+	var tuning := _bare_tuning()
+	tuning.base_p = 0.5
+	var rules := MatchRules.new(tuning)
+	var rng := _rng(SEED)
+	var state := _state(rules, 20, rng)
+	state.house_rule = MatchEnums.HouseRule.MISS_HANDS_STACK
+	# With 40 pogs at p = 0.5 a slam winning nothing is 2^-40, so this seed hits.
+	var outcome := rules.resolve_slam(state, SlamAttempt.make(0.5, 0.5), rng)
+	check(not outcome.won.is_empty(), "the slam wins something")
+	check(not state.is_over(), "the match goes on")
+	check_eq(state.player_won, outcome.won, "the slammer keeps what flipped")
+	check_eq(state.opponent_won.size(), 0, "nothing handed over")
+	check_eq(state.stack.size() + outcome.won.size(), 40, "the rest stays in the stack")
+
+
+func test_other_rules_let_a_miss_stay_a_miss() -> void:
+	var rules := MatchRules.new(_bare_tuning())
+	for rule: MatchEnums.HouseRule in [
+			MatchEnums.HouseRule.NONE, MatchEnums.HouseRule.TWO_SLAMS,
+			MatchEnums.HouseRule.DOUBLE_STACK, MatchEnums.HouseRule.CHOOSE_TOP]:
+		var rng := _rng(SEED)
+		var state := _state(rules, 3, rng)
+		state.house_rule = rule
+		rules.resolve_slam(state, SlamAttempt.make(0.0, 0.0), rng)
+		check_eq(state.stack.size(), 6, "rule %d: a miss leaves the stack alone" % rule)
+
+
+func test_double_stack_doubles_both_stakes() -> void:
+	for n: int in [1, 3, 5]:
+		check_eq(MatchRules.stake_size(MatchEnums.HouseRule.DOUBLE_STACK, n), 2 * n, "double stack stakes 2 x %d" % n)
+		for rule: MatchEnums.HouseRule in [
+				MatchEnums.HouseRule.NONE, MatchEnums.HouseRule.TWO_SLAMS,
+				MatchEnums.HouseRule.MISS_HANDS_STACK, MatchEnums.HouseRule.CHOOSE_TOP]:
+			check_eq(MatchRules.stake_size(rule, n), n, "rule %d stakes n" % rule)
+	# The opponent's stake is the same doubled number, so the stack is 4n tall.
+	var rules := MatchRules.new(MatchTuning.new())
+	var doubled := MatchRules.stake_size(MatchEnums.HouseRule.DOUBLE_STACK, 3)
+	var stack := rules.build_stack(_pogs("p", doubled), _pogs("o", doubled), _rng(SEED))
+	check_eq(stack.size(), 12, "n = 3 builds a stack of 4n")
+
+
+func test_choose_top_puts_the_chosen_order_on_top() -> void:
+	var rules := MatchRules.new(MatchTuning.new())
+	var player := _pogs("p", 4)
+	var chosen: Array[PogData] = [player[2], player[0], player[3], player[1]]
+	var opponent := _pogs("o", 4)
+	var stack := rules.build_stack(chosen, opponent, _rng(SEED), MatchEnums.HouseRule.CHOOSE_TOP)
+	check_eq(stack.size(), 8, "stack holds both stakes")
+	check_eq(stack.slice(0, 4), chosen, "the chosen pogs are on top, in that order")
+	check_eq(stack.slice(4), opponent, "the opponent's pogs stay as built")
+	check(MatchRules.player_orders_top(MatchEnums.HouseRule.CHOOSE_TOP), "choose top asks the player")
+	check(not MatchRules.player_orders_top(MatchEnums.HouseRule.TWO_SLAMS), "other rules do not")
+	var shuffled := rules.build_stack(chosen, opponent, _rng(SEED), MatchEnums.HouseRule.TWO_SLAMS)
+	check(shuffled.slice(0, 4) != chosen or shuffled.slice(4) != opponent, "any other rule still shuffles")
+
+
+## Seeded whole matches under every rule: they finish, and no pog is made or lost.
+func test_matches_under_every_rule_finish_and_conserve_pogs() -> void:
+	var rules := MatchRules.new(MatchTuning.new())
+	var template := OpponentTemplate.new()
+	template.accuracy_mean = 0.55
+	template.accuracy_spread = 0.15
+	template.slammer = SlammerData.new()
+	for rule: MatchEnums.HouseRule in MatchEnums.HouseRule.values():
+		var rng := _rng(SEED)
+		for _i: int in 30:
+			var n := MatchRules.stake_size(rule, 3)
+			var state := MatchState.new()
+			state.opponent = template
+			state.player_slammer = SlammerData.new()
+			state.house_rule = rule
+			state.stake_per_side = n
+			state.stack = rules.build_stack(_pogs("p", n), _pogs("o", n), rng, rule)
+			var all_pogs := state.stack.duplicate()
+			while not state.is_over() and state.slam_count < 500:
+				rules.resolve_slam(state, OpponentAI.make_attempt(template, rng), rng)
+			check(state.is_over(), "rule %d: the match finishes" % rule)
+			check_eq(state.player_won.size() + state.opponent_won.size(), 2 * n, "rule %d: every pog is won" % rule)
+			for pog: PogData in all_pogs:
+				check(state.player_won.has(pog) != state.opponent_won.has(pog), "rule %d: %s is won once" % [rule, pog.id])
+
+
 func test_bato_bato_pik_all_pairs() -> void:
 	var bato := MatchEnums.Hand.BATO
 	var papel := MatchEnums.Hand.PAPEL
