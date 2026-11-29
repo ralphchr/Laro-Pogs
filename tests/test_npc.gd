@@ -3,8 +3,8 @@ extends TestCase
 
 const NPC_DIR := "res://data/npcs"
 const DIALOGUE_DIR := "res://dialogue"
-const IDS: Array[String] = ["aling_bining", "kid_1", "kid_2", "mang_celso", "rival_1"]
-const PLAYERS: Array[String] = ["kid_1", "kid_2", "rival_1"]
+const IDS: Array[String] = ["aling_bining", "kid_1", "kid_2", "mang_celso", "rival_1", "rival_3", "yard_kid_1", "yard_kid_2"]
+const PLAYERS: Array[String] = ["kid_1", "kid_2", "rival_1", "rival_3", "yard_kid_1", "yard_kid_2"]
 
 
 func test_every_npc_loads_with_id_look_and_dialogue() -> void:
