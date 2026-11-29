@@ -61,13 +61,19 @@ _Last updated: 2026-11-29 by the coordinating session._
 
 **Match look done (2026-11-29):** PR #11 (`feat/match-style`) is merged. The match menus, pickers, HUD, slam meter and backdrop now use the street's cream-and-rust look, with a concrete ground in golden-hour light. The agent checked the five screens on screen; the coordinator did not re-capture them. Left for later: the stack is flat grey on grey-brown concrete (contrast is fine but not strong), so retune the ground when pog face art lands.
 
+**Phase 3 started (2026-11-30).** The owner approved the slice and said "start phase 3 planning", then left the coordinator running on its own ("finish what you can; if usage is almost out, force stop other agents and write a prompt for my other account"). Done on `main`: contracts (`MatchEnums.HouseRule` +3 values, `AreaData`, `AreaEnums`), `docs/PHASE3.md` (waves + content proposal), and the three wave-1 briefs. Wave 1 agents (`feat/house-rules`, `feat/areas`, `feat/tournament`) are started right after this merges; check `gh pr list` and the sessions before starting duplicates.
+
+**Waiting on the owner:** the content proposal in `docs/PHASE3.md` (rival names, the creek and hall house rules, album sets). Wave 2 does not start until the owner edits or approves it.
+
 **Known open points:**
 - **Balance:** the GDD's ~70% win-rate gate can't be reached by tuning, because ~17% of matches end in ties. Among decided matches a practiced player wins ~68%. The owner kept the current tuning; whether to count decided matches only is their call.
 - Pog face art, audio, album sets, other areas, rivals 2–6 and the tournament are later phases.
 
 ## Next steps
-1. **Hand it to the owner** to play (GDD §10 slice goal: is the art pipeline working, does the loop feel good?).
-2. **After the owner approves: phase 3 planning.** Contracts and briefs first, then parallel agents (max ~3–4 at a time on Pro usage).
+1. **Collect and review the three wave-1 PRs** (`gh pr list`): files only inside the owner table in `CLAUDE.md`, CI green, no AI attribution, "Contract change needed" handled. `gh pr merge <n> --rebase --delete-branch`, then run the tests on `main` after each. Merge order: `feat/tournament`, `feat/house-rules`, `feat/areas` (areas touches the most files).
+2. **Visually check** the merged wave: a match under each new rule, and the court reached from the street.
+3. **Ask the owner** to approve or edit the content proposal in `docs/PHASE3.md`, and to playtest the slice.
+4. **Wave 2** (content) once approved: write its briefs first, then start at most 3–4 agents.
 
 ## Lessons learned (don't repeat these)
 - **`gh pr checks --watch` can return before the checks register.** Wait on the run itself:
