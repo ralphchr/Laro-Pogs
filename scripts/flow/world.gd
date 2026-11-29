@@ -8,9 +8,17 @@ const NPC_SCENE := preload("res://scenes/npc/npc.tscn")
 const NPC_BODY_SIZE := Vector3(0.6, 1.4, 0.4)
 ## Where a demo run saves, so running this scene on its own never replaces the player's save.
 const DEMO_SAVE_PATH := "user://demo_save.json"
+## The menus open_screen() knows.
+const SCREENS: Dictionary[StringName, PackedScene] = {
+	&"sari_sari": preload("res://scenes/screens/sari_sari_screen.tscn"),
+	&"magbobote": preload("res://scenes/screens/magbobote_screen.tscn"),
+	&"bag": preload("res://scenes/screens/bag_screen.tscn"),
+}
 
 ## The kid the player walks around as, spawned by the street.
 var player: OverworldPlayer
+
+@onready var _ui: CanvasLayer = $UI
 
 
 func _ready() -> void:
@@ -33,6 +41,21 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if SceneFlow.world == self:
 		SceneFlow.world = null
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if player.input_enabled and event.is_action_pressed(&"open_bag"):
+		get_viewport().set_input_as_handled()
+		open_screen(&"bag")
+
+
+## Opens one of the SCREENS over the street. The player stands still until it closes.
+func open_screen(screen: StringName) -> void:
+	var menu := SCREENS[screen].instantiate() as MenuScreen
+	player.input_enabled = false
+	_ui.add_child(menu)
+	menu.closed.connect(_on_screen_closed.bind(menu))
+	menu.open()
 
 
 ## One NPC at every marker under NpcSpots that has data under the marker's name.
@@ -73,6 +96,12 @@ func _on_talk_finished(_npc: Npc) -> void:
 	if not SceneFlow.run_pending():
 		# Deferred, so the press that closed the balloon can't start the talk again.
 		_free_player.call_deferred()
+
+
+func _on_screen_closed(menu: MenuScreen) -> void:
+	menu.queue_free()
+	# Deferred, so the press that closed the menu can't reach the player.
+	_free_player.call_deferred()
 
 
 func _free_player() -> void:
