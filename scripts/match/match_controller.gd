@@ -229,7 +229,7 @@ func _resolve(attempt: SlamAttempt) -> void:
 			who, roundi(attempt.aim_accuracy * 100), roundi(attempt.power_accuracy * 100), outcome.won.size()]
 	if outcome.won.is_empty() and state.is_over():
 		# Only MISS_HANDS_STACK can empty the stack while winning nothing.
-		_end_note = "Mintis! %s gets the whole stack." % (_npc.display_name if who == "You" else "You")
+		_end_note = "Mintis! %s gets the whole stack." % _npc.display_name if who == "You" else "Mintis! You get the whole stack."
 	_stack_view.play_outcome(outcome)
 	await _stack_view.outcome_finished
 	_update_hud()
