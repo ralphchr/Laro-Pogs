@@ -1,0 +1,15 @@
+~ start
+if GameState.has_flag("beat_rival_5")
+	Inday: Tinalo mo si Kuya Nonoy! Maghapon siyang nag-iisip ng bagong bugtong.
+	Inday: Sana mas madali. 'Yung huli, hindi ko pa rin nasasagot.
+else
+	Inday: Shh, may tutubi! ...Ay, lumipad. Ang ingay mo kasi.
+	Inday: Kung kakalabanin mo si Kuya Nonoy, 'wag kang magmimintis. Kahit isa.
+Inday: Bago pa lang ako, ha. Laro tayo, konti lang?
+- Sige, konti lang.
+	Inday: Yey! 'Wag mong galingan masyado.
+	do SceneFlow.request_match("creek_kid_1")
+	=> END
+- Mamaya na.
+	Inday: Okay. Manghuhuli muna ako ng tutubi.
+	=> END
