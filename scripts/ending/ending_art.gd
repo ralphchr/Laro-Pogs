@@ -34,9 +34,9 @@ static func picture(beat: int) -> ImageTexture:
 ## The long table under the flags, with neighbours gathering behind it.
 static func _fiesta(image: Image) -> void:
 	_ground(image)
-	_banderitas(image, 6)
-	_stamp(image, PlazaTextures.parol(PixelTextures.YELLOW), Vector2i(16, 18))
-	_stamp(image, PlazaTextures.parol(PixelTextures.PINK), Vector2i(120, 18))
+	_banderitas(image)
+	_stamp(image, PlazaTextures.parol(PixelTextures.YELLOW), Vector2i(1, 28))
+	_stamp(image, PlazaTextures.parol(PixelTextures.PINK), Vector2i(135, 28))
 	var looks := _looks()
 	for index: int in 6:
 		var x := 30 + index * 20
@@ -50,7 +50,7 @@ static func _fiesta(image: Image) -> void:
 ## Everyone, shoulder to shoulder, with confetti in the air.
 static func _crowd(image: Image) -> void:
 	_ground(image)
-	_banderitas(image, 3)
+	_banderitas(image)
 	var looks := _looks()
 	for row: int in 2:
 		for index: int in 11:
@@ -59,7 +59,7 @@ static func _crowd(image: Image) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 1996
 	for bit: int in 130:
-		var at := Vector2i(rng.randi_range(0, SIZE.x - 2), rng.randi_range(14, 62))
+		var at := Vector2i(rng.randi_range(0, SIZE.x - 2), rng.randi_range(28, 62))
 		var color := PlazaTextures.PENNANT_COLORS[bit % PlazaTextures.PENNANT_COLORS.size()]
 		image.fill_rect(Rect2i(at, Vector2i(1 + bit % 2, 1)), color.lightened(0.25))
 
@@ -67,8 +67,8 @@ static func _crowd(image: Image) -> void:
 ## The player, large, under a gold parol and beside the champion's cup.
 static func _champion(image: Image) -> void:
 	_ground(image)
-	_banderitas(image, 3)
-	_stamp(image, PlazaTextures.parol(PixelTextures.YELLOW), Vector2i(68, 10))
+	_banderitas(image)
+	_stamp(image, PlazaTextures.parol(PixelTextures.YELLOW), Vector2i(93, 26))
 	_person(image, _player_look(), Vector2i(64, 84), &"idle_down", 2)
 	var gold := PixelTextures.YELLOW
 	image.fill_rect(Rect2i(96, 56, 18, 12), gold)
@@ -113,12 +113,12 @@ static func _ground(image: Image) -> void:
 	image.fill_rect(Rect2i(0, GROUND_Y, SIZE.x, 1), PixelTextures.INK)
 
 
-## Two sagging strings of paper flags across the top, the second `gap` pixels below the first.
-static func _banderitas(image: Image, gap: int) -> void:
+## Two sagging strings of paper flags across the top, one under the other.
+static func _banderitas(image: Image) -> void:
 	var colors := PlazaTextures.PENNANT_COLORS
 	for strand: int in 2:
 		for x: int in SIZE.x:
-			var y := 1 + strand * gap + roundi(sin(PI * ((x + strand * 40) % 80) / 80.0) * 7.0)
+			var y := 1 + strand * 11 + roundi(sin(PI * (x % 80) / 80.0) * 6.0)
 			image.set_pixel(x, y, PixelTextures.INK)
 			if x % 9 == 4 + strand * 4:
 				_stamp(image, PlazaTextures.pennant(colors[(x / 9 + strand) % colors.size()]), Vector2i(x - 4, y + 1))
