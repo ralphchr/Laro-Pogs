@@ -13,7 +13,7 @@ const BACK_FACE_Z := -1.55
 ## The low wall along the front, and where the unseen block in front of it begins.
 const FRONT_WALL_Z := 2.45
 const FRONT_FACE_Z := 2.2
-## The end wall on the left has a gap for the way back to the court, from GATE_FROM_Z to GATE_TO_Z.
+## Both end walls have a gap: the left is the way back to the court, the right the way to the hall. From GATE_FROM_Z to GATE_TO_Z.
 const GATE_FROM_Z := -0.4
 const GATE_TO_Z := 1.4
 const END_WALL_HEIGHT := 1.3
@@ -84,18 +84,18 @@ func _alley_house(x: float, width: float, height: float, wall: Material, roof: M
 	BlockKit.quad(_root, Vector2(1.0, 0.82), Vector3(window_x, 1.35, HOUSE_WALL_Z + 0.1), _grille)
 
 
-## Hollow-block walls shut both ends; the left one has the gate back to the court.
+## Hollow-block walls shut both ends, each with a gate: the left back to the court, the right on to the hall.
 func _end_walls() -> void:
-	var length := FRONT_WALL_Z - HOUSE_WALL_Z
-	_wall(Vector3(0.25, 2.0, length), Vector3(HALF_WIDTH + 0.2, 1.0, HOUSE_WALL_Z + length / 2.0))
-	var upper := GATE_FROM_Z - HOUSE_WALL_Z
-	_wall(Vector3(0.25, END_WALL_HEIGHT, upper), Vector3(-HALF_WIDTH - 0.2, END_WALL_HEIGHT / 2.0, HOUSE_WALL_Z + upper / 2.0))
-	var lower := FRONT_WALL_Z - GATE_TO_Z
-	_wall(Vector3(0.25, END_WALL_HEIGHT, lower), Vector3(-HALF_WIDTH - 0.2, END_WALL_HEIGHT / 2.0, GATE_TO_Z + lower / 2.0))
-	# The gap is a gate: two posts and a lintel, closed to the player by an unseen block.
-	for post_z: float in [GATE_FROM_Z - 0.1, GATE_TO_Z + 0.1]:
-		BlockKit.box(_root, Vector3(0.28, 2.2, 0.24), Vector3(-HALF_WIDTH - 0.2, 1.1, post_z), _concrete)
-	BlockKit.box(_root, Vector3(0.28, 0.22, GATE_TO_Z - GATE_FROM_Z + 0.44), Vector3(-HALF_WIDTH - 0.2, 2.3, (GATE_FROM_Z + GATE_TO_Z) / 2.0), _concrete)
+	for side: float in [-1.0, 1.0]:
+		var x := side * (HALF_WIDTH + 0.2)
+		var upper := GATE_FROM_Z - HOUSE_WALL_Z
+		_wall(Vector3(0.25, END_WALL_HEIGHT, upper), Vector3(x, END_WALL_HEIGHT / 2.0, HOUSE_WALL_Z + upper / 2.0))
+		var lower := FRONT_WALL_Z - GATE_TO_Z
+		_wall(Vector3(0.25, END_WALL_HEIGHT, lower), Vector3(x, END_WALL_HEIGHT / 2.0, GATE_TO_Z + lower / 2.0))
+		# The gap is a gate: two posts and a lintel, closed to the player by an unseen block.
+		for post_z: float in [GATE_FROM_Z - 0.1, GATE_TO_Z + 0.1]:
+			BlockKit.box(_root, Vector3(0.28, 2.2, 0.24), Vector3(x, 1.1, post_z), _concrete)
+		BlockKit.box(_root, Vector3(0.28, 0.22, GATE_TO_Z - GATE_FROM_Z + 0.44), Vector3(x, 2.3, (GATE_FROM_Z + GATE_TO_Z) / 2.0), _concrete)
 
 
 func _front_wall() -> void:
