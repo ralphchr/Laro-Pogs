@@ -45,18 +45,18 @@ static func baldosa_border() -> ImageTexture:
 
 
 ## The notice board: pale papers pinned to cork, a few with a heading and the rest with hand-written
-## lines (scribbles, no real words and no names). 48x24.
+## lines (scribbles, no real words and no names). 96x48.
 static func notice_board() -> ImageTexture:
-	var image := Image.create(48, 24, false, Image.FORMAT_RGBA8)
+	var image := Image.create(96, 48, false, Image.FORMAT_RGBA8)
 	image.fill(CORK)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 1996
 	# x, y, width, height, paper, heading ("" for a hand-written one).
 	var papers: Array = [
-		[1, 2, 13, 11, PixelTextures.CHALK, "LINIS"], [16, 1, 10, 9, PixelTextures.YELLOW.lightened(0.5), ""],
-		[28, 2, 9, 12, PixelTextures.PINK.lightened(0.55), ""], [38, 1, 9, 10, PixelTextures.CHALK, "PULONG"],
-		[3, 14, 12, 9, PixelTextures.PINK.lightened(0.55), ""], [17, 12, 12, 11, PixelTextures.CHALK, ""],
-		[31, 15, 15, 8, PixelTextures.YELLOW.lightened(0.5), ""]]
+		[2, 3, 24, 20, PixelTextures.CHALK, "LINIS"], [30, 2, 20, 16, PixelTextures.YELLOW.lightened(0.5), ""],
+		[54, 3, 19, 22, PixelTextures.PINK.lightened(0.55), ""], [76, 2, 20, 18, PixelTextures.CHALK, "ABISO"],
+		[4, 27, 24, 19, PixelTextures.PINK.lightened(0.55), ""], [32, 22, 26, 24, PixelTextures.CHALK, ""],
+		[62, 29, 30, 17, PixelTextures.YELLOW.lightened(0.5), ""]]
 	for paper: Array in papers:
 		var rect := Rect2i(paper[0], paper[1], paper[2], paper[3])
 		image.fill_rect(Rect2i(rect.position + Vector2i(1, 1), rect.size), CORK.darkened(0.25))
