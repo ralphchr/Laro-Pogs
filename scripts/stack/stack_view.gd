@@ -51,6 +51,13 @@ var _tween: Tween
 var _pog_mesh := _make_pog_mesh()
 
 
+func _ready() -> void:
+	# The street's concrete (GDD §7). The ground material tiles it once per metre.
+	var plane := ($Ground as MeshInstance3D).mesh as PlaneMesh
+	var ground := plane.material as StandardMaterial3D
+	ground.albedo_texture = PixelTextures.road()
+
+
 ## Rebuilds the visible stack. Index 0 = top.
 func show_stack(stack: Array[PogData]) -> void:
 	if _tween:
