@@ -11,6 +11,8 @@ const SETTLE_PAUSE := 0.4
 const _TEST_MENU_TITLE := "Laro, Pogs!\nPick an opponent.  (F1: tuning panel)"
 ## The fiesta tournament is played on the plaza's long table: no house rule, no surface bonus.
 const _TOURNAMENT_SURFACE := "Mesa sa plaza"
+## Said above the rules when a rival is played again after the fiesta tournament was won (GDD §6).
+const _REMATCH_TEXT := "Harder rematch (you won the fiesta)"
 ## How each house rule is worded on screen.
 const _HOUSE_RULE_TEXT: Dictionary[MatchEnums.HouseRule, String] = {
 	MatchEnums.HouseRule.NONE: "none",
@@ -38,6 +40,8 @@ var _npc: NpcData
 var _story := false
 ## Whether this is a fiesta tournament round: staked pogs come back and no rival flag is set.
 var _tournament := false
+## Whether this is the harder post-game rematch against a rival (see effective_rules).
+var _rematch := false
 ## The player's own pogs taken out of the bag for this match.
 var _staked: Array[PogData] = []
 ## Commons the kagawad lends so a thin bag can still meet a tournament stake. Never kept.
@@ -72,7 +76,9 @@ func _ready() -> void:
 		_lent = lent_pogs(GameState.bag.size(), SceneFlow.current_npc.opponent)
 		_challenge(tournament_npc(SceneFlow.current_npc))
 	elif _story:
-		_challenge(SceneFlow.current_npc)
+		var won := GameState.has_flag(Tournament.WON_FLAG)
+		_rematch = has_rematch(SceneFlow.current_npc) and won
+		_challenge(effective_rules(SceneFlow.current_npc, won))
 	else:
 		if GameState.player_name.is_empty():
 			GameState.new_game("Tester")
@@ -97,6 +103,25 @@ static func new_state(npc: NpcData, slammer: SlammerData, stake_per_side: int) -
 	match_state.house_rule = npc.house_rule
 	match_state.surface_bonus = npc.surface_bonus
 	return match_state
+
+
+## Whether npc has a harder post-game version of its rule or its opponent (GDD §6).
+static func has_rematch(npc: NpcData) -> bool:
+	return npc.postgame_house_rule != MatchEnums.HouseRule.NONE or npc.postgame_opponent != null
+
+
+## The NPC to play: after the fiesta tournament is won, its post-game rule and opponent where it has
+## them (a NONE rule or a null opponent keeps the normal one). Returns npc itself if nothing changes.
+## Winning again sets no new flag: GameState.apply_match_result still sees the same id.
+static func effective_rules(npc: NpcData, won_tournament: bool) -> NpcData:
+	if not won_tournament or not has_rematch(npc):
+		return npc
+	var harder := npc.duplicate() as NpcData
+	if npc.postgame_house_rule != MatchEnums.HouseRule.NONE:
+		harder.house_rule = npc.postgame_house_rule
+	if npc.postgame_opponent != null:
+		harder.opponent = npc.postgame_opponent
+	return harder
 
 
 ## The same resident as a tournament opponent: their way of playing, on the plaza's table.
@@ -217,6 +242,8 @@ func _challenge(npc: NpcData) -> void:
 		buttons["Pick your pogs"] = _open_stake_picker
 	buttons[_leave_label()] = _leave
 	var text := pre_match_text(npc, pool.size())
+	if _rematch:
+		text = "%s\n%s" % [_REMATCH_TEXT, text]
 	if _tournament:
 		text = "Fiesta tournament · %s\n%s\nYour staked pogs are not at risk." % [
 				GameState.tournament.bracket.round_name(), text]
