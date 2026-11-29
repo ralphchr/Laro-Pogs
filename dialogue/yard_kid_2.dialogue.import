@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://7c5krqnc0q6k"
+path="res://.godot/imported/yard_kid_2.dialogue-14f8252319bc2a7212b7584fce33a035.tres"
+
+[deps]
+
+source_file="res://dialogue/yard_kid_2.dialogue"
+dest_files=["res://.godot/imported/yard_kid_2.dialogue-14f8252319bc2a7212b7584fce33a035.tres"]
+
+[params]
+
+defaults=true
