@@ -10,9 +10,9 @@ Each wave is at most 3–4 agents on separate branches. A wave starts when the p
 | Wave | What | Needs the owner? |
 |---|---|---|
 | **1: engines** (done, merged) | House rules (3 new). Area framework + lighting + the basketball court as the second area. Tournament logic and bracket. | No. All of it is in GDD §3–§7. |
-| **2: content** (now) | Pog catalogue to 60–100 designs, with album sets and their rewards (`phase3-pog-catalogue.md`). Rival 2 on the court, plus the real `current_area` save field (`phase3-rival-2.md`). The school yard and rival 3 (`phase3-school-yard.md`). | Approved. Rival names, looks and traits are the agents' choices; the owner may veto them in the PRs. |
-| **3: content** | Rivals 4–6, the remaining areas, story beats, NPC residents for each area. | Yes |
-| **4: finale** | The fiesta plaza at night, the tournament UI, the ending, the post-game (rematches with harder rules). | Yes |
+| **2: content** (done, merged) | Pog catalogue to 60–100 designs, with album sets and their rewards (`phase3-pog-catalogue.md`). Rival 2 on the court, plus the real `current_area` save field (`phase3-rival-2.md`). The school yard and rival 3 (`phase3-school-yard.md`). | Approved. Rival names, looks and traits are the agents' choices; the owner may veto them in the PRs. |
+| **3: content and finale** (now) | The alley and rival 4 (`phase3-alley.md`). The creek and rival 5 (`phase3-creek.md`). The fiesta plaza, tournament screen, tournament matches and the ending (`phase3-plaza-finale.md`). Core: two PROVISIONAL combined house rules and `SlamOutcome.handed_over`. | No: the owner's autopilot order says to choose provisional rules for rivals 5 and 6 and keep going. |
+| **4: last rival and post-game** | The barangay hall and rival 6 (gate: rivals 3, 4 and 5 beaten). Stack animation for handed-over pogs. Post-game rematches with harder rules. | No (provisional rules) |
 
 ## Wave 1 (briefs in `docs/tasks/`)
 - `feat/house-rules` (`phase3-house-rules.md`): rules, controller and picker UI for `MISS_HANDS_STACK`, `DOUBLE_STACK`, `CHOOSE_TOP`.
@@ -34,8 +34,8 @@ The GDD fixes: ~8 areas (street, basketball court, sari-sari store, school yard,
 | 2. (name TBD) | Basketball court | Painted semento | Miss hands the stack over | fixed | beat rival 1 |
 | 3. (name TBD) | School yard | Packed dirt (lupa) | Double-height stack | open | beat rival 2 |
 | 4. (name TBD) | Alley | Plywood table (mesa) | Choose your top pogs | open | beat rival 2 |
-| 5. (name TBD) | Creek | Packed dirt, damp | **OPEN, owner (wave 3): a fifth rule, or a mix of two** | open | beat rival 2 |
-| 6. (name TBD) | Barangay hall | Tiled floor | **OPEN, owner (wave 3): a sixth rule, or all rules in one** | last | beat rivals 3, 4 and 5 |
+| 5. (name TBD) | Creek | Packed dirt, damp | **PROVISIONAL, owner may veto:** `TWO_SLAMS_MISS_HANDS` (two slams a turn, but a miss hands the stack over) | open | beat rival 2 |
+| 6. (name TBD) | Barangay hall | Tiled floor | **PROVISIONAL, owner may veto:** `DOUBLE_CHOOSE_TOP` (double-height stack, and the player chooses the top) | last | beat rivals 3, 4 and 5 |
 | Fiesta tournament | Plaza, fiesta night | n/a | Staked pogs not at risk | finale | beat rival 6 |
 
 Other open choices:
