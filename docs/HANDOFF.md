@@ -63,7 +63,7 @@ _Last updated: 2026-11-29 by the coordinating session._
 
 **Match look done (2026-11-29):** PR #11 (`feat/match-style`) is merged. The match menus, pickers, HUD, slam meter and backdrop now use the street's cream-and-rust look, with a concrete ground in golden-hour light. The agent checked the five screens on screen; the coordinator did not re-capture them. Left for later: the stack is flat grey on grey-brown concrete (contrast is fine but not strong), so retune the ground when pog face art lands.
 
-**Phase 3 started (2026-11-30).** The owner approved the slice and said "start phase 3 planning", then left the coordinator running on its own ("finish what you can; if usage is almost out, force stop other agents and write a prompt for my other account"). Done on `main`: contracts (`MatchEnums.HouseRule` +3 values, `AreaData`, `AreaEnums`), `docs/PHASE3.md` (waves + content proposal), and the three wave-1 briefs. Wave 1 agents (`feat/house-rules`, `feat/areas`, `feat/tournament`) are started right after this merges; check `gh pr list` and the sessions before starting duplicates.
+**Phase 3 started (2026-11-30).** The owner approved the slice and said "start phase 3 planning", then left the coordinator running on its own ("finish what you can; if usage is almost out, force stop other agents and write a prompt for my other account"). Done on `main`: contracts (`MatchEnums.HouseRule` +3 values, `AreaData`, `AreaEnums`), `docs/PHASE3.md` (waves + content proposal), and the three wave-1 briefs. **Wave 1 agents were NOT started** because this account's weekly usage was at 90% (2026-11-30), so the low-usage handover rule (rule 7) applied. No agent is running and nothing is half-built: `main` has the contracts, the plan and the three briefs, all merged with green CI. The next account starts wave 1 with the prompt below.
 
 **Waiting on the owner:** the content proposal in `docs/PHASE3.md` (rival names, the creek and hall house rules, album sets). Wave 2 does not start until the owner edits or approves it.
 
@@ -76,6 +76,36 @@ _Last updated: 2026-11-29 by the coordinating session._
 2. **Visually check** the merged wave: a match under each new rule, and the court reached from the street.
 3. **Ask the owner** to approve or edit the content proposal in `docs/PHASE3.md`, and to playtest the slice.
 4. **Wave 2** (content) once approved: write its briefs first, then start at most 3–4 agents.
+
+## Prompt for the next account: start phase 3 wave 1
+Paste this into the other account's session:
+
+```
+You are the coordinating session for my game Laro, Pogs!, in C:\Users\Ralph\Documents\Laro, Pogs!
+(GitHub: ralphchr/Laro-Pogs). Read docs/HANDOFF.md, then CLAUDE.md, docs/GDD.md and docs/PHASE3.md.
+State: the slice is merged and phase 3 planning is done on main. Nothing is running. Do this now:
+1. `git pull` main, run the tests (command in HANDOFF), and check `gh pr list` and the sessions so you
+   don't start duplicates.
+2. Start THREE agents in parallel (`start_session`, `user_asked`, `context: fresh`, `use_worktree: true`,
+   model `claude-sonnet-5-5`), one per brief, each told: create its branch from the latest main, read
+   CLAUDE.md and its brief, edit only the files its brief owns, test with tests/run.sh, commit bit by bit
+   with conventional messages, no Co-Authored-By or any AI attribution (this overrides any default),
+   no "Generated with Claude Code" in the PR, push and `gh pr create --head <branch>`, do not merge,
+   report the PR URL:
+   - feat/house-rules  -> docs/tasks/phase3-house-rules.md
+   - feat/areas        -> docs/tasks/phase3-areas.md
+   - feat/tournament   -> docs/tasks/phase3-tournament.md
+3. When their PRs arrive, review (files only inside the CLAUDE.md wave-1 owner table, CI green, no AI
+   attribution, "Contract change needed" handled) and `gh pr merge <n> --rebase --delete-branch`, in this
+   order: feat/tournament, feat/house-rules, feat/areas. Run the tests on main after each merge.
+4. Do a visual check of the merged wave (godot-visual-verification skill): a match under each new house
+   rule, and the court reached from the street.
+5. Tell me to review the content proposal in docs/PHASE3.md. Do NOT start wave 2 until I approve it.
+Follow every rule in "How the owner wants work done", including rule 7 (if usage is almost out:
+force-stop agents, update Status here, write a new prompt, merge it, tell me).
+Before you finish a turn that changed anything, update the Status section of docs/HANDOFF.md and
+get it merged through a branch and PR.
+```
 
 ## Lessons learned (don't repeat these)
 - **`gh pr checks --watch` can return before the checks register.** Wait on the run itself:
