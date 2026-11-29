@@ -19,6 +19,7 @@ const SCREENS: Dictionary[StringName, PackedScene] = {
 var player: OverworldPlayer
 
 @onready var _ui: CanvasLayer = $UI
+@onready var _hud: Label = $UI/HUD
 
 
 func _ready() -> void:
@@ -36,6 +37,8 @@ func _ready() -> void:
 	_add_residents(street)
 	# Arriving on the street is an area transition (GDD §6).
 	GameState.save_game()
+	GameState.changed.connect(_refresh_hud)
+	_refresh_hud()
 
 
 func _exit_tree() -> void:
@@ -56,6 +59,15 @@ func open_screen(screen: StringName) -> void:
 	_ui.add_child(menu)
 	menu.closed.connect(_on_screen_closed.bind(menu))
 	menu.open()
+
+
+func _refresh_hud() -> void:
+	var junk := 0
+	for count: int in GameState.junk.values():
+		junk += count
+	_hud.text = "%s · %s\nBag %d · Album %d · Junk %d\nTab/I: bag" % [
+		GameState.player_name, GameState.reputation_title(),
+		GameState.bag.size(), GameState.album.size(), junk]
 
 
 ## One NPC at every marker under NpcSpots that has data under the marker's name.
