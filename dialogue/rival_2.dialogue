@@ -10,7 +10,7 @@ else
 	Rina: Isa lang ang rule ko. Talo ang mintis.
 	Rina: Pag tumira ka tapos wala kang nabaliktad, hindi lang turn mo ang mawawala. Sa'kin na ang buong natitirang tumpok. Tapos ang laro.
 	Rina: Kaya hindi ako nagmamadali. Binibilang ko muna lahat bago ako tumira. Dapat ikaw din.
-	Rina: Pinturado 'tong semento, makinis. Madali kumalas ang pog dito, para sa'ting dalawa. Konti lang 'yun.
+	Rina: Pinturado 'tong semento, madulas. Mas madaling mabaliktad ang pog dito, para sa'ting dalawa. Konti lang 'yun.
 if GameState.has_flag("beat_rival_2")
 	Rina: Ano, bawi? Apat hanggang walo ang tinatanggap ko.
 else
