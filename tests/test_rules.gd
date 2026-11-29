@@ -194,8 +194,7 @@ func test_two_slams_passes_the_turn_every_second_slam() -> void:
 	var player := MatchEnums.Side.PLAYER
 	var opponent := MatchEnums.Side.OPPONENT
 	var rules := MatchRules.new(_bare_tuning())
-	rules.house_rule = MatchEnums.HouseRule.TWO_SLAMS
-	check_eq(_turn_log(rules, 6), [
+	check_eq(_turn_log(rules, 6, MatchEnums.HouseRule.TWO_SLAMS), [
 		[player, 1], [player, 0], [opponent, 1], [opponent, 0], [player, 1], [player, 0],
 	], "[slammer, slams_this_turn after]")
 
@@ -349,9 +348,10 @@ func _state(rules: MatchRules, n: int, rng: RandomNumberGenerator) -> MatchState
 
 
 ## Who slammed and the slams left counted in that turn, for a few slams that flip nothing.
-func _turn_log(rules: MatchRules, slams: int) -> Array:
+func _turn_log(rules: MatchRules, slams: int, house_rule: MatchEnums.HouseRule = MatchEnums.HouseRule.NONE) -> Array:
 	var rng := _rng(SEED)
 	var state := _state(rules, 3, rng)
+	state.house_rule = house_rule
 	var rows: Array = []
 	for _i: int in slams:
 		var outcome := rules.resolve_slam(state, SlamAttempt.make(0.0, 0.0), rng)

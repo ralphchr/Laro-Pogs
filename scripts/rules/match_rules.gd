@@ -19,8 +19,6 @@ const _BEATS: Dictionary = {
 const _SLAMS_PER_TURN: Dictionary = {MatchEnums.HouseRule.TWO_SLAMS: 2}
 
 var tuning: MatchTuning
-## The house rule of the match being played (NpcData.house_rule). Set it before the first slam.
-var house_rule: MatchEnums.HouseRule = MatchEnums.HouseRule.NONE
 
 
 func _init(p_tuning: MatchTuning) -> void:
@@ -53,7 +51,7 @@ func flip_probability(attempt: SlamAttempt, slammer: SlammerData, surface_bonus:
 
 ## Resolves one slam by state.turn: rolls every pog, moves won pogs to that side,
 ## removes them from the stack, increments slam_count and, after the turn's last slam
-## (see house_rule), passes the turn.
+## (see state.house_rule), passes the turn.
 func resolve_slam(state: MatchState, attempt: SlamAttempt, rng: RandomNumberGenerator) -> SlamOutcome:
 	var outcome := SlamOutcome.new()
 	outcome.slammer_side = state.turn
@@ -76,7 +74,7 @@ func resolve_slam(state: MatchState, attempt: SlamAttempt, rng: RandomNumberGene
 	pile.append_array(outcome.won)
 	state.slam_count += 1
 	state.slams_this_turn += 1
-	if state.slams_this_turn >= _SLAMS_PER_TURN.get(house_rule, 1):
+	if state.slams_this_turn >= _SLAMS_PER_TURN.get(state.house_rule, 1):
 		state.slams_this_turn = 0
 		state.turn = MatchEnums.Side.OPPONENT if player_slammed else MatchEnums.Side.PLAYER
 	return outcome
