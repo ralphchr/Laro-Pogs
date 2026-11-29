@@ -3,6 +3,9 @@ extends Node3D
 ## Owner: feat/flow-world. The street with its residents (GDD §2, §6).
 
 const STREET_SCENE := preload("res://scenes/overworld/street.tscn")
+const NPC_SCENE := preload("res://scenes/npc/npc.tscn")
+## The box that stops the player walking through a resident, standing on their feet.
+const NPC_BODY_SIZE := Vector3(0.6, 1.4, 0.4)
 ## Where a demo run saves, so running this scene on its own never replaces the player's save.
 const DEMO_SAVE_PATH := "user://demo_save.json"
 
@@ -22,6 +25,7 @@ func _ready() -> void:
 	if SceneFlow.return_position.is_finite():
 		player.position = SceneFlow.return_position
 		(street.get_node(^"Camera") as StreetCamera).snap()
+	_add_residents(street)
 	# Arriving on the street is an area transition (GDD §6).
 	GameState.save_game()
 
@@ -29,3 +33,47 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if SceneFlow.world == self:
 		SceneFlow.world = null
+
+
+## One NPC at every marker under NpcSpots that has data under the marker's name.
+func _add_residents(street: Street) -> void:
+	for spot: Node in street.get_node(^"NpcSpots").get_children():
+		var marker := spot as Marker3D
+		if marker == null:
+			continue
+		var data := SceneFlow.npc_data(marker.name)
+		if data:
+			_add_resident(data, marker.global_position)
+
+
+func _add_resident(data: NpcData, at: Vector3) -> void:
+	var npc := NPC_SCENE.instantiate() as Npc
+	npc.name = data.id
+	npc.data = data
+	add_child(npc)
+	npc.global_position = at
+	var height := PixelSprites.ADULT_HEIGHT if data.look.is_adult else PixelSprites.KID_HEIGHT
+	var sprite := npc.get_node(^"Sprite") as AnimatedSprite3D
+	# Npc lifts the picture by an offset and stand_up lifts the node; both would float it.
+	sprite.offset = Vector2.ZERO
+	BlockKit.stand_up(sprite, height)
+	BlockKit.add_shadow(npc, height)
+	BlockKit.solid(npc, NPC_BODY_SIZE, Vector3(0.0, NPC_BODY_SIZE.y / 2.0, 0.0))
+	npc.talk_started.connect(_on_talk_started)
+	npc.talk_finished.connect(_on_talk_finished)
+
+
+func _on_talk_started(npc: Npc) -> void:
+	player.input_enabled = false
+	npc.face(player.global_position)
+
+
+func _on_talk_finished(_npc: Npc) -> void:
+	# A queued match or menu keeps the player frozen.
+	if not SceneFlow.run_pending():
+		# Deferred, so the press that closed the balloon can't start the talk again.
+		_free_player.call_deferred()
+
+
+func _free_player() -> void:
+	player.input_enabled = true
