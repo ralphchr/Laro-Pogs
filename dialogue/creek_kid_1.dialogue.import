@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://di7km478ix8yn"
+path="res://.godot/imported/creek_kid_1.dialogue-badf73022cf6dbc6794ae3a5f1e81b4f.tres"
+
+[deps]
+
+source_file="res://dialogue/creek_kid_1.dialogue"
+dest_files=["res://.godot/imported/creek_kid_1.dialogue-badf73022cf6dbc6794ae3a5f1e81b4f.tres"]
+
+[params]
+
+defaults=true
