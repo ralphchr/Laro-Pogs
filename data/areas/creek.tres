@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AreaData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/area_data.gd" id="1_area"]
+
+[resource]
+script = ExtResource("1_area")
+id = &"creek"
+display_name = "Creek"
+scene_path = "res://scenes/areas/creek.tscn"
+lighting = 1
+gate_flag = &"beat_rival_2"
+closed_hint = "Ayaw ka pang papuntahin sa sapa. Talunin mo muna si Rina sa court."
