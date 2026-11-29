@@ -23,6 +23,16 @@ const DROP_TIME := 0.25
 const STAGGER_TIME := 0.2
 const FLIGHT_TIME := 0.8
 
+## Handover (a miss gives the stack away): how far the stack slides, in metres, towards
+## the receiver. The player's side is the bottom of the screen (towards the camera, +z),
+## the opponent's the top (away from it, -z).
+const HANDOVER_DISTANCE := 0.75
+## Sideways wobble of each slid pog, so the pile reads as pushed rather than teleported.
+const HANDOVER_JITTER := 0.03
+## Seconds: one pog's slide, and the spread between the top pog starting and the bottom one.
+const HANDOVER_TIME := 0.45
+const HANDOVER_STAGGER := 0.2
+
 ## Landing distance from the stack as (min, max): flipped and edge pogs, then knocked away ones.
 const NEAR_RING := Vector2(0.65, 0.9)
 const FAR_RING := Vector2(1.3, 1.55)
@@ -98,7 +108,7 @@ func play_outcome(outcome: SlamOutcome) -> void:
 		var arc: float = ARCS[outcome.landings[i]]
 		_tween.tween_method(_fly.bind(pog, pog.transform, ends[i], arc), 0.0, 1.0, FLIGHT_TIME) \
 				.set_delay(DROP_TIME + STAGGER_TIME * i / ends.size())
-	_tween.finished.connect(_on_slam_finished)
+	_tween.finished.connect(_on_slam_finished.bind(outcome))
 
 
 ## The stack's rect on screen, for SlamInput's aim target: a square centred on the
@@ -154,6 +164,18 @@ func plan_landings(landings: Array[MatchEnums.Landing]) -> Array[Transform3D]:
 	return ends
 
 
+## Where each pog in `from` ends up when the stack is handed to `receiver`: slid across
+## the table past the stack, same height and face-down, with a hair of sideways wobble.
+## An empty `from` plans no move.
+func plan_handover(from: Array[Transform3D], receiver: MatchEnums.Side) -> Array[Transform3D]:
+	var ends: Array[Transform3D] = []
+	var direction := 1.0 if receiver == MatchEnums.Side.PLAYER else -1.0
+	for pose: Transform3D in from:
+		var wobble := rng.randf_range(-HANDOVER_JITTER, HANDOVER_JITTER)
+		ends.append(Transform3D(pose.basis, pose.origin + Vector3(wobble, 0.0, direction * HANDOVER_DISTANCE)))
+	return ends
+
+
 ## Tween step: blends a pog between two poses along a parabolic arc.
 func _fly(t: float, pog: Node3D, from: Transform3D, to: Transform3D, arc: float) -> void:
 	var pose := from.interpolate_with(to, t)
@@ -161,9 +183,24 @@ func _fly(t: float, pog: Node3D, from: Transform3D, to: Transform3D, arc: float)
 	pog.transform = pose
 
 
-func _on_slam_finished() -> void:
+func _on_slam_finished(outcome: SlamOutcome) -> void:
 	($Slammer as Node3D).hide()
-	outcome_finished.emit()
+	if outcome.handed_over.is_empty():
+		outcome_finished.emit()
+		return
+	# Rules say who got the stack; the pogs just slide to that side, top one first.
+	var nodes: Array[Node3D] = []
+	var from: Array[Transform3D] = []
+	for i: int in outcome.stack_before.size():
+		if outcome.handed_over.has(outcome.stack_before[i]):
+			nodes.append($Pogs.get_child(i) as Node3D)
+			from.append(nodes[-1].transform)
+	var receiver := MatchEnums.Side.OPPONENT if outcome.slammer_side == MatchEnums.Side.PLAYER else MatchEnums.Side.PLAYER
+	var ends := plan_handover(from, receiver)
+	_tween = create_tween().set_parallel()
+	for i: int in nodes.size():
+		_tween.tween_property(nodes[i], ^"transform", ends[i], HANDOVER_TIME) 				.set_delay(HANDOVER_STAGGER * i / nodes.size()).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN_OUT)
+	_tween.finished.connect(outcome_finished.emit)
 
 
 func _spot(angle: float, ring: Vector2) -> Vector3:
