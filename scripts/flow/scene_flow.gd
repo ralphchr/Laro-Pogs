@@ -13,6 +13,8 @@ var current_npc: NpcData
 var return_position: Vector3 = Vector3.INF
 ## Set by new_game(): the street plays dialogue/intro.dialogue once when it next opens.
 var play_intro: bool = false
+## The street currently shown, or null. World sets and clears it.
+var world: World
 
 
 ## The NPC with this id (data/npcs/<id>.tres), or null if there is none.
