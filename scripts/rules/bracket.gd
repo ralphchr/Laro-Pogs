@@ -117,8 +117,8 @@ func entrants(round_index: int) -> Array[StringName]:
 func to_dict() -> Dictionary:
 	var rounds: Array = []
 	for round_ids: Array[StringName] in _rounds:
-		rounds.append(round_ids.map(String))
-	return {"rounds": rounds, "round": _round, "player_alive": _player_alive, "strength": _strength}
+		rounds.append(round_ids.map(func(id: StringName) -> String: return String(id)))
+	return {"rounds": rounds, "round": _round, "player_alive": _player_alive, "strength": _strength.duplicate()}
 
 
 ## From to_dict. Only call with data that passed is_valid_dict.
