@@ -2,12 +2,12 @@ class_name World
 extends Node3D
 ## Owner: feat/flow-world. The street with its residents (GDD §2, §6).
 
-const STREET_SCENE := preload("res://scenes/overworld/street.tscn")
 const NPC_SCENE := preload("res://scenes/npc/npc.tscn")
 ## The box that stops the player walking through a resident, standing on their feet.
 const NPC_BODY_SIZE := Vector3(0.6, 1.4, 0.4)
 ## Where a demo run saves, so running this scene on its own never replaces the player's save.
 const DEMO_SAVE_PATH := "user://demo_save.json"
+const HINT_SECONDS := 3.0
 const INTRO_DIALOGUE := "res://dialogue/intro.dialogue"
 ## The menus open_screen() knows.
 const SCREENS: Dictionary[StringName, PackedScene] = {
@@ -16,11 +16,15 @@ const SCREENS: Dictionary[StringName, PackedScene] = {
 	&"bag": preload("res://scenes/screens/bag_screen.tscn"),
 }
 
-## The kid the player walks around as, spawned by the street.
+## The kid the player walks around as, spawned by the area.
 var player: OverworldPlayer
+
+var _area: AreaScene
+var _hint_tween: Tween
 
 @onready var _ui: CanvasLayer = $UI
 @onready var _hud: Label = $UI/HUD
+@onready var _hint: Label = $UI/Hint
 
 
 func _ready() -> void:
@@ -29,15 +33,7 @@ func _ready() -> void:
 		GameState.save_path = DEMO_SAVE_PATH
 		GameState.new_game("Tester")
 	SceneFlow.world = self
-	var street := STREET_SCENE.instantiate() as Street
-	add_child(street)
-	player = street.player
-	if SceneFlow.return_position.is_finite():
-		player.position = SceneFlow.return_position
-		(street.get_node(^"Camera") as StreetCamera).snap()
-	_add_residents(street)
-	# Arriving on the street is an area transition (GDD §6).
-	GameState.save_game()
+	_load_area()
 	GameState.changed.connect(_refresh_hud)
 	_refresh_hud()
 	if SceneFlow.play_intro:
@@ -54,6 +50,25 @@ func _unhandled_input(event: InputEvent) -> void:
 	if player.input_enabled and event.is_action_pressed(&"open_bag"):
 		get_viewport().set_input_as_handled()
 		open_screen(&"bag")
+
+
+## Swaps in the area SceneFlow.current_area names, arriving at SceneFlow.current_entry.
+func show_area() -> void:
+	remove_child(_area)
+	_area.queue_free()
+	_load_area()
+
+
+## Shows a line for a moment, e.g. why a way is closed.
+func show_hint(text: String) -> void:
+	_hint.text = text
+	_hint.modulate.a = 1.0
+	_hint.visible = true
+	if _hint_tween:
+		_hint_tween.kill()
+	_hint_tween = create_tween()
+	_hint_tween.tween_interval(HINT_SECONDS)
+	_hint_tween.tween_callback(_hint.hide)
 
 
 ## Opens one of the SCREENS over the street. The player stands still until it closes.
@@ -82,22 +97,42 @@ func _refresh_hud() -> void:
 		GameState.bag.size(), GameState.album.size(), junk]
 
 
+## Builds the current area and puts the player in it: where they stood before a match, else at the
+## entry they came through. Arriving is an area transition, so it autosaves (GDD §6).
+func _load_area() -> void:
+	var data := SceneFlow.area_data(SceneFlow.current_area)
+	if data == null:
+		push_error("No area to show: %s" % SceneFlow.current_area)
+		data = SceneFlow.area_data(SceneFlow.STREET)
+	_area = (load(data.scene_path) as PackedScene).instantiate() as AreaScene
+	add_child(_area)
+	player = _area.player
+	if SceneFlow.return_position.is_finite():
+		player.position = SceneFlow.return_position
+	else:
+		player.position = _area.entry_position(SceneFlow.current_entry)
+	(_area.get_node(^"Camera") as StreetCamera).snap()
+	_hint.hide()
+	_add_residents(_area)
+	GameState.save_game()
+
+
 ## One NPC at every marker under NpcSpots that has data under the marker's name.
-func _add_residents(street: Street) -> void:
-	for spot: Node in street.get_node(^"NpcSpots").get_children():
+func _add_residents(area: AreaScene) -> void:
+	for spot: Node in area.get_node(^"NpcSpots").get_children():
 		var marker := spot as Marker3D
 		if marker == null:
 			continue
 		var data := SceneFlow.npc_data(marker.name)
 		if data:
-			_add_resident(data, marker.global_position)
+			_add_resident(area, data, marker.global_position)
 
 
-func _add_resident(data: NpcData, at: Vector3) -> void:
+func _add_resident(area: AreaScene, data: NpcData, at: Vector3) -> void:
 	var npc := NPC_SCENE.instantiate() as Npc
 	npc.name = data.id
 	npc.data = data
-	add_child(npc)
+	area.add_child(npc)
 	npc.global_position = at
 	var height := PixelSprites.ADULT_HEIGHT if data.look.is_adult else PixelSprites.KID_HEIGHT
 	var sprite := npc.get_node(^"Sprite") as AnimatedSprite3D
