@@ -14,6 +14,7 @@ const SCREENS: Dictionary[StringName, PackedScene] = {
 	&"sari_sari": preload("res://scenes/screens/sari_sari_screen.tscn"),
 	&"magbobote": preload("res://scenes/screens/magbobote_screen.tscn"),
 	&"bag": preload("res://scenes/screens/bag_screen.tscn"),
+	&"tournament": preload("res://scenes/screens/tournament_screen.tscn"),
 }
 
 ## The kid the player walks around as, spawned by the area.
@@ -163,8 +164,10 @@ func _on_intro_closed() -> void:
 
 func _on_screen_closed(menu: MenuScreen) -> void:
 	menu.queue_free()
-	# Deferred, so the press that closed the menu can't reach the player.
-	_free_player.call_deferred()
+	# A menu may queue a match (the tournament board), which keeps the player frozen.
+	if not SceneFlow.run_pending():
+		# Deferred, so the press that closed the menu can't reach the player.
+		_free_player.call_deferred()
 
 
 func _free_player() -> void:
