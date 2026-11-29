@@ -1,6 +1,7 @@
 extends Node
-## Owner: integration. Wires MatchRules, OpponentAI, the UI and StackView into one playable match.
-## Prototype loop (GDD §3.1, §10): pick an opponent → stake → bato-bato-pik → alternate slams → result → again.
+## Owner: feat/match-story. Wires MatchRules, OpponentAI, the UI and StackView into one playable match
+## (GDD §3.1): stake → bato-bato-pik → slams in turn → result. It is played against SceneFlow.current_npc;
+## without one (F6), a test menu offers the four opponent templates.
 
 ## Pacing only; outcomes never depend on these.
 const OPPONENT_THINK_TIME := 0.6
@@ -25,7 +26,7 @@ var _opponents: Array[OpponentTemplate] = [
 	preload("res://data/opponents/sharp.tres"),
 ]
 var _player_slammer := SlammerData.make(&"starter", "Starter pamato", 0.5, 0.5)
-var _opponent: OpponentTemplate
+var _npc: NpcData
 var _last_slam := ""
 var _match_started_ms := 0
 var _pogs_made := 0
@@ -50,7 +51,30 @@ func _ready() -> void:
 	for i: int in STARTING_BAG_SIZE:
 		var rarity := PogData.Rarity.RARE if i == 0 else (PogData.Rarity.UNCOMMON if i < 4 else PogData.Rarity.COMMON)
 		_give_pog(rarity)
-	_show_opponent_menu("Laro, Pogs!\nPick an opponent.  (F1: tuning panel)")
+	if SceneFlow.current_npc != null:
+		_challenge(SceneFlow.current_npc)
+	else:
+		_show_opponent_menu("Laro, Pogs!\nPick an opponent.  (F1: tuning panel)")
+
+
+## Test mode's NPC: plays like template, with no house rule.
+static func stand_in_npc(template: OpponentTemplate) -> NpcData:
+	var npc := NpcData.new()
+	npc.id = template.id
+	npc.display_name = template.display_name
+	npc.opponent = template
+	return npc
+
+
+## A match against npc under its area's rules. The stack is still to be built.
+static func new_state(npc: NpcData, slammer: SlammerData, stake_per_side: int) -> MatchState:
+	var match_state := MatchState.new()
+	match_state.opponent = npc.opponent
+	match_state.player_slammer = slammer
+	match_state.stake_per_side = stake_per_side
+	match_state.house_rule = npc.house_rule
+	match_state.surface_bonus = npc.surface_bonus
+	return match_state
 
 
 func _show_opponent_menu(title: String) -> void:
@@ -62,14 +86,14 @@ func _show_opponent_menu(title: String) -> void:
 	for template: OpponentTemplate in _opponents:
 		var button := Button.new()
 		button.text = "%s  (stakes %d–%d)" % [template.display_name, template.min_stake, template.max_stake]
-		button.pressed.connect(_on_opponent_picked.bind(template))
+		button.pressed.connect(_challenge.bind(stand_in_npc(template)))
 		_menu_box.add_child(button)
 	_menu.show()
 	(_menu_box.get_child(1) as Button).grab_focus.call_deferred()
 
 
-func _on_opponent_picked(template: OpponentTemplate) -> void:
-	_opponent = template
+func _challenge(npc: NpcData) -> void:
+	_npc = npc
 	_menu.hide()
 	_stack_view.show_stack([])
 	_stake_picker.open(bag)
@@ -77,17 +101,15 @@ func _on_opponent_picked(template: OpponentTemplate) -> void:
 
 func _on_stake_chosen(pogs: Array[PogData]) -> void:
 	var n := pogs.size()
-	if not OpponentAI.accepts_stake(_opponent, n):
-		_stake_picker.show_refusal(_opponent.refusal_too_small if n < _opponent.min_stake else _opponent.refusal_too_big)
+	var opponent := _npc.opponent
+	if not OpponentAI.accepts_stake(opponent, n):
+		_stake_picker.show_refusal(opponent.refusal_too_small if n < opponent.min_stake else opponent.refusal_too_big)
 		return
 	_stake_picker.hide()
 	for pog: PogData in pogs:
 		bag.erase(pog)
-	state = MatchState.new()
-	state.opponent = _opponent
-	state.player_slammer = _player_slammer
-	state.stake_per_side = n
-	state.stack = rules.build_stack(pogs, OpponentAI.pick_stake_pogs(_opponent, n, rng), rng)
+	state = new_state(_npc, _player_slammer, n)
+	state.stack = rules.build_stack(pogs, OpponentAI.pick_stake_pogs(opponent, n, rng), rng)
 	_last_slam = ""
 	_stack_view.show_stack(state.stack)
 	_hand_picker.open()
@@ -119,7 +141,7 @@ func _next_turn() -> void:
 
 ## One slam by whoever's turn it is, from the slam input or the AI.
 func _resolve(attempt: SlamAttempt) -> void:
-	var who := "You" if state.turn == MatchEnums.Side.PLAYER else _opponent.display_name
+	var who := "You" if state.turn == MatchEnums.Side.PLAYER else _npc.display_name
 	var outcome := rules.resolve_slam(state, attempt, rng)
 	_last_slam = "%s: aim %d%%, power %d%% → won %d" % [
 			who, roundi(attempt.aim_accuracy * 100), roundi(attempt.power_accuracy * 100), outcome.won.size()]
@@ -138,7 +160,7 @@ func _finish_match() -> void:
 	bag.append_array(state.player_won)
 	# Gate metrics (GDD §10): copy these lines from the output to judge match length and win rate.
 	print("MATCH opponent=%s n=%d slams=%d seconds=%.1f player=%d opponent=%d" % [
-			_opponent.id, state.stake_per_side, state.slam_count, seconds, mine, theirs])
+			state.opponent.id, state.stake_per_side, state.slam_count, seconds, mine, theirs])
 	var verdict := "Panalo ka!" if mine > theirs else ("Talo ka." if mine < theirs else "Tabla!")
 	var gift := ""
 	if bag.is_empty():
@@ -146,16 +168,16 @@ func _finish_match() -> void:
 			_give_pog(PogData.Rarity.COMMON)
 		gift = "\nUbos na pogs mo! Kuya gave you %d commons." % SAFETY_NET_GIFT
 	_show_opponent_menu("%s  You %d – %d %s  (net %+d)\n%d slams in %.0f s.  Bag: %d pogs.%s\n\nPlay again:" % [
-			verdict, mine, theirs, _opponent.display_name, mine - state.stake_per_side,
+			verdict, mine, theirs, _npc.display_name, mine - state.stake_per_side,
 			state.slam_count, seconds, bag.size(), gift])
 
 
 func _update_hud() -> void:
 	_hud.show()
-	var turn := "You" if state.turn == MatchEnums.Side.PLAYER else _opponent.display_name
+	var turn := "You" if state.turn == MatchEnums.Side.PLAYER else _npc.display_name
 	_hud.text = "vs %s   ·   Slam %d   ·   Turn: %s\nYou won %d   ·   %s won %d   ·   Stack %d\n%s" % [
-			_opponent.display_name, state.slam_count + 1, turn,
-			state.player_won.size(), _opponent.display_name, state.opponent_won.size(), state.stack.size(),
+			_npc.display_name, state.slam_count + 1, turn,
+			state.player_won.size(), _npc.display_name, state.opponent_won.size(), state.stack.size(),
 			_last_slam]
 
 
