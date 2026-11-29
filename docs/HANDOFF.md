@@ -47,6 +47,8 @@ _Last updated: 2026-11-29 by the coordinating session._
   - the sari-sari, magbobote and bag screens
 - **Integration contracts:** the full `SceneFlow` API as a stub, and the three briefs `docs/tasks/int-*.md`.
 
+**Resumed 2026-11-29:** three new agents were started on the branches below (sessions `flow-world`, `title-screen`, `match-story`). Next: collect their PRs with `gh pr list` (Next steps 2). If this session is new and no PRs exist yet, check the sessions before starting duplicates.
+
 **Paused mid-work.** On 2026-11-29 the owner stopped the three integration agents before they finished. Their work is pushed to GitHub on these branches (no PRs yet). Resume each one with a new agent (see Next steps 1).
 
 | Branch | Brief | Done (committed) | Left to do |
