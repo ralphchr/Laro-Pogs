@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bedv20o5ctk3l"
+path="res://.godot/imported/alley_kid_2.dialogue-dacfa0adcee6b071e2cb40f0bb4d4dba.tres"
+
+[deps]
+
+source_file="res://dialogue/alley_kid_2.dialogue"
+dest_files=["res://.godot/imported/alley_kid_2.dialogue-dacfa0adcee6b071e2cb40f0bb4d4dba.tres"]
+
+[params]
+
+defaults=true

@@ -1,0 +1,14 @@
+~ start
+if GameState.has_flag("beat_rival_4")
+	Jomar: Balita sa buong eskinita, tinalo mo si Biboy sa sarili niyang mesa.
+else
+	Jomar: Ingat sa sampay, bagong laba 'yan. Papagalitan tayo ni Nanay.
+	Jomar: Kung kay Biboy ka, tingnan mong mabuti kung ano ang ipapatong mo sa ibabaw.
+Jomar: Dito sa baba, walang ganung rule. Balasa lang. Laro?
+- Game.
+	Jomar: Ayos. Sa semento tayo, 'wag malapit sa kanal.
+	do SceneFlow.request_match("alley_kid_2")
+	=> END
+- Hindi muna.
+	Jomar: Sige lang. Dito lang ako hanggang tawagin ako sa bahay.
+	=> END
