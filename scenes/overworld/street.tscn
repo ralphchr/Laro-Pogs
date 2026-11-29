@@ -80,7 +80,7 @@ sign_text = "COURT"
 [node name="YardExit" type="Area3D" parent="Exits"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.9, 0, 0.8)
 script = ExtResource("4")
-prompt = "To the school yard"
+prompt = "To the yard"
 area_id = &"school_yard"
 entry = &"street"
 sign_text = "ESKWELA"
