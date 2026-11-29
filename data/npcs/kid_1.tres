@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/npc_data.gd" id="1_npc"]
+[ext_resource type="Script" path="res://scripts/core/character_look.gd" id="2_look"]
+[ext_resource type="Resource" path="res://dialogue/kid_1.dialogue" id="3_dialogue"]
+[ext_resource type="Resource" path="res://data/opponents/newbie.tres" id="4_opponent"]
+
+[sub_resource type="Resource" id="Resource_look"]
+script = ExtResource("2_look")
+skin = Color(0.824, 0.604, 0.424, 1)
+hair = Color(0.227, 0.141, 0.086, 1)
+shirt = Color(0.949, 0.773, 0.239, 1)
+shorts = Color(0.247, 0.498, 0.416, 1)
+hair_style = 1
+
+[resource]
+script = ExtResource("1_npc")
+id = &"kid_1"
+display_name = "Neneng"
+look = SubResource("Resource_look")
+dialogue = ExtResource("3_dialogue")
+dialogue_start = "start"
+opponent = ExtResource("4_opponent")
