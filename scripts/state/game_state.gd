@@ -27,7 +27,7 @@ const _BLIND_PACK_SIZE := 3
 ## Chance of each rarity per blind-pack pog, indexed by PogData.Rarity.
 const _BLIND_PACK_ODDS: Array[float] = [0.70, 0.22, 0.07, 0.01]
 ## Commons per junk item at the magbobote.
-const _JUNK_VALUES: Dictionary[StringName, int] = {&"bote": 2, &"dyaryo": 1, &"tansan": 1}
+const JUNK_VALUES: Dictionary[StringName, int] = {&"bote": 2, &"dyaryo": 1, &"tansan": 1}
 const _SAFETY_NET_COMMONS := 5
 const _SAFETY_NET_LINE := "Your bag is empty. A kuya hands you %d common pogs."
 
@@ -125,7 +125,7 @@ func trade_all_junk() -> Array[PogData]:
 		return []
 	var total := 0
 	for kind: StringName in junk:
-		total += _JUNK_VALUES.get(kind, 0) * junk[kind]
+		total += JUNK_VALUES.get(kind, 0) * junk[kind]
 	# No rng in this call: starting at the bag size varies the designs from trade to trade.
 	var pogs := PogCatalogue.commons(total, bag.size())
 	junk.clear()
