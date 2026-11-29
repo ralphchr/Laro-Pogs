@@ -14,7 +14,7 @@ const CLASSROOM_HEIGHT := 2.8
 ## The wall that closes the back of the yard past the classrooms.
 const BACK_WALL_Z := -3.85
 const WALL_HEIGHT := 1.4
-## The wall on the right has a gap for the way back to the street, from GATE_FROM_Z to GATE_TO_Z.
+## Both end walls have a gap for a way out, from GATE_FROM_Z to GATE_TO_Z.
 const GATE_FROM_Z := 0.0
 const GATE_TO_Z := 2.0
 ## Invisible blocks stand this far out from the wall's middle, so the player stops at its face.
@@ -94,21 +94,26 @@ func _lamp(at: Vector3) -> void:
 	_root.add_child(light)
 
 
-## Hollow-block walls: the back past the classrooms, the left, and the right with a gate for the way out.
+## Hollow-block walls: the back past the classrooms, and both ends, each with a gate for a way out
+## (the street on the right, the creek on the left).
 func _walls() -> void:
 	var back_from := CLASSROOM_X + CLASSROOM_WIDTH / 2.0 - 0.2
 	var back_length := HALF_WIDTH + 0.3 - back_from
 	_wall(Vector3(back_length, 2.0, 0.25), Vector3(back_from + back_length / 2.0, 1.0, BACK_WALL_Z))
-	var length := FRONT_LIMIT_Z - HOUSE_FRONT_Z
-	_wall(Vector3(0.25, WALL_HEIGHT, length), Vector3(-HALF_WIDTH - 0.2, WALL_HEIGHT / 2.0, HOUSE_FRONT_Z + length / 2.0))
+	for side: float in [-1.0, 1.0]:
+		_gated_wall(side * (HALF_WIDTH + 0.2))
+
+
+## One end wall with its gate.
+func _gated_wall(x: float) -> void:
 	var upper := GATE_FROM_Z - HOUSE_FRONT_Z
-	_wall(Vector3(0.25, WALL_HEIGHT, upper), Vector3(HALF_WIDTH + 0.2, WALL_HEIGHT / 2.0, HOUSE_FRONT_Z + upper / 2.0))
+	_wall(Vector3(0.25, WALL_HEIGHT, upper), Vector3(x, WALL_HEIGHT / 2.0, HOUSE_FRONT_Z + upper / 2.0))
 	var lower := FRONT_LIMIT_Z - GATE_TO_Z
-	_wall(Vector3(0.25, WALL_HEIGHT, lower), Vector3(HALF_WIDTH + 0.2, WALL_HEIGHT / 2.0, GATE_TO_Z + lower / 2.0))
+	_wall(Vector3(0.25, WALL_HEIGHT, lower), Vector3(x, WALL_HEIGHT / 2.0, GATE_TO_Z + lower / 2.0))
 	# The gap is a gate: two posts and a lintel, closed to the player by an unseen block.
 	for post_z: float in [GATE_FROM_Z - 0.1, GATE_TO_Z + 0.1]:
-		BlockKit.box(_root, Vector3(0.3, 2.3, 0.3), Vector3(HALF_WIDTH + 0.2, 1.15, post_z), _concrete)
-	BlockKit.box(_root, Vector3(0.3, 0.25, GATE_TO_Z - GATE_FROM_Z + 0.5), Vector3(HALF_WIDTH + 0.2, 2.4, (GATE_FROM_Z + GATE_TO_Z) / 2.0), _concrete)
+		BlockKit.box(_root, Vector3(0.3, 2.3, 0.3), Vector3(x, 1.15, post_z), _concrete)
+	BlockKit.box(_root, Vector3(0.3, 0.25, GATE_TO_Z - GATE_FROM_Z + 0.5), Vector3(x, 2.4, (GATE_FROM_Z + GATE_TO_Z) / 2.0), _concrete)
 
 
 ## A hollow-block wall with a concrete cap.
