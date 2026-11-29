@@ -63,7 +63,19 @@ _Last updated: 2026-11-29 by the coordinating session._
 
 **Match look done (2026-11-29):** PR #11 (`feat/match-style`) is merged. The match menus, pickers, HUD, slam meter and backdrop now use the street's cream-and-rust look, with a concrete ground in golden-hour light. The agent checked the five screens on screen; the coordinator did not re-capture them. Left for later: the stack is flat grey on grey-brown concrete (contrast is fine but not strong), so retune the ground when pog face art lands.
 
-**Phase 3 started (2026-11-30).** The owner approved the slice and said "start phase 3 planning", then left the coordinator running on its own ("finish what you can; if usage is almost out, force stop other agents and write a prompt for my other account"). Done on `main`: contracts (`MatchEnums.HouseRule` +3 values, `AreaData`, `AreaEnums`), `docs/PHASE3.md` (waves + content proposal), and the three wave-1 briefs. **Wave 1 started (2026-11-30).** The weekly limit was at 90% but the owner said to ignore it and watch only the 5-hour limit (rule 7). Three agents were started on `feat/house-rules`, `feat/areas` and `feat/tournament` (briefs in `docs/tasks/phase3-*.md`). Check `gh pr list` and the sessions before starting duplicates. The prompt below is for a new account taking over; skip step 2 if the agents already exist.
+**Phase 3 started (2026-11-30).** The owner approved the slice and said "start phase 3 planning", then left the coordinator running on its own ("finish what you can; if usage is almost out, force stop other agents and write a prompt for my other account"). Done on `main`: contracts (`MatchEnums.HouseRule` +3 values, `AreaData`, `AreaEnums`), `docs/PHASE3.md` (waves + content proposal), and the three wave-1 briefs. **Wave 1 done and merged (2026-11-30):** PRs #16 (tournament logic), #17 (house rules) and #18 (areas + basketball court). Tests and CI are green on `main`. The weekly limit was ignored on the owner's order (rule 7).
+- **Tournament (`feat/tournament`):** `Bracket`, `Tournament`, GameState hooks and save. Entry fee 20 commons, taken from the bag only, lowest rarity first. Prizes: pog `hari_ng_fiesta` (not in `PogCatalogue`; goes to the album) and slammer `pamato_ng_kampeon`. No UI yet. The match controller must call `GameState.apply_tournament_result(won)` for tournament matches (wave 4).
+- **House rules (`feat/house-rules`):** `MISS_HANDS_STACK`, `DOUBLE_STACK`, `CHOOSE_TOP` work, with a new `TopPicker` ordering step. Balance numbers are in PR #17.
+- **Areas (`feat/areas`):** `SceneFlow.travel_to`, `AreaExit`, four lighting presets (`AreaLighting`), and the court (morning light, closed until `beat_rival_1`, no residents yet; `NpcSpots` has `rival_2`, `court_kid_1`, `court_kid_2`).
+- **Checked on screen by the coordinator:** a real match started from the court, "Back to the street" returned to the court at the same spot, and Continue reloaded into the court. The agents checked each new rule, the court, and all four lighting presets on screen. The coordinator did not re-capture those frames.
+
+**Loose ends from wave 1 (put them in the wave-2 briefs):**
+- **Save gap:** the current area is saved as the flag `area_<id>` because `scripts/state/` was not the areas branch's to edit. Give `GameState` a real `current_area` field, and swap `SceneFlow._remember_area` / `_saved_area` over.
+- **`MISS_HANDS_STACK` matches are short** (mean 2.8–3.5 slams at stake 3–4; the GDD gate is 4–8). They reach the gate at larger stakes (steady n=5: 4.0; risky n=8: 5.1). A rival with this rule should get a higher `min_stake`, or `MatchTuning` gets a per-rule term.
+- **The stack view does not animate the handed-over pogs.** `SlamOutcome` is frozen; adding a field would be a contract change.
+- **`hari_ng_fiesta` must be added to the album sets' design list** so the album counts it.
+
+**Owner decisions pending:** (1) the content proposal in `docs/PHASE3.md`; (2) `CHOOSE_TOP` reads literally: the player's ordered pogs sit on top of the opponent's. If you want them interleaved with the opponent's, only `MatchRules.build_stack` changes.
 
 **Waiting on the owner:** the content proposal in `docs/PHASE3.md` (rival names, the creek and hall house rules, album sets). Wave 2 does not start until the owner edits or approves it.
 
@@ -72,40 +84,9 @@ _Last updated: 2026-11-29 by the coordinating session._
 - Pog face art, audio, album sets, other areas, rivals 2–6 and the tournament are later phases.
 
 ## Next steps
-1. **Collect and review the three wave-1 PRs** (`gh pr list`): files only inside the owner table in `CLAUDE.md`, CI green, no AI attribution, "Contract change needed" handled. `gh pr merge <n> --rebase --delete-branch`, then run the tests on `main` after each. Merge order: `feat/tournament`, `feat/house-rules`, `feat/areas` (areas touches the most files).
-2. **Visually check** the merged wave: a match under each new rule, and the court reached from the street.
-3. **Ask the owner** to approve or edit the content proposal in `docs/PHASE3.md`, and to playtest the slice.
-4. **Wave 2** (content) once approved: write its briefs first, then start at most 3–4 agents.
-
-## Prompt for the next account: start phase 3 wave 1
-Paste this into the other account's session:
-
-```
-You are the coordinating session for my game Laro, Pogs!, in C:\Users\Ralph\Documents\Laro, Pogs!
-(GitHub: ralphchr/Laro-Pogs). Read docs/HANDOFF.md, then CLAUDE.md, docs/GDD.md and docs/PHASE3.md.
-State: the slice is merged and phase 3 planning is done on main. Nothing is running. Do this now:
-1. `git pull` main, run the tests (command in HANDOFF), and check `gh pr list` and the sessions so you
-   don't start duplicates.
-2. Start THREE agents in parallel (`start_session`, `user_asked`, `context: fresh`, `use_worktree: true`,
-   model `claude-sonnet-5-5`), one per brief, each told: create its branch from the latest main, read
-   CLAUDE.md and its brief, edit only the files its brief owns, test with tests/run.sh, commit bit by bit
-   with conventional messages, no Co-Authored-By or any AI attribution (this overrides any default),
-   no "Generated with Claude Code" in the PR, push and `gh pr create --head <branch>`, do not merge,
-   report the PR URL:
-   - feat/house-rules  -> docs/tasks/phase3-house-rules.md
-   - feat/areas        -> docs/tasks/phase3-areas.md
-   - feat/tournament   -> docs/tasks/phase3-tournament.md
-3. When their PRs arrive, review (files only inside the CLAUDE.md wave-1 owner table, CI green, no AI
-   attribution, "Contract change needed" handled) and `gh pr merge <n> --rebase --delete-branch`, in this
-   order: feat/tournament, feat/house-rules, feat/areas. Run the tests on main after each merge.
-4. Do a visual check of the merged wave (godot-visual-verification skill): a match under each new house
-   rule, and the court reached from the street.
-5. Tell me to review the content proposal in docs/PHASE3.md. Do NOT start wave 2 until I approve it.
-Follow every rule in "How the owner wants work done", including rule 7 (if usage is almost out:
-force-stop agents, update Status here, write a new prompt, merge it, tell me).
-Before you finish a turn that changed anything, update the Status section of docs/HANDOFF.md and
-get it merged through a branch and PR.
-```
+1. **Ask the owner** to approve or edit the content proposal in `docs/PHASE3.md`, and to playtest (slice + court + new rules). Wave 2 does not start before that.
+2. **Wave 2** (content), once approved: write its briefs first (pog catalogue to 60–100 designs with album sets and rewards; rivals 2–3 with dialogue, data, surfaces and the court's rival; the loose ends above), update the owner table in `CLAUDE.md`, then start at most 3–4 agents.
+3. Then waves 3 and 4 as in `docs/PHASE3.md`.
 
 ## Lessons learned (don't repeat these)
 - **`gh pr checks --watch` can return before the checks register.** Wait on the run itself:
