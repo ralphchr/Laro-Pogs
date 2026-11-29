@@ -47,7 +47,7 @@ func _floor() -> void:
 	BlockKit.box(_root, Vector3(70.0, 0.2, 28.0), Vector3(0.0, -0.14, -3.0), BlockKit.tiled(PixelTextures.grass()))
 	BlockKit.box(_root, Vector3(HALF_WIDTH * 2.0 + 0.4, 0.1, 9.0), Vector3(0.0, -0.05, 0.7), _lupa)
 	# Where the kids play, the ground is trodden darker and bare.
-	BlockKit.box(_root, Vector3(5.0, 0.02, 3.2), Vector3(PLAY_PATCH.x, 0.005, PLAY_PATCH.z), BlockKit.tiled(PixelTextures.lupa(), Color(0.74, 0.68, 0.62)))
+	BlockKit.box(_root, Vector3(5.0, 0.02, 3.2), Vector3(PLAY_PATCH.x, 0.005, PLAY_PATCH.z), BlockKit.tiled(PixelTextures.lupa(), Color(0.82, 0.76, 0.7)))
 	# The concrete walk along the classrooms.
 	BlockKit.box(_root, Vector3(CLASSROOM_WIDTH, 0.12, 1.0), Vector3(CLASSROOM_X, -0.04, -2.95), BlockKit.tiled(PixelTextures.sidewalk()))
 	BlockKit.box(_root, Vector3(HALF_WIDTH * 2.0 + 0.4, 0.1, 1.0), Vector3(0.0, -0.06, 4.7), BlockKit.tiled(PixelTextures.dirt()))
