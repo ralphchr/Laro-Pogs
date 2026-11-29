@@ -56,6 +56,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 1)
 [node name="from_street" type="Marker3D" parent="Entries"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, 1)
 
+[node name="from_alley" type="Marker3D" parent="Entries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -1.2)
+
 [node name="NpcSpots" type="Node3D" parent="."]
 
 [node name="rival_2" type="Marker3D" parent="NpcSpots"]
@@ -76,3 +79,11 @@ prompt = "To the street"
 area_id = &"street"
 entry = &"from_court"
 sign_text = "STREET"
+
+[node name="AlleyExit" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7, 0, -1.2)
+script = ExtResource("3")
+prompt = "To the alley"
+area_id = &"alley"
+entry = &"court"
+sign_text = "ALLEY"

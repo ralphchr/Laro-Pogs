@@ -10,6 +10,9 @@ const BACK_WALL_Z := -5.3
 const GATE_FROM_Z := 0.0
 const GATE_TO_Z := 2.0
 const WALL_HEIGHT := 1.4
+## The wall on the right has a gap too, the way into the alley.
+const ALLEY_FROM_Z := -2.2
+const ALLEY_TO_Z := -0.2
 ## Invisible blocks stand this far out from the wall's middle, so the player stops at its face.
 const LIMIT_X := 7.25
 const HOOP_POST := Vector3(0.0, 0.0, -4.55)
@@ -44,15 +47,20 @@ func _walls() -> void:
 	var places: Array[float] = [-2.6, 3.0, 5.2]
 	for index: int in posters.size():
 		BlockKit.quad(_root, Vector2(1.7, 1.9), Vector3(places[index], 1.02, BACK_WALL_Z + 0.16), BlockKit.picture(posters[index]))
-	_wall(Vector3(0.25, WALL_HEIGHT, length), Vector3(HALF_WIDTH + 0.2, WALL_HEIGHT / 2.0, BACK_WALL_Z + length / 2.0))
-	var upper := GATE_FROM_Z - BACK_WALL_Z
-	_wall(Vector3(0.25, WALL_HEIGHT, upper), Vector3(-HALF_WIDTH - 0.2, WALL_HEIGHT / 2.0, BACK_WALL_Z + upper / 2.0))
-	var lower := FRONT_LIMIT_Z - GATE_TO_Z
-	_wall(Vector3(0.25, WALL_HEIGHT, lower), Vector3(-HALF_WIDTH - 0.2, WALL_HEIGHT / 2.0, GATE_TO_Z + lower / 2.0))
+	_side_wall(-HALF_WIDTH - 0.2, GATE_FROM_Z, GATE_TO_Z)
+	_side_wall(HALF_WIDTH + 0.2, ALLEY_FROM_Z, ALLEY_TO_Z)
+
+
+## A side wall at x with a gate from from_z to to_z.
+func _side_wall(x: float, from_z: float, to_z: float) -> void:
+	var upper := from_z - BACK_WALL_Z
+	_wall(Vector3(0.25, WALL_HEIGHT, upper), Vector3(x, WALL_HEIGHT / 2.0, BACK_WALL_Z + upper / 2.0))
+	var lower := FRONT_LIMIT_Z - to_z
+	_wall(Vector3(0.25, WALL_HEIGHT, lower), Vector3(x, WALL_HEIGHT / 2.0, to_z + lower / 2.0))
 	# The gap is a gate: two posts and a lintel, closed to the player by an unseen block.
-	for post_z: float in [GATE_FROM_Z - 0.1, GATE_TO_Z + 0.1]:
-		BlockKit.box(_root, Vector3(0.3, 2.3, 0.3), Vector3(-HALF_WIDTH - 0.2, 1.15, post_z), _concrete)
-	BlockKit.box(_root, Vector3(0.3, 0.25, GATE_TO_Z - GATE_FROM_Z + 0.5), Vector3(-HALF_WIDTH - 0.2, 2.4, (GATE_FROM_Z + GATE_TO_Z) / 2.0), _concrete)
+	for post_z: float in [from_z - 0.1, to_z + 0.1]:
+		BlockKit.box(_root, Vector3(0.3, 2.3, 0.3), Vector3(x, 1.15, post_z), _concrete)
+	BlockKit.box(_root, Vector3(0.3, 0.25, to_z - from_z + 0.5), Vector3(x, 2.4, (from_z + to_z) / 2.0), _concrete)
 
 
 ## A hollow-block wall with a concrete cap.
@@ -95,5 +103,5 @@ func _court_limits() -> void:
 	BlockKit.solid(_root, Vector3(width, 3.0, 0.5), Vector3(0.0, 1.5, FRONT_LIMIT_Z + 0.25))
 	var length := FRONT_LIMIT_Z - BACK_WALL_Z
 	BlockKit.solid(_root, Vector3(0.5, 3.0, length), Vector3(LIMIT_X, 1.5, BACK_WALL_Z + length / 2.0))
-	# On the left the gate is shut by the same kind of block.
+	# The gates are shut by the same kind of block.
 	BlockKit.solid(_root, Vector3(0.5, 3.0, length), Vector3(-LIMIT_X, 1.5, BACK_WALL_Z + length / 2.0))
