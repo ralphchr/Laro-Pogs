@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/npc_data.gd" id="1_npc"]
+[ext_resource type="Script" path="res://scripts/core/character_look.gd" id="2_look"]
+[ext_resource type="Resource" path="res://dialogue/plaza_host.dialogue" id="3_dialogue"]
+
+[sub_resource type="Resource" id="Resource_look"]
+script = ExtResource("2_look")
+skin = Color(0.76, 0.52, 0.34, 1)
+hair = Color(0.11, 0.08, 0.09, 1)
+shirt = Color(0.95, 0.72, 0.2, 1)
+shorts = Color(0.17, 0.2, 0.34, 1)
+hair_style = 1
+is_adult = true
+
+[resource]
+script = ExtResource("1_npc")
+id = &"plaza_host"
+display_name = "Kagawad Liza"
+look = SubResource("Resource_look")
+dialogue = ExtResource("3_dialogue")
+dialogue_start = "start"

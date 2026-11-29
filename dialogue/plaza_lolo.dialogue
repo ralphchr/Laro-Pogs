@@ -1,0 +1,8 @@
+~ start
+if GameState.has_flag("won_fiesta_tournament")
+	Lolo Andoy: Nakita ko 'yung huling tira mo. Matagal ko 'yang ikukuwento.
+else
+	Lolo Andoy: Noong bata ako, tansan lang ang pinapaliparan namin. Kayo, may drowing pa.
+	Lolo Andoy: Payo lang, iho o iha: huwag mong lakasan nang lakasan. Tiyempo ang nananalo.
+Lolo Andoy: Uupo muna ako rito. Magsisimula na raw ang sayawan pagkatapos ng laro.
+=> END

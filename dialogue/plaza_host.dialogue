@@ -1,0 +1,26 @@
+~ start
+if GameState.has_flag("won_fiesta_tournament")
+	Kagawad Liza: Ayan na ang kampeon ng piyesta! {{GameState.player_name}}, hanggang ngayon pinag-uusapan 'yung finals mo.
+	Kagawad Liza: Nasa'yo na ang premyo, anak. Isang taon mo 'yang ipagmalaki.
+	Kagawad Liza: Gusto mo bang silipin ulit ang listahan?
+	- Opo, patingin.
+		do SceneFlow.open_screen("tournament")
+		=> END
+	- Mamaya na po.
+		Kagawad Liza: Sige. Kumain ka muna ng bibingka kay Aling Puring.
+		=> END
+elif GameState.tournament != null
+	Kagawad Liza: {{GameState.player_name}}, nakalista ka na. May laban ka pa sa mesa.
+	Kagawad Liza: Inom ka muna ng tubig, tapos sabihan mo ako pag handa ka na.
+else
+	Kagawad Liza: Maligayang piyesta! Ako si Kagawad Liza, ako ang bahala sa mga palaro ngayong gabi.
+	Kagawad Liza: Ang pogs tournament: walong manlalaro, isang talo ay tanggal, tatlong laban hanggang kampeon.
+	Kagawad Liza: Ang entry fee, pogs na kasing-halaga ng {{Tournament.ENTRY_FEE}} commons, galing sa bag mo.
+	Kagawad Liza: Pero ang itataya mo sa bawat laban, babalik sa'yo. Walang mawawala sa mesa, manalo o matalo.
+- Tingnan ang bracket.
+	Kagawad Liza: O, heto ang listahan.
+	do SceneFlow.open_screen("tournament")
+	=> END
+- Mamaya na po.
+	Kagawad Liza: Sige, nandito lang ako sa tabi ng mesa.
+	=> END

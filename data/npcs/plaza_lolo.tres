@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/npc_data.gd" id="1_npc"]
+[ext_resource type="Script" path="res://scripts/core/character_look.gd" id="2_look"]
+[ext_resource type="Resource" path="res://dialogue/plaza_lolo.dialogue" id="3_dialogue"]
+
+[sub_resource type="Resource" id="Resource_look"]
+script = ExtResource("2_look")
+skin = Color(0.58, 0.37, 0.23, 1)
+hair = Color(0.82, 0.8, 0.76, 1)
+shirt = Color(0.93, 0.89, 0.76, 1)
+shorts = Color(0.28, 0.22, 0.18, 1)
+hair_style = 0
+is_adult = true
+
+[resource]
+script = ExtResource("1_npc")
+id = &"plaza_lolo"
+display_name = "Lolo Andoy"
+look = SubResource("Resource_look")
+dialogue = ExtResource("3_dialogue")
+dialogue_start = "start"
