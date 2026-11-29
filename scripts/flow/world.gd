@@ -8,6 +8,7 @@ const NPC_SCENE := preload("res://scenes/npc/npc.tscn")
 const NPC_BODY_SIZE := Vector3(0.6, 1.4, 0.4)
 ## Where a demo run saves, so running this scene on its own never replaces the player's save.
 const DEMO_SAVE_PATH := "user://demo_save.json"
+const INTRO_DIALOGUE := "res://dialogue/intro.dialogue"
 ## The menus open_screen() knows.
 const SCREENS: Dictionary[StringName, PackedScene] = {
 	&"sari_sari": preload("res://scenes/screens/sari_sari_screen.tscn"),
@@ -39,6 +40,9 @@ func _ready() -> void:
 	GameState.save_game()
 	GameState.changed.connect(_refresh_hud)
 	_refresh_hud()
+	if SceneFlow.play_intro:
+		SceneFlow.play_intro = false
+		_play_intro()
 
 
 func _exit_tree() -> void:
@@ -59,6 +63,14 @@ func open_screen(screen: StringName) -> void:
 	_ui.add_child(menu)
 	menu.closed.connect(_on_screen_closed.bind(menu))
 	menu.open()
+
+
+## The opening scene of a new game. The player stands still until the balloon closes.
+func _play_intro() -> void:
+	player.input_enabled = false
+	var balloon: Node = DialogueManager.show_dialogue_balloon_scene(
+		Npc.BALLOON, load(INTRO_DIALOGUE) as DialogueResource, &"start")
+	balloon.tree_exited.connect(_on_intro_closed)
 
 
 func _refresh_hud() -> void:
@@ -108,6 +120,10 @@ func _on_talk_finished(_npc: Npc) -> void:
 	if not SceneFlow.run_pending():
 		# Deferred, so the press that closed the balloon can't start the talk again.
 		_free_player.call_deferred()
+
+
+func _on_intro_closed() -> void:
+	_free_player.call_deferred()
 
 
 func _on_screen_closed(menu: MenuScreen) -> void:
