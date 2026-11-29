@@ -8,6 +8,13 @@ const OPPONENT_THINK_TIME := 0.6
 const RESULT_PAUSE := 1.2
 const SETTLE_PAUSE := 0.4
 
+const _TEST_MENU_TITLE := "Laro, Pogs!\nPick an opponent.  (F1: tuning panel)"
+## How each house rule is worded on screen.
+const _HOUSE_RULE_TEXT: Dictionary[MatchEnums.HouseRule, String] = {
+	MatchEnums.HouseRule.NONE: "none",
+	MatchEnums.HouseRule.TWO_SLAMS: "two slams per turn (dalawang tira)",
+}
+
 var tuning := MatchTuning.new()
 var rules := MatchRules.new(tuning)
 var rng := RandomNumberGenerator.new()
@@ -20,6 +27,8 @@ var _opponents: Array[OpponentTemplate] = [
 	preload("res://data/opponents/sharp.tres"),
 ]
 var _npc: NpcData
+## Whether the street sent us here; false in F6 test mode.
+var _story := false
 var _last_slam := ""
 var _match_started_ms := 0
 
@@ -40,12 +49,13 @@ func _ready() -> void:
 	_stake_picker.stake_chosen.connect(_on_stake_chosen)
 	_hand_picker.hand_chosen.connect(_on_hand_chosen)
 	_slam_input.slam_committed.connect(_resolve)
-	if SceneFlow.current_npc != null:
+	_story = SceneFlow.current_npc != null
+	if _story:
 		_challenge(SceneFlow.current_npc)
 	else:
 		if GameState.player_name.is_empty():
 			GameState.new_game("Tester")
-		_show_opponent_menu("Laro, Pogs!\nPick an opponent.  (F1: tuning panel)")
+		_show_opponent_menu(_TEST_MENU_TITLE)
 
 
 ## Test mode's NPC: plays like template, with no house rule.
@@ -68,7 +78,36 @@ static func new_state(npc: NpcData, slammer: SlammerData, stake_per_side: int) -
 	return match_state
 
 
+## Whether a bag of bag_size pogs covers the smallest stake the opponent accepts.
+static func can_stake(bag_size: int, template: OpponentTemplate) -> bool:
+	return bag_size >= template.min_stake
+
+
+## The area's surface and the rival's house rule, e.g. "Semento · House rule: none".
+static func rules_text(npc: NpcData) -> String:
+	return "%s · House rule: %s" % [npc.surface_name, _HOUSE_RULE_TEXT[npc.house_rule]]
+
+
+## What the player reads before staking against npc with bag_size pogs.
+static func pre_match_text(npc: NpcData, bag_size: int) -> String:
+	var template := npc.opponent
+	var text := "vs %s\n%s\nStake: %d–%d pogs per side   ·   Your bag: %d" % [
+			npc.display_name, rules_text(npc), template.min_stake, template.max_stake, bag_size]
+	if not can_stake(bag_size, template):
+		text += "\n\nYou need at least %d pogs in your bag." % template.min_stake
+	return text
+
+
 func _show_opponent_menu(title: String) -> void:
+	var buttons: Dictionary[String, Callable] = {}
+	for template: OpponentTemplate in _opponents:
+		var label := "%s  (stakes %d–%d)" % [template.display_name, template.min_stake, template.max_stake]
+		buttons[label] = _challenge.bind(stand_in_npc(template))
+	_show_menu(title, buttons)
+
+
+## Replaces the menu's buttons (label → what it does). The first one gets focus.
+func _show_menu(title: String, buttons: Dictionary[String, Callable]) -> void:
 	_hud.hide()
 	_menu_title.text = title
 	for child: Node in _menu_box.get_children():
@@ -76,20 +115,37 @@ func _show_opponent_menu(title: String) -> void:
 			# Out of the box at once, so child 1 below is a new button, not one waiting to be freed.
 			_menu_box.remove_child(child)
 			child.queue_free()
-	for template: OpponentTemplate in _opponents:
+	for label: String in buttons:
 		var button := Button.new()
-		button.text = "%s  (stakes %d–%d)" % [template.display_name, template.min_stake, template.max_stake]
-		button.pressed.connect(_challenge.bind(stand_in_npc(template)))
+		button.text = label
+		button.pressed.connect(buttons[label])
 		_menu_box.add_child(button)
 	_menu.show()
 	(_menu_box.get_child(1) as Button).grab_focus.call_deferred()
 
 
+## The pre-match screen: the rules, then on to the stake picker or back out.
 func _challenge(npc: NpcData) -> void:
 	_npc = npc
-	_menu.hide()
 	_stack_view.show_stack([])
+	var buttons: Dictionary[String, Callable] = {}
+	if can_stake(GameState.bag.size(), npc.opponent):
+		buttons["Pick your pogs"] = _open_stake_picker
+	buttons["Back to the street" if _story else "Back to the opponents"] = _leave
+	_show_menu(pre_match_text(npc, GameState.bag.size()), buttons)
+
+
+func _open_stake_picker() -> void:
+	_menu.hide()
 	_stake_picker.open(GameState.bag)
+
+
+## Out of this match: to the street, or to the test menu.
+func _leave() -> void:
+	if _story:
+		SceneFlow.return_to_street()
+	else:
+		_show_opponent_menu(_TEST_MENU_TITLE)
 
 
 func _on_stake_chosen(pogs: Array[PogData]) -> void:
@@ -163,7 +219,7 @@ func _finish_match() -> void:
 func _update_hud() -> void:
 	_hud.show()
 	var turn := "You" if state.turn == MatchEnums.Side.PLAYER else _npc.display_name
-	_hud.text = "vs %s   ·   Slam %d   ·   Turn: %s\nYou won %d   ·   %s won %d   ·   Stack %d\n%s" % [
-			_npc.display_name, state.slam_count + 1, turn,
+	_hud.text = "vs %s   ·   Slam %d   ·   Turn: %s\n%s\nYou won %d   ·   %s won %d   ·   Stack %d\n%s" % [
+			_npc.display_name, state.slam_count + 1, turn, rules_text(_npc),
 			state.player_won.size(), _npc.display_name, state.opponent_won.size(), state.stack.size(),
 			_last_slam]
