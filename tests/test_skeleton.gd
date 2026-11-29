@@ -74,3 +74,17 @@ func test_input_actions_exist() -> void:
 func test_rival_1_template_loads() -> void:
 	var rival := load("res://data/opponents/rival_1.tres") as OpponentTemplate
 	check(rival != null and rival.slammer != null, "rival_1 template with slammer")
+
+
+func test_house_rules_append_only() -> void:
+	# Saved .tres files store these numbers, so the existing ones must never move.
+	check_eq(MatchEnums.HouseRule.NONE, 0, "NONE stays 0")
+	check_eq(MatchEnums.HouseRule.TWO_SLAMS, 1, "TWO_SLAMS stays 1")
+	check_eq(MatchEnums.HouseRule.size(), 5, "the GDD's four rules plus NONE")
+
+
+func test_area_data_defaults_to_an_open_golden_hour_area() -> void:
+	var area := AreaData.new()
+	check_eq(area.lighting, AreaEnums.Lighting.GOLDEN_HOUR, "default lighting")
+	check_eq(area.gate_flag, &"", "no gate flag means always open")
+	check_eq(AreaEnums.Lighting.size(), 4, "morning, golden hour, rainy afternoon, fiesta night")
