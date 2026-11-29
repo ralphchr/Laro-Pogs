@@ -2,16 +2,16 @@ class_name CourtBuilder
 extends StreetBuilder
 ## Owner: feat/areas. Builds the basketball court (GDD §2): a painted-semento half court inside
 ## hollow-block walls, with a hoop nailed to a post. It borrows the street's materials, trees and
-## fences, so both areas share one palette. The court runs along x (16 m); the hoop is at the back (-z).
+## fences, so both areas share one palette. The court runs along x (14 m); the hoop is at the back (-z).
 
-const HALF_WIDTH := 8.0
+const HALF_WIDTH := 7.0
 const BACK_WALL_Z := -5.3
 ## The wall on the left has a gap for the way back to the street, from GATE_FROM_Z to GATE_TO_Z.
 const GATE_FROM_Z := 0.0
 const GATE_TO_Z := 2.0
 const WALL_HEIGHT := 1.4
 ## Invisible blocks stand this far out from the wall's middle, so the player stops at its face.
-const LIMIT_X := 8.25
+const LIMIT_X := 7.25
 const HOOP_POST := Vector3(0.0, 0.0, -4.55)
 
 
@@ -41,7 +41,7 @@ func _walls() -> void:
 	var length := FRONT_LIMIT_Z - BACK_WALL_Z
 	_wall(Vector3(HALF_WIDTH * 2.0 + 0.5, 2.0, 0.25), Vector3(0.0, 1.0, BACK_WALL_Z))
 	var posters: Array[ImageTexture] = [PixelTextures.bawal_sign(), PixelTextures.soda_poster(), PixelTextures.fiesta_poster()]
-	var places: Array[float] = [-2.8, 3.8, 6.0]
+	var places: Array[float] = [-2.6, 3.0, 5.2]
 	for index: int in posters.size():
 		BlockKit.quad(_root, Vector2(1.7, 1.9), Vector3(places[index], 1.02, BACK_WALL_Z + 0.16), BlockKit.picture(posters[index]))
 	_wall(Vector3(0.25, WALL_HEIGHT, length), Vector3(HALF_WIDTH + 0.2, WALL_HEIGHT / 2.0, BACK_WALL_Z + length / 2.0))
@@ -76,7 +76,7 @@ func _details() -> void:
 ## Warm bulbs on the back wall, for the court at night.
 func _lamps_over_court() -> void:
 	var glow := BlockKit.flat(Color("ffd080"), 3.0)
-	for x: float in [-4.5, 4.5]:
+	for x: float in [-4.0, 4.0]:
 		var at := Vector3(x, 2.6, BACK_WALL_Z + 0.4)
 		BlockKit.box(_root, Vector3(0.18, 0.22, 0.18), at, glow)
 		BlockKit.box(_root, Vector3(0.32, 0.06, 0.32), at + Vector3(0.0, 0.15, 0.0), _iron)
