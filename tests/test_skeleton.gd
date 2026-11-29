@@ -80,7 +80,9 @@ func test_house_rules_append_only() -> void:
 	# Saved .tres files store these numbers, so the existing ones must never move.
 	check_eq(MatchEnums.HouseRule.NONE, 0, "NONE stays 0")
 	check_eq(MatchEnums.HouseRule.TWO_SLAMS, 1, "TWO_SLAMS stays 1")
-	check_eq(MatchEnums.HouseRule.size(), 5, "the GDD's four rules plus NONE")
+	check_eq(MatchEnums.HouseRule.CHOOSE_TOP, 4, "CHOOSE_TOP stays 4")
+	check_eq(MatchEnums.HouseRule.TWO_SLAMS_MISS_HANDS, 5, "the first combined rule is appended")
+	check_eq(MatchEnums.HouseRule.size(), 7, "the GDD's four rules, NONE, and two provisional combinations")
 
 
 func test_area_data_defaults_to_an_open_golden_hour_area() -> void:

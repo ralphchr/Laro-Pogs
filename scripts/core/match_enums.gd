@@ -19,4 +19,8 @@ enum HouseRule {
 	DOUBLE_STACK,
 	## The player chooses which of their staked pogs go on top of the stack.
 	CHOOSE_TOP,
+	## PROVISIONAL (rival 5, owner may veto): two slams per turn, but a miss hands the stack over.
+	TWO_SLAMS_MISS_HANDS,
+	## PROVISIONAL (rival 6, owner may veto): double-height stack, and the player chooses the top.
+	DOUBLE_CHOOSE_TOP,
 }
