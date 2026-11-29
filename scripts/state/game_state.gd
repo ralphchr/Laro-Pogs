@@ -1,0 +1,365 @@
+extends Node
+## Autoload "GameState". Owner: feat/slice-logic. Everything the player owns and has done (GDD §5, §6),
+## plus the save file. UI and dialogue read and change the game only through this API.
+
+## Anything in the bag, album, junk, slammers or flags changed.
+signal changed
+
+## The one save slot.
+const SAVE_PATH := "user://save.json"
+const _SAVE_VERSION := 1
+
+# Economy of the vertical slice (GDD §5).
+## Pog value in commons, indexed by PogData.Rarity.
+const _POG_VALUES: Array[int] = [1, 3, 10, 30]
+## Pogs in a new game's bag, indexed by PogData.Rarity.
+const _STARTING_POGS: Array[int] = [10, 3, 1, 0]
+## [id, name, bigat, gilid]
+const _STARTER_SLAMMER: Array = [&"lumang_pamato", "Lumang pamato", 0.5, 0.5]
+## [id, name, bigat, gilid, price in commons]
+const _SHOP_SLAMMERS: Array[Array] = [
+	[&"bakal", "Bakal", 0.85, 0.15, 12],
+	[&"goma", "Goma", 0.2, 0.8, 10],
+	[&"tingga", "Tingga", 0.7, 0.5, 20],
+]
+const _BLIND_PACK_PRICE := 4
+const _BLIND_PACK_SIZE := 3
+## Chance of each rarity per blind-pack pog, indexed by PogData.Rarity.
+const _BLIND_PACK_ODDS: Array[float] = [0.70, 0.22, 0.07, 0.01]
+## Commons per junk item at the magbobote.
+const _JUNK_VALUES: Dictionary[StringName, int] = {&"bote": 2, &"dyaryo": 1, &"tansan": 1}
+const _SAFETY_NET_COMMONS := 5
+const _SAFETY_NET_LINE := "Your bag is empty. A kuya hands you %d common pogs."
+
+const _RIVAL_COUNT := 6
+## [rivals beaten at least, title], highest first.
+const _TITLES: Array[Array] = [
+	[6, "Alamat ng barangay"], [3, "Sikat sa purok"], [1, "Kilala sa kanto"], [0, "Baguhan"],
+]
+
+## Where the save slot lives. Only tests point it elsewhere.
+var save_path: String = SAVE_PATH
+## Typed by the player at new game.
+var player_name: String = ""
+## The Playing bag: the only pogs that can be staked or spent (GDD §5).
+var bag: Array[PogData] = []
+## The safe collection. Never staked, never spent.
+var album: Array[PogData] = []
+## Junk found in the world, by kind (&"bote", &"dyaryo", &"tansan"), traded at the magbobote.
+var junk: Dictionary[StringName, int] = {}
+## Every slammer owned.
+var slammers: Array[SlammerData] = []
+## The one used in matches; always one of slammers.
+var equipped_slammer: SlammerData
+## Story flags, e.g. &"beat_rival_1" (GDD §9).
+var flags: Dictionary[StringName, bool] = {}
+## Rare and better pogs an NPC won from the player, by NPC id. That NPC stakes them again (GDD §5).
+var npc_pogs: Dictionary[StringName, Array] = {}
+
+
+## Fresh save: name, starting bag and starter slammer.
+func new_game(p_player_name: String) -> void:
+	player_name = p_player_name
+	bag.clear()
+	for rarity: int in _STARTING_POGS.size():
+		bag.append_array(PogCatalogue.of_rarity(rarity as PogData.Rarity).slice(0, _STARTING_POGS[rarity]))
+	album.clear()
+	junk.clear()
+	equipped_slammer = _make_slammer(_STARTER_SLAMMER)
+	slammers.assign([equipped_slammer])
+	flags.clear()
+	npc_pogs.clear()
+	changed.emit()
+
+
+## False for a flag that was never set.
+func has_flag(flag: StringName) -> bool:
+	return flags.get(flag, false)
+
+
+## Sets or clears a story flag.
+func set_flag(flag: StringName, value: bool = true) -> void:
+	flags[flag] = value
+	changed.emit()
+
+
+## Reputation title from the rivals beaten (GDD §6), e.g. "Baguhan".
+func reputation_title() -> String:
+	var beaten := 0
+	for rival: int in range(1, _RIVAL_COUNT + 1):
+		if has_flag(StringName("beat_rival_%d" % rival)):
+			beaten += 1
+	for row: Array in _TITLES:
+		if beaten >= row[0]:
+			return row[1]
+	return ""
+
+
+## Moves a bag pog to the safe collection. Ignored if the pog isn't in the bag.
+func move_to_album(pog: PogData) -> void:
+	_move(pog, bag, album)
+
+
+## Moves an album pog back to the bag. Ignored if the pog isn't in the album.
+func move_to_bag(pog: PogData) -> void:
+	_move(pog, album, bag)
+
+
+## Ignored for a slammer the player doesn't own.
+func equip_slammer(slammer: SlammerData) -> void:
+	if not slammers.has(slammer):
+		return
+	equipped_slammer = slammer
+	changed.emit()
+
+
+## Picks up count pieces of junk of one kind.
+func add_junk(kind: StringName, count: int = 1) -> void:
+	junk[kind] = junk.get(kind, 0) + count
+	changed.emit()
+
+
+## Commons the magbobote gives for everything in junk. Clears junk, adds the pogs to the bag, returns them.
+func trade_all_junk() -> Array[PogData]:
+	if junk.is_empty():
+		return []
+	var total := 0
+	for kind: StringName in junk:
+		total += _JUNK_VALUES.get(kind, 0) * junk[kind]
+	# No rng in this call: starting at the bag size varies the designs from trade to trade.
+	var pogs := PogCatalogue.commons(total, bag.size())
+	junk.clear()
+	bag.append_array(pogs)
+	changed.emit()
+	return pogs
+
+
+## Total value of the bag in commons (GDD §5 prices are paid from the bag, lowest rarity first).
+func bag_value() -> int:
+	var total := 0
+	for pog: PogData in bag:
+		total += _POG_VALUES[pog.rarity]
+	return total
+
+
+## In commons.
+func blind_pack_price() -> int:
+	return _BLIND_PACK_PRICE
+
+
+## Pays for and opens a blind pack. Empty if the bag can't afford it.
+func buy_blind_pack(rng: RandomNumberGenerator) -> Array[PogData]:
+	var pogs: Array[PogData] = []
+	if not _pay(_BLIND_PACK_PRICE):
+		return pogs
+	for _i: int in _BLIND_PACK_SIZE:
+		var rarity := rng.rand_weighted(PackedFloat32Array(_BLIND_PACK_ODDS)) as PogData.Rarity
+		pogs.append(PogCatalogue.random_of(rarity, rng))
+	bag.append_array(pogs)
+	changed.emit()
+	return pogs
+
+
+## Slammers the sari-sari store sells that the player doesn't own yet.
+func slammer_stock() -> Array[SlammerData]:
+	var stock: Array[SlammerData] = []
+	for row: Array in _SHOP_SLAMMERS:
+		if not _owns_slammer(row[0]):
+			stock.append(_make_slammer(row))
+	return stock
+
+
+## 0 for a slammer the store doesn't sell.
+func slammer_price(slammer: SlammerData) -> int:
+	for row: Array in _SHOP_SLAMMERS:
+		if row[0] == slammer.id:
+			return row[4]
+	return 0
+
+
+## Pays for and adds a slammer. False if the bag can't afford it.
+## Also false for a slammer that isn't sold or is already owned.
+func buy_slammer(slammer: SlammerData) -> bool:
+	var price := slammer_price(slammer)
+	if price == 0 or _owns_slammer(slammer.id) or not _pay(price):
+		return false
+	slammers.append(slammer)
+	changed.emit()
+	return true
+
+
+## The NPC's n staked pogs: pogs it holds from the player first, then generated commons.
+func opponent_stake(npc: NpcData, n: int, rng: RandomNumberGenerator) -> Array[PogData]:
+	var stake: Array[PogData] = []
+	var held: Array = npc_pogs.get(npc.id, [])
+	stake.assign(held.slice(0, n))
+	while stake.size() < n:
+		stake.append(PogCatalogue.random_of(PogData.Rarity.COMMON, rng))
+	return stake
+
+
+## After a match: winnings go to the bag; rare+ pogs the NPC won stay with that NPC; beating a rival
+## sets &"beat_<npc id>"; the safety net refills an empty bag. Returns a line to show, or "".
+func apply_match_result(npc: NpcData, state: MatchState) -> String:
+	bag.append_array(state.player_won)
+	var held: Array = npc_pogs.get(npc.id, [])
+	for pog: PogData in state.player_won:
+		held.erase(pog)
+	# An NPC's own stake is only commons (see opponent_stake), so a new rare+ in its pile was the player's.
+	for pog: PogData in state.opponent_won:
+		if pog.rarity >= PogData.Rarity.RARE and not held.has(pog):
+			held.append(pog)
+	if held.is_empty():
+		npc_pogs.erase(npc.id)
+	else:
+		npc_pogs[npc.id] = held
+	if npc.is_rival and state.player_won.size() > state.opponent_won.size():
+		flags[StringName("beat_%s" % npc.id)] = true
+	var line := ""
+	if bag.is_empty():
+		bag.append_array(PogCatalogue.commons(_SAFETY_NET_COMMONS))
+		line = _SAFETY_NET_LINE % _SAFETY_NET_COMMONS
+	changed.emit()
+	return line
+
+
+## Whether a save file exists, readable or not.
+func has_save() -> bool:
+	return FileAccess.file_exists(save_path)
+
+
+## Writes everything to the save slot. A failure is reported and keeps the old save.
+func save_game() -> void:
+	var held: Dictionary = {}
+	for id: StringName in npc_pogs:
+		held[id] = npc_pogs[id].map(_to_dict)
+	var data := {
+		"version": _SAVE_VERSION,
+		"player_name": player_name,
+		"bag": bag.map(_to_dict),
+		"album": album.map(_to_dict),
+		"junk": junk,
+		"slammers": slammers.map(_to_dict),
+		"equipped": slammers.find(equipped_slammer),
+		"flags": flags,
+		"npc_pogs": held,
+	}
+	# Written beside the save and renamed over it, so a failed write can't destroy the only slot.
+	var temp_path := save_path + ".tmp"
+	var file := FileAccess.open(temp_path, FileAccess.WRITE)
+	if file == null or not file.store_string(JSON.stringify(data)):
+		push_error("Could not write the save file: %s" % temp_path)
+		return
+	file.close()
+	var error := DirAccess.rename_absolute(temp_path, save_path)
+	if error != OK:
+		push_error("Could not replace the save file: %s" % error_string(error))
+
+
+## False when there is no save or it can't be read.
+func load_game() -> bool:
+	if not has_save():
+		return false
+	# JSON.new().parse() reports a broken file by return value, without printing an engine error.
+	var json := JSON.new()
+	if json.parse(FileAccess.get_file_as_string(save_path)) != OK or not _is_valid_save(json.data):
+		return false
+	var data: Dictionary = json.data
+	player_name = data["player_name"]
+	bag.assign(_pogs_from(data["bag"]))
+	album.assign(_pogs_from(data["album"]))
+	junk.clear()
+	for kind: String in data["junk"]:
+		junk[StringName(kind)] = int(data["junk"][kind])
+	slammers.clear()
+	for entry: Dictionary in data["slammers"]:
+		slammers.append(SlammerData.from_dict(entry))
+	equipped_slammer = slammers[int(data["equipped"])]
+	flags.clear()
+	for flag: String in data["flags"]:
+		flags[StringName(flag)] = data["flags"][flag]
+	npc_pogs.clear()
+	for id: String in data["npc_pogs"]:
+		npc_pogs[StringName(id)] = _pogs_from(data["npc_pogs"][id])
+	changed.emit()
+	return true
+
+
+func _move(pog: PogData, from: Array[PogData], to: Array[PogData]) -> void:
+	if not from.has(pog):
+		return
+	from.erase(pog)
+	to.append(pog)
+	changed.emit()
+
+
+## Removes bag pogs, lowest value first, until price is covered. No change is given.
+## False, with the bag untouched, when it isn't worth enough. The caller emits changed.
+func _pay(price: int) -> bool:
+	if bag_value() < price:
+		return false
+	var paid := 0
+	for rarity: int in _POG_VALUES.size():
+		for pog: PogData in bag.duplicate():
+			if paid < price and pog.rarity == rarity:
+				bag.erase(pog)
+				paid += _POG_VALUES[rarity]
+	return true
+
+
+func _owns_slammer(id: StringName) -> bool:
+	return slammers.any(func(slammer: SlammerData) -> bool: return slammer.id == id)
+
+
+## From a row that starts [id, name, bigat, gilid].
+func _make_slammer(row: Array) -> SlammerData:
+	return SlammerData.make(row[0], row[1], row[2], row[3])
+
+
+## For PogData and SlammerData alike.
+func _to_dict(item: Variant) -> Dictionary:
+	return item.to_dict()
+
+
+func _pogs_from(entries: Array) -> Array[PogData]:
+	var pogs: Array[PogData] = []
+	for entry: Dictionary in entries:
+		pogs.append(PogData.from_dict(entry))
+	return pogs
+
+
+## Whether load_game can read every field without failing half way through.
+func _is_valid_save(data: Variant) -> bool:
+	if not data is Dictionary or not _is_number(data.get("version")) or data["version"] != _SAVE_VERSION:
+		return false
+	if not (data.get("player_name") is String and data.get("junk") is Dictionary
+			and data.get("flags") is Dictionary and data.get("npc_pogs") is Dictionary
+			and data.get("slammers") is Array and _is_number(data.get("equipped"))):
+		return false
+	var equipped: float = data["equipped"]
+	return (equipped >= 0 and equipped < data["slammers"].size()
+			and data["slammers"].all(_is_slammer_entry)
+			and _is_pog_list(data.get("bag")) and _is_pog_list(data.get("album"))
+			and data["npc_pogs"].values().all(_is_pog_list)
+			and data["junk"].values().all(_is_number)
+			and data["flags"].values().all(func(value: Variant) -> bool: return value is bool))
+
+
+func _is_number(value: Variant) -> bool:
+	return value is float or value is int
+
+
+func _is_pog_list(value: Variant) -> bool:
+	return value is Array and value.all(_is_pog_entry)
+
+
+func _is_pog_entry(entry: Variant) -> bool:
+	return (entry is Dictionary and entry.get("id") is String and entry.get("display_name") is String
+			and _is_number(entry.get("rarity")) and int(entry["rarity"]) >= 0
+			and int(entry["rarity"]) < PogData.Rarity.size()
+			and entry.get("color") is String and Color.html_is_valid(entry["color"]))
+
+
+func _is_slammer_entry(entry: Variant) -> bool:
+	return (entry is Dictionary and entry.get("id") is String and entry.get("display_name") is String
+			and _is_number(entry.get("bigat")) and _is_number(entry.get("gilid")))
