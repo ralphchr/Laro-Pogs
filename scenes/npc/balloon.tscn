@@ -1,0 +1,166 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/dialogue_balloon.gd" id="1_balloon"]
+[ext_resource type="PackedScene" path="res://addons/dialogue_manager/dialogue_label.tscn" id="2_label"]
+[ext_resource type="Script" path="res://addons/dialogue_manager/dialogue_responses_menu.gd" id="3_menu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_paper"]
+bg_color = Color(1, 0.953, 0.855, 0.97)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.784, 0.392, 0.235, 1)
+corner_radius_top_left = 18
+corner_radius_top_right = 18
+corner_radius_bottom_right = 18
+corner_radius_bottom_left = 18
+shadow_color = Color(0.2, 0.1, 0.05, 0.35)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_answer"]
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.953, 0.855, 0.97)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.784, 0.392, 0.235, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_answer_focus"]
+content_margin_left = 22.0
+content_margin_top = 10.0
+content_margin_right = 22.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 0.808, 0.333, 1)
+border_width_left = 6
+border_width_top = 6
+border_width_right = 6
+border_width_bottom = 6
+border_color = Color(0.545, 0.2, 0.09, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[sub_resource type="Theme" id="Theme_warm"]
+default_font_size = 26
+Button/colors/font_color = Color(0.231, 0.141, 0.09, 1)
+Button/colors/font_focus_color = Color(0.231, 0.141, 0.09, 1)
+Button/colors/font_hover_color = Color(0.231, 0.141, 0.09, 1)
+Button/colors/font_hover_pressed_color = Color(0.231, 0.141, 0.09, 1)
+Button/colors/font_pressed_color = Color(0.231, 0.141, 0.09, 1)
+Button/styles/focus = SubResource("StyleBoxFlat_answer_focus")
+Button/styles/hover = SubResource("StyleBoxFlat_answer")
+Button/styles/normal = SubResource("StyleBoxFlat_answer")
+Button/styles/pressed = SubResource("StyleBoxFlat_answer")
+MarginContainer/constants/margin_bottom = 20
+MarginContainer/constants/margin_left = 32
+MarginContainer/constants/margin_right = 32
+MarginContainer/constants/margin_top = 16
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_paper")
+RichTextLabel/colors/default_color = Color(0.231, 0.141, 0.09, 1)
+RichTextLabel/font_sizes/normal_font_size = 28
+
+[node name="DialogueBalloon" type="CanvasLayer"]
+layer = 100
+script = ExtResource("1_balloon")
+
+[node name="Balloon" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_warm")
+
+[node name="Bottom" type="Control" parent="Balloon"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = -214.0
+offset_right = -96.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Balloon/Bottom"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 1
+
+[node name="Padding" type="MarginContainer" parent="Balloon/Bottom/Panel"]
+layout_mode = 2
+mouse_filter = 1
+
+[node name="Lines" type="VBoxContainer" parent="Balloon/Bottom/Panel/Padding"]
+layout_mode = 2
+mouse_filter = 1
+theme_override_constants/separation = 8
+
+[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/Bottom/Panel/Padding/Lines"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 1
+theme_override_colors/default_color = Color(0.651, 0.239, 0.102, 1)
+theme_override_font_sizes/normal_font_size = 24
+text = "Name"
+fit_content = true
+scroll_active = false
+
+[node name="DialogueLabel" parent="Balloon/Bottom/Panel/Padding/Lines" instance=ExtResource("2_label")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+text = "Dialogue..."
+
+[node name="ProgressSlot" type="Control" parent="Balloon/Bottom/Panel/Padding/Lines"]
+custom_minimum_size = Vector2(24, 12)
+layout_mode = 2
+size_flags_horizontal = 8
+mouse_filter = 2
+
+[node name="Progress" type="Polygon2D" parent="Balloon/Bottom/Panel/Padding/Lines/ProgressSlot"]
+unique_name_in_owner = true
+color = Color(0.784, 0.392, 0.235, 1)
+polygon = PackedVector2Array(0, 0, 24, 0, 12, 12)
+
+[node name="ResponsesMenu" type="VBoxContainer" parent="Balloon" node_paths=PackedStringArray("response_template")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -456.0
+offset_top = -300.0
+offset_right = -96.0
+offset_bottom = -226.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 10
+alignment = 2
+script = ExtResource("3_menu")
+response_template = NodePath("ResponseTemplate")
+
+[node name="ResponseTemplate" type="Button" parent="Balloon/ResponsesMenu"]
+layout_mode = 2
+text = "Answer"
