@@ -98,6 +98,18 @@ static func pre_match_text(npc: NpcData, bag_size: int) -> String:
 	return text
 
 
+## The result screen's words. line is GameState's safety-net line, usually empty.
+static func result_text(opponent_name: String, mine: int, theirs: int, stake_per_side: int,
+		line: String, old_title: String, new_title: String) -> String:
+	var verdict := "Panalo ka!" if mine > theirs else ("Talo ka." if mine < theirs else "Tabla!")
+	var text := "%s  You %d – %d %s  (net %+d)" % [verdict, mine, theirs, opponent_name, mine - stake_per_side]
+	if not line.is_empty():
+		text += "\n" + line
+	if new_title != old_title:
+		text += "\nNew title: %s!" % new_title
+	return text
+
+
 func _show_opponent_menu(title: String) -> void:
 	var buttons: Dictionary[String, Callable] = {}
 	for template: OpponentTemplate in _opponents:
@@ -209,11 +221,16 @@ func _finish_match() -> void:
 	# Gate metrics (GDD §10): copy these lines from the output to judge match length and win rate.
 	print("MATCH opponent=%s n=%d slams=%d seconds=%.1f player=%d opponent=%d" % [
 			state.opponent.id, state.stake_per_side, state.slam_count, seconds, mine, theirs])
-	var verdict := "Panalo ka!" if mine > theirs else ("Talo ka." if mine < theirs else "Tabla!")
+	var old_title := GameState.reputation_title()
 	var line := GameState.apply_match_result(_npc, state)
-	_show_opponent_menu("%s  You %d – %d %s  (net %+d)\n%d slams in %.0f s.  Bag: %d pogs.\n%s\n\nPlay again:" % [
-			verdict, mine, theirs, _npc.display_name, mine - state.stake_per_side,
-			state.slam_count, seconds, GameState.bag.size(), line])
+	var text := result_text(_npc.display_name, mine, theirs, state.stake_per_side,
+			line, old_title, GameState.reputation_title())
+	if _story:
+		GameState.save_game()
+		var back: Dictionary[String, Callable] = {"Back to the street": _leave}
+		_show_menu(text, back)
+	else:
+		_show_opponent_menu(text + "\n\nPlay again:")
 
 
 func _update_hud() -> void:
