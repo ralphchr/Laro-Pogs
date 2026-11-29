@@ -1,6 +1,6 @@
 class_name BagScreen
 extends MenuScreen
-## Owner: feat/screens. The Playing bag, the Album and the owned slammers (GDD §3.3, §5).
+## Owner: feat/screens. The Playing bag, the Album, the owned slammers (GDD §3.3, §5) and the album sets.
 
 @onready var _header: Label = %Header
 @onready var _bag_title: Label = %BagTitle
@@ -8,6 +8,14 @@ extends MenuScreen
 @onready var _album_title: Label = %AlbumTitle
 @onready var _album: VBoxContainer = %AlbumList
 @onready var _slammers: VBoxContainer = %SlammerList
+@onready var _sets: VBoxContainer = %SetsList
+@onready var _set_message: Label = %SetMessage
+
+
+## Shows the screen; a "Set complete" line from before the screen was open is shown now, once.
+func open() -> void:
+	_set_message.hide()
+	super()
 
 
 func _refresh() -> void:
@@ -42,7 +50,38 @@ func _refresh() -> void:
 		equip.set_pressed_no_signal(equipped)
 		row.add_child(equip)
 		_slammers.add_child(row)
+	_show_sets()
 	_link_columns([_buttons_in(_bag), _buttons_in(_album), _buttons_in(_slammers)])
+
+
+## One row per album set: its name and "have/need", or "Done" once its reward was given.
+func _show_sets() -> void:
+	var message := GameState.take_set_message()
+	if not message.is_empty():
+		_set_message.text = message
+		_set_message.show()
+	clear(_sets)
+	var done := GameState.completed_sets()
+	for set_id: StringName in AlbumSets.ids():
+		var row := HBoxContainer.new()
+		row.tooltip_text = "Reward: %s" % AlbumSets.reward_text(set_id)
+		row.mouse_filter = Control.MOUSE_FILTER_PASS
+		var title := Label.new()
+		title.text = AlbumSets.title(set_id)
+		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		title.mouse_filter = Control.MOUSE_FILTER_PASS
+		row.add_child(title)
+		var progress := GameState.set_progress(set_id)
+		var count := Label.new()
+		count.mouse_filter = Control.MOUSE_FILTER_PASS
+		if done.has(set_id):
+			count.text = "Done"
+			count.add_theme_color_override(&"font_color", RARITY_COLORS[PogData.Rarity.UNCOMMON])
+		else:
+			count.text = "%d/%d" % [progress.x, progress.y]
+		row.add_child(count)
+		_sets.add_child(row)
 
 
 func _rebuilt_lists() -> Array[Node]:
