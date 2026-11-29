@@ -1,0 +1,19 @@
+~ start
+if GameState.has_flag("beat_rival_3")
+	Maricel: {{GameState.player_name}}. Isang talo, nakasulat na sa notebook ko.
+	Maricel: Hindi ako galit. Nagbibilang lang ako, 'yun lang.
+	Maricel: Dobleng tore pa rin dito, sa lupa. Dalawang pogs ang bawat taya.
+else
+	Maricel: Ikaw 'yung tumalo sa court, 'di ba? Nabalitaan ko.
+	Maricel: Maricel. Dito ako tuwing recess, sa lupa. May notebook ako ng bawat laro dito.
+	Maricel: Dobleng tore ang rule ko. Pag isa ang taya mo, dalawang pogs 'yun. Doble ang taas ng stack.
+	Maricel: Ako rin, doble ang ilalagay ko. Kaya mas mahaba ang laban, at mas marami ang pwedeng mawala.
+	Maricel: Kaya bago ka pumusta, magbilang ka muna. 'Yun lang ang payo ko.
+Maricel: Dalawa hanggang apat na pares ang taya sa'kin. Ibig sabihin, apat hanggang walong pogs. Laro tayo?
+- Game. Laban!
+	Maricel: Sige. Isusulat ko pagkatapos, panalo man o talo.
+	do SceneFlow.request_match("rival_3")
+	=> END
+- Saka na muna.
+	Maricel: Okay. Bilangin mo muna ang pogs mo, 'wag mong madaliin.
+	=> END

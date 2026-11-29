@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://d272vtku1q5bc"
+path="res://.godot/imported/rival_3.dialogue-7eb7916662c1c76bb838ce7512671678.tres"
+
+[deps]
+
+source_file="res://dialogue/rival_3.dialogue"
+dest_files=["res://.godot/imported/rival_3.dialogue-7eb7916662c1c76bb838ce7512671678.tres"]
+
+[params]
+
+defaults=true
