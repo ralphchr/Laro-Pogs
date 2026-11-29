@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/npc/npc_demo.gd" id="1_demo"]
+
+[sub_resource type="Environment" id="Environment_sky"]
+background_mode = 1
+background_color = Color(0.463, 0.667, 0.792, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_semento"]
+albedo_color = Color(0.545, 0.533, 0.51, 1)
+shading_mode = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_floor"]
+material = SubResource("StandardMaterial3D_semento")
+size = Vector2(30, 14)
+
+[node name="NpcDemo" type="Node3D"]
+script = ExtResource("1_demo")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_sky")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.966, 0.257, 0, -0.257, 0.966, 0, 2.6, 7)
+fov = 45.0
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_floor")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Help" type="Label" parent="UI"]
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 800.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 22
+text = "Keys 1-5: talk to an NPC. Key 0: play the intro."
