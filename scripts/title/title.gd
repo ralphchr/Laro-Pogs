@@ -31,6 +31,10 @@ var _time := 0.0
 @onready var _name: LineEdit = %Name
 @onready var _new_game: Button = %NewGame
 @onready var _message: Label = %Message
+@onready var _menu: Control = %Menu
+@onready var _confirm: Control = %Confirm
+@onready var _yes: Button = %Yes
+@onready var _no: Button = %No
 
 
 ## The name as it is saved: no spaces at the ends, at most NAME_MAX characters. "" if there is none.
@@ -49,6 +53,8 @@ func _ready() -> void:
 	_name.text_submitted.connect(func(_text: String) -> void: _on_new_game_pressed())
 	_new_game.pressed.connect(_on_new_game_pressed)
 	_continue.pressed.connect(_on_continue_pressed)
+	_yes.pressed.connect(_start_new_game)
+	_no.pressed.connect(_close_confirm)
 	_continue.visible = GameState.has_save()
 	if _continue.visible:
 		_continue.grab_focus()
@@ -61,12 +67,30 @@ func _process(delta: float) -> void:
 	_pogs.queue_redraw()
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if _confirm.visible and event.is_action_pressed(&"ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_close_confirm()
+
+
 func _on_new_game_pressed() -> void:
 	if clean_name(_name.text).is_empty():
 		_message.text = "Type your name first"
 		_name.grab_focus()
 		return
-	_start_new_game()
+	if not GameState.has_save():
+		_start_new_game()
+		return
+	# Hiding the menu keeps focus inside the question. "No" gets it, so a double press is harmless.
+	_menu.hide()
+	_confirm.show()
+	_no.grab_focus()
+
+
+func _close_confirm() -> void:
+	_confirm.hide()
+	_menu.show()
+	_new_game.grab_focus()
 
 
 func _start_new_game() -> void:
