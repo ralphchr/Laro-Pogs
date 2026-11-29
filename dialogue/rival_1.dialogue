@@ -3,6 +3,7 @@ if GameState.has_flag("beat_rival_1")
 	Jun-Jun: O, si {{GameState.player_name}}. Yung naka-tsamba sa'kin.
 	Jun-Jun: Pawis lang kamay ko nu'n, ha. Bawi ako ngayon!
 	Jun-Jun: Dalawang tira pa rin, sa semento. Walang nagbago.
+	Jun-Jun: Kung gusto mo ng mas matindi, sa court ka pumunta. Dun si Rina. Mas malupit 'yun sa'kin, 'wag mong sasabihing sinabi ko 'yan.
 else
 	Jun-Jun: Uy, bagong kalaban. Ikaw si {{GameState.player_name}}, 'di ba?
 	Jun-Jun: Ako ang hari ng kalyeng 'to. Wala pang tumatalo sa'kin.
