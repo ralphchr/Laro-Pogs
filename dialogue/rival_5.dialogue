@@ -1,0 +1,22 @@
+~ start
+if GameState.has_flag("beat_rival_5")
+	Nonoy: Uy, {{GameState.player_name}}. Ikaw 'yung nakalusot sa bugtong ko.
+	Nonoy: May bago ako. "Hindi hari, hindi pari, nagdadamit ng sari-sari." Ano?
+	Nonoy: Sampayan! Ayun o, sa kabilang pampang.
+	Nonoy: 'Yung rule, ganun pa rin. Dalawang tira, pero isang mintis, ubos.
+else
+	Nonoy: Teka, bugtong muna. "Dala mo, dala ka, dala ka ng iyong dala." Ano 'yun?
+	Nonoy: Tsinelas! 'Yung sa'yo, basa na. Ganyan talaga dito sa sapa.
+	Nonoy: Nonoy pala. Ikaw si {{GameState.player_name}}, 'di ba?
+	Nonoy: Bugtong din 'yung rule ko. Dalawa ang bigay sa'yo, pero isang sablay, wala na lahat.
+	Nonoy: Sagot: dalawang tira kada turn. Pati ako.
+	Nonoy: Pero pag kahit isang tira walang nabaliktad, tapos ang laro. Sa kalaban na ang buong natitirang tumpok.
+	Nonoy: Basang lupa pa 'to, dumidikit nang konti ang pog. Pareho tayong mahihirapan.
+Nonoy: Apat hanggang walong pogs ang tinatanggap ko. Mabilis matapos 'to, kaya sulitin natin. Laro?
+- Sige, laro tayo!
+	Nonoy: Ayos. Sa tabla tayo, 'yun lang ang tuyo dito.
+	do SceneFlow.request_match("rival_5")
+	=> END
+- Pag-iisipan ko muna.
+	Nonoy: Sige, upo ka muna. Hindi naman aalis ang sapa... ay, umaagos nga pala.
+	=> END
