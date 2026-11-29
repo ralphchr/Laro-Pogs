@@ -9,6 +9,8 @@ const RESULT_PAUSE := 1.2
 const SETTLE_PAUSE := 0.4
 
 const _TEST_MENU_TITLE := "Laro, Pogs!\nPick an opponent.  (F1: tuning panel)"
+## The fiesta tournament is played on the plaza's long table: no house rule, no surface bonus.
+const _TOURNAMENT_SURFACE := "Mesa sa plaza"
 ## How each house rule is worded on screen.
 const _HOUSE_RULE_TEXT: Dictionary[MatchEnums.HouseRule, String] = {
 	MatchEnums.HouseRule.NONE: "none",
@@ -34,6 +36,12 @@ var _opponents: Array[OpponentTemplate] = [
 var _npc: NpcData
 ## Whether the street sent us here; false in F6 test mode.
 var _story := false
+## Whether this is a fiesta tournament round: staked pogs come back and no rival flag is set.
+var _tournament := false
+## The player's own pogs taken out of the bag for this match.
+var _staked: Array[PogData] = []
+## Commons the kagawad lends so a thin bag can still meet a tournament stake. Never kept.
+var _lent: Array[PogData] = []
 var _last_slam := ""
 ## Said on the result screen when the rule ended the match (a miss under MISS_HANDS_STACK).
 var _end_note := ""
@@ -59,7 +67,11 @@ func _ready() -> void:
 	_hand_picker.hand_chosen.connect(_on_hand_chosen)
 	_slam_input.slam_committed.connect(_resolve)
 	_story = SceneFlow.current_npc != null
-	if _story:
+	_tournament = _story and SceneFlow.tournament_match and GameState.tournament != null
+	if _tournament:
+		_lent = lent_pogs(GameState.bag.size(), SceneFlow.current_npc.opponent)
+		_challenge(tournament_npc(SceneFlow.current_npc))
+	elif _story:
 		_challenge(SceneFlow.current_npc)
 	else:
 		if GameState.player_name.is_empty():
@@ -85,6 +97,53 @@ static func new_state(npc: NpcData, slammer: SlammerData, stake_per_side: int) -
 	match_state.house_rule = npc.house_rule
 	match_state.surface_bonus = npc.surface_bonus
 	return match_state
+
+
+## The same resident as a tournament opponent: their way of playing, on the plaza's table.
+static func tournament_npc(npc: NpcData) -> NpcData:
+	var entrant := npc.duplicate() as NpcData
+	entrant.house_rule = MatchEnums.HouseRule.NONE
+	entrant.surface_name = _TOURNAMENT_SURFACE
+	entrant.surface_bonus = 0.0
+	return entrant
+
+
+## The commons to lend so a bag of bag_size pogs reaches the opponent's smallest stake. The player may
+## have spent the bag between rounds, and a tournament round can't be skipped.
+static func lent_pogs(bag_size: int, template: OpponentTemplate) -> Array[PogData]:
+	return PogCatalogue.commons(maxi(template.min_stake - bag_size, 0))
+
+
+## Moves the staked pogs out of the bag and returns the ones that came from it (lent ones never did).
+static func take_stake(bag: Array[PogData], pogs: Array[PogData]) -> Array[PogData]:
+	var taken: Array[PogData] = []
+	for pog: PogData in pogs:
+		if bag.has(pog):
+			bag.erase(pog)
+			taken.append(pog)
+	return taken
+
+
+## Ends a tournament round (GDD §6): the staked pogs go back to the bag, the opponent keeps its own,
+## and a won or lost match advances the bracket. A tie moves nothing and the round is played again.
+## Returns the line for the result screen.
+static func settle_tournament_match(staked: Array[PogData], mine: int, theirs: int) -> String:
+	GameState.bag.append_array(staked)
+	if mine == theirs:
+		return "The round is played again."
+	return GameState.apply_tournament_result(mine > theirs)
+
+
+## The tournament result screen's words. line is what settle_tournament_match returned, and run is
+## the tournament the match belonged to.
+static func tournament_result_text(opponent_name: String, mine: int, theirs: int, line: String,
+		run: Tournament) -> String:
+	var verdict := "Panalo ka!" if mine > theirs else ("Talo ka." if mine < theirs else "Tabla!")
+	var text := "%s  You %d – %d %s\n%s" % [verdict, mine, theirs, opponent_name, line]
+	if run.player_won():
+		text += "\nPrize: %s (legendary pog, in your album) and %s (slammer)." % [
+				run.prize_pog().display_name, run.prize_slammer().display_name]
+	return text + "\nEveryone's staked pogs go back."
 
 
 ## Whether a bag of bag_size pogs covers the smallest stake the opponent accepts under house_rule.
@@ -152,16 +211,34 @@ func _show_menu(title: String, buttons: Dictionary[String, Callable]) -> void:
 func _challenge(npc: NpcData) -> void:
 	_npc = npc
 	_stack_view.show_stack([])
+	var pool := _stake_pool()
 	var buttons: Dictionary[String, Callable] = {}
-	if can_stake(GameState.bag.size(), npc.opponent, npc.house_rule):
+	if can_stake(pool.size(), npc.opponent, npc.house_rule):
 		buttons["Pick your pogs"] = _open_stake_picker
-	buttons["Back to the street" if _story else "Back to the opponents"] = _leave
-	_show_menu(pre_match_text(npc, GameState.bag.size()), buttons)
+	buttons[_leave_label()] = _leave
+	var text := pre_match_text(npc, pool.size())
+	if _tournament:
+		text = "Fiesta tournament · %s\n%s\nYour staked pogs are not at risk." % [
+				GameState.tournament.bracket.round_name(), text]
+		if not _lent.is_empty():
+			text += "\nThe kagawad lends you %d commons for this match." % _lent.size()
+	_show_menu(text, buttons)
+
+
+## What the player can put on the stack: the bag, plus any pogs lent for a tournament round.
+func _stake_pool() -> Array[PogData]:
+	return GameState.bag + _lent
+
+
+func _leave_label() -> String:
+	if _tournament:
+		return "Back to the plaza"
+	return "Back to the street" if _story else "Back to the opponents"
 
 
 func _open_stake_picker() -> void:
 	_menu.hide()
-	_stake_picker.open(GameState.bag, MatchRules.stake_size(_npc.house_rule, 1))
+	_stake_picker.open(_stake_pool(), MatchRules.stake_size(_npc.house_rule, 1))
 
 
 ## Out of this match: to the street, or to the test menu.
@@ -189,8 +266,7 @@ func _on_stake_chosen(pogs: Array[PogData]) -> void:
 
 ## Starts the match with the player's staked pogs, in the order they go on the stack.
 func _begin_match(pogs: Array[PogData]) -> void:
-	for pog: PogData in pogs:
-		GameState.bag.erase(pog)
+	_staked = take_stake(GameState.bag, pogs)
 	state = new_state(_npc, GameState.equipped_slammer, pogs.size())
 	state.stack = rules.build_stack(pogs, GameState.opponent_stake(_npc, pogs.size(), rng), rng, state.house_rule)
 	_last_slam = ""
@@ -247,6 +323,9 @@ func _finish_match() -> void:
 	# Gate metrics (GDD §10): copy these lines from the output to judge match length and win rate.
 	print("MATCH opponent=%s n=%d slams=%d seconds=%.1f player=%d opponent=%d" % [
 			state.opponent.id, state.stake_per_side, state.slam_count, seconds, mine, theirs])
+	if _tournament:
+		_finish_tournament_match(mine, theirs)
+		return
 	var old_title := GameState.reputation_title()
 	var line := GameState.apply_match_result(_npc, state)
 	var text := result_text(_npc.display_name, mine, theirs, state.stake_per_side,
@@ -255,10 +334,23 @@ func _finish_match() -> void:
 		text = _end_note + "\n" + text
 	if _story:
 		GameState.save_game()
-		var back: Dictionary[String, Callable] = {"Back to the street": _leave}
+		var back: Dictionary[String, Callable] = {_leave_label(): _leave}
 		_show_menu(text, back)
 	else:
 		_show_opponent_menu(text + "\n\nPlay again:")
+
+
+## A tournament round never calls apply_match_result: nothing changes hands.
+func _finish_tournament_match(mine: int, theirs: int) -> void:
+	var run := GameState.tournament
+	SceneFlow.last_tournament = run
+	var line := settle_tournament_match(_staked, mine, theirs)
+	var text := tournament_result_text(_npc.display_name, mine, theirs, line, run)
+	if not _end_note.is_empty():
+		text = _end_note + "\n" + text
+	GameState.save_game()
+	var back: Dictionary[String, Callable] = {_leave_label(): _leave}
+	_show_menu(text, back)
 
 
 func _update_hud() -> void:
