@@ -1,0 +1,14 @@
+~ start
+if GameState.has_flag("beat_rival_2")
+	Tonton: Tinalo mo si Ate Rina?! Sige, ako naman! Ayoko ng maliit na taya.
+else
+	Tonton: Nanalo ka kay Jun-Jun, 'di ba? Pogi points 'yan.
+	Tonton: Pero dito sa court, malaki ang taya. Bawal duwag.
+Tonton: Taya tayo? Lima, anim, kahit ilan! Ikaw bahala.
+- Game, tayahan!
+	Tonton: Yan! Sabi ko na nga eh. Walang bawian ha!
+	do SceneFlow.request_match("court_kid_2")
+	=> END
+- Pass muna.
+	Tonton: Duwag... biro lang! Balik ka pag handa ka na.
+	=> END
