@@ -9,8 +9,8 @@ Each wave is at most 3–4 agents on separate branches. A wave starts when the p
 
 | Wave | What | Needs the owner? |
 |---|---|---|
-| **1: engines** (now) | House rules (3 new). Area framework + lighting + the basketball court as the second area. Tournament logic and bracket. | No. All of it is in GDD §3–§7. |
-| **2: content** | Pog catalogue to 60–100 designs, with album sets and their rewards. Rivals 2–3 (data, dialogue, areas). | **Yes: the content proposal below.** |
+| **1: engines** (done, merged) | House rules (3 new). Area framework + lighting + the basketball court as the second area. Tournament logic and bracket. | No. All of it is in GDD §3–§7. |
+| **2: content** (now) | Pog catalogue to 60–100 designs, with album sets and their rewards (`phase3-pog-catalogue.md`). Rival 2 on the court, plus the real `current_area` save field (`phase3-rival-2.md`). The school yard and rival 3 (`phase3-school-yard.md`). | Approved. Rival names, looks and traits are the agents' choices; the owner may veto them in the PRs. |
 | **3: content** | Rivals 4–6, the remaining areas, story beats, NPC residents for each area. | Yes |
 | **4: finale** | The fiesta plaza at night, the tournament UI, the ending, the post-game (rematches with harder rules). | Yes |
 
@@ -25,7 +25,7 @@ Each wave is at most 3–4 agents on separate branches. A wave starts when the p
 - **Choose top** is the player's choice only. NPC stacks stay as built.
 - The court's first version has no rival in it. The rival comes in wave 2 with the content.
 
-## OWNER: content proposal for waves 2–4
+## Content proposal for waves 2–4 (APPROVED by the owner as written, 2026-11-30)
 The GDD fixes: ~8 areas (street, basketball court, sari-sari store, school yard, plaza, creek, alley, barangay hall); six rivals, each owning an area, each with a surface and one house rule; rivals 1–2 in a fixed order, 3–5 in any order, then 6, then the fiesta; four surfaces suggested (concrete, packed dirt, plywood table, tiled floor); four house rules listed. It does **not** name rivals 2–6, give rivals 5–6 a rule, or say which area each owns. This is my proposal:
 
 | Rival | Area | Surface | House rule | Order | Opens after |
@@ -34,8 +34,8 @@ The GDD fixes: ~8 areas (street, basketball court, sari-sari store, school yard,
 | 2. (name TBD) | Basketball court | Painted semento | Miss hands the stack over | fixed | beat rival 1 |
 | 3. (name TBD) | School yard | Packed dirt (lupa) | Double-height stack | open | beat rival 2 |
 | 4. (name TBD) | Alley | Plywood table (mesa) | Choose your top pogs | open | beat rival 2 |
-| 5. (name TBD) | Creek | Packed dirt, damp | **OWNER: a fifth rule, or a mix of two** | open | beat rival 2 |
-| 6. (name TBD) | Barangay hall | Tiled floor | **OWNER: a sixth rule, or all rules in one** | last | beat rivals 3, 4 and 5 |
+| 5. (name TBD) | Creek | Packed dirt, damp | **OPEN, owner (wave 3): a fifth rule, or a mix of two** | open | beat rival 2 |
+| 6. (name TBD) | Barangay hall | Tiled floor | **OPEN, owner (wave 3): a sixth rule, or all rules in one** | last | beat rivals 3, 4 and 5 |
 | Fiesta tournament | Plaza, fiesta night | n/a | Staked pogs not at risk | finale | beat rival 6 |
 
 Other open choices:

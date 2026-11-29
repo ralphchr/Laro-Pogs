@@ -77,16 +77,16 @@ _Last updated: 2026-11-29 by the coordinating session._
 
 **Owner decisions pending:** (1) the content proposal in `docs/PHASE3.md`; (2) `CHOOSE_TOP` reads literally: the player's ordered pogs sit on top of the opponent's. If you want them interleaved with the opponent's, only `MatchRules.build_stack` changes.
 
-**Waiting on the owner:** the content proposal in `docs/PHASE3.md` (rival names, the creek and hall house rules, album sets). Wave 2 does not start until the owner edits or approves it.
+**Content proposal APPROVED as written (2026-11-30).** Wave 2 is current: `feat/pog-catalogue`, `feat/rival-2`, `feat/school-yard` (briefs `docs/tasks/phase3-*.md`, owner table in `CLAUDE.md`). Still open for the owner before wave 3: the house rules of rivals 5 and 6, and the `CHOOSE_TOP` reading (player's pogs on top of the opponent's, or interleaved).
 
 **Known open points:**
 - **Balance:** the GDD's ~70% win-rate gate can't be reached by tuning, because ~17% of matches end in ties. Among decided matches a practiced player wins ~68%. The owner kept the current tuning; whether to count decided matches only is their call.
 - Pog face art, audio, album sets, other areas, rivals 2–6 and the tournament are later phases.
 
 ## Next steps
-1. **Ask the owner** to approve or edit the content proposal in `docs/PHASE3.md`, and to playtest (slice + court + new rules). Wave 2 does not start before that.
-2. **Wave 2** (content), once approved: write its briefs first (pog catalogue to 60–100 designs with album sets and rewards; rivals 2–3 with dialogue, data, surfaces and the court's rival; the loose ends above), update the owner table in `CLAUDE.md`, then start at most 3–4 agents.
-3. Then waves 3 and 4 as in `docs/PHASE3.md`.
+1. **Collect and review the three wave-2 PRs** (`gh pr list`): files only inside the wave-2 owner table in `CLAUDE.md`, CI green, no AI attribution, "Contract change needed" handled. Merge `gh pr merge <n> --rebase --delete-branch` in this order: `feat/pog-catalogue`, `feat/rival-2`, `feat/school-yard`; they may need a rebase (`game_state.gd`, `street.tscn`). Run the tests on `main` after each. Check on screen: the bag screen with sets, the court with its rival, the school yard.
+2. **Wave 3** (briefs first): rivals 4–6 and their areas (alley, creek, barangay hall), the loose ends, story beats. Rivals 5 and 6 need the owner's house rules first.
+3. **Wave 4:** the fiesta plaza at night, the tournament screen (wire `GameState.apply_tournament_result`), the ending, the post-game.
 
 ## Lessons learned (don't repeat these)
 - **`gh pr checks --watch` can return before the checks register.** Wait on the run itself:
