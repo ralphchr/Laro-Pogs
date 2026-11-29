@@ -34,7 +34,14 @@ Tests extend `TestCase` and use `check()` / `check_eq()`. New logic needs tests 
 | `project.godot`, `tests/test_skeleton.gd` | integration | Project settings and contract tests. |
 | `docs/GDD.md` | the owner (Ralph) | Never edit. |
 
-**Phase 3, wave 2 owners (these override the rows above for the files named):**
+**Phase 3, wave 3 owners (these override the rows above for the files named; each brief lists its exact files):**
+| Branch | Owns | Brief |
+|---|---|---|
+| `feat/alley` | `scenes/areas/alley.tscn`, `scripts/overworld/alley*.gd`, `data/areas/alley.tres`, `scripts/art/alley_textures.gd`, the court's scene and scripts (one exit only), `data/npcs/rival_4.tres`, `data/npcs/alley_kid_*.tres`, `data/opponents/rival_4.tres`, `data/opponents/alley_*.tres`, `dialogue/rival_4.dialogue`, `dialogue/alley_kid_*.dialogue`, `tests/test_alley*.gd` | `docs/tasks/phase3-alley.md` |
+| `feat/creek` | `scenes/areas/creek.tscn`, `scripts/overworld/creek*.gd`, `data/areas/creek.tres`, `scripts/art/creek_textures.gd`, the school yard's scene and scripts (one exit only), `data/npcs/rival_5.tres`, `data/npcs/creek_kid_*.tres`, `data/opponents/rival_5.tres`, `data/opponents/creek_*.tres`, `dialogue/rival_5.dialogue`, `dialogue/creek_kid_*.dialogue`, `tests/test_creek*.gd` | `docs/tasks/phase3-creek.md` |
+| `feat/plaza-finale` | the plaza scene, scripts, data and textures, the street's scene and scripts (one exit only), `scripts/screens/tournament_screen.gd`, `scenes/screens/tournament_screen.tscn`, `scripts/ending/`, `scenes/ending/`, `scripts/flow/`, `scripts/match/`, `scenes/match/`, `data/npcs/plaza_*.tres`, `dialogue/plaza_*.dialogue`, `tests/test_plaza*.gd`, `tests/test_tournament_screen*.gd`, `tests/test_ending*.gd` | `docs/tasks/phase3-plaza-finale.md` |
+
+**Phase 3, wave 2 owners (merged; kept for reference):**
 | Branch | Owns | Brief |
 |---|---|---|
 | `feat/pog-catalogue` | `scripts/state/pog_catalogue.gd`, `scripts/state/album_sets.gd`, `scripts/screens/bag_screen.gd`, `scenes/screens/bag_screen.tscn`, `tests/test_catalogue*.gd`, `tests/test_album*.gd`, small additive edits to `scripts/state/game_state.gd` | `docs/tasks/phase3-pog-catalogue.md` |
