@@ -1,6 +1,10 @@
 extends Control
 ## Owner: feat/title. The first thing the player sees: the logo over a golden-hour sky, with a row
-## of bobbing pogs. All art is drawn in code from the PixelTextures palette.
+## of bobbing pogs, and the way into the game: continue the save or type a name for a new one.
+## All art is drawn in code from the PixelTextures palette.
+
+## Longest name the player can have.
+const NAME_MAX := 12
 
 const _LOGO := "LARO, POGS!"
 ## Screen pixels per art pixel.
@@ -23,6 +27,15 @@ var _time := 0.0
 @onready var _sky: TextureRect = %Sky
 @onready var _logo: TextureRect = %Logo
 @onready var _pogs: Control = %Pogs
+@onready var _continue: Button = %Continue
+@onready var _name: LineEdit = %Name
+@onready var _new_game: Button = %NewGame
+@onready var _message: Label = %Message
+
+
+## The name as it is saved: no spaces at the ends, at most NAME_MAX characters. "" if there is none.
+static func clean_name(text: String) -> String:
+	return text.strip_edges().left(NAME_MAX).strip_edges()
 
 
 func _ready() -> void:
@@ -32,11 +45,37 @@ func _ready() -> void:
 	for color: Color in _POG_COLORS:
 		_pog_textures.append(_pog_art(color))
 	_pogs.draw.connect(_draw_pogs)
+	_name.max_length = NAME_MAX
+	_name.text_submitted.connect(func(_text: String) -> void: _on_new_game_pressed())
+	_new_game.pressed.connect(_on_new_game_pressed)
+	_continue.pressed.connect(_on_continue_pressed)
+	_continue.visible = GameState.has_save()
+	if _continue.visible:
+		_continue.grab_focus()
+	else:
+		_name.grab_focus()
 
 
 func _process(delta: float) -> void:
 	_time += delta
 	_pogs.queue_redraw()
+
+
+func _on_new_game_pressed() -> void:
+	if clean_name(_name.text).is_empty():
+		_message.text = "Type your name first"
+		_name.grab_focus()
+		return
+	_start_new_game()
+
+
+func _start_new_game() -> void:
+	SceneFlow.new_game(clean_name(_name.text))
+
+
+func _on_continue_pressed() -> void:
+	if not SceneFlow.continue_game():
+		_message.text = "Couldn't read the save. Start a new game."
 
 
 func _draw_pogs() -> void:

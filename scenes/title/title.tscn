@@ -1,7 +1,39 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/title/title.gd" id="1_script"]
 [ext_resource type="Theme" path="res://scenes/screens/screens_theme.tres" id="2_theme"]
+
+[sub_resource type="StyleBoxFlat" id="field"]
+content_margin_left = 16.0
+content_margin_top = 4.0
+content_margin_right = 16.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.98, 0.93, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.55, 0.27, 0.14, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="field_focus"]
+draw_center = false
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.08, 0.28, 0.75, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 4.0
+expand_margin_top = 4.0
+expand_margin_right = 4.0
+expand_margin_bottom = 4.0
 
 [node name="Title" type="Control"]
 layout_mode = 3
@@ -50,6 +82,46 @@ theme_override_colors/font_outline_color = Color(0.102, 0.063, 0.125, 1)
 theme_override_constants/outline_size = 8
 text = "Isang bakasyon sa barangay"
 horizontal_alignment = 1
+
+[node name="Menu" type="PanelContainer" parent="Layout"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Rows" type="VBoxContainer" parent="Layout/Menu"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Continue" type="Button" parent="Layout/Menu/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continue"
+
+[node name="Name" type="LineEdit" parent="Layout/Menu/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.23, 0.16, 0.1, 1)
+theme_override_colors/font_placeholder_color = Color(0.4, 0.33, 0.25, 1)
+theme_override_colors/caret_color = Color(0.23, 0.16, 0.1, 1)
+theme_override_styles/normal = SubResource("field")
+theme_override_styles/focus = SubResource("field_focus")
+placeholder_text = "Your name"
+alignment = 1
+
+[node name="NewGame" type="Button" parent="Layout/Menu/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "New game"
+
+[node name="Message" type="Label" parent="Layout/Menu/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_type_variation = &"Small"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [node name="Pogs" type="Control" parent="Layout"]
 unique_name_in_owner = true
