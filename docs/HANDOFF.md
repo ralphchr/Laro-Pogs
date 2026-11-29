@@ -83,6 +83,15 @@ _Last updated: 2026-11-29 by the coordinating session._
 - **School yard** (opens with `beat_rival_2`, rainy afternoon) and **rival 3, Maricel**: calm bookkeeper with a notebook. `DOUBLE_STACK`, stakes 4–8 pogs a side, accuracy 0.66. Yard kids Dodong and Ruby. Street has a west exit "To the yard".
 - **Not yet seen by the coordinator on screen:** the bag screen's Sets section, the court with Rina, the yard. The agents checked them on screen.
 
+**Wave 3 started (2026-11-30, autopilot on the second account).** Merged on `main` (PR #26): two **PROVISIONAL** combined house rules (`TWO_SLAMS_MISS_HANDS` for rival 5, `DOUBLE_CHOOSE_TOP` for rival 6; owner may veto, see `docs/PHASE3.md`), `SlamOutcome.handed_over` (pogs a miss hands over, filled by `MatchRules`), tests, and three briefs. Agents running, one branch and PR each, not merged yet:
+| Branch | Brief | What |
+|---|---|---|
+| `feat/alley` | `docs/tasks/phase3-alley.md` | The alley (exit from the court) and rival 4, `CHOOSE_TOP`, plywood table |
+| `feat/creek` | `docs/tasks/phase3-creek.md` | The creek (exit from the school yard) and rival 5, `TWO_SLAMS_MISS_HANDS` |
+| `feat/plaza-finale` | `docs/tasks/phase3-plaza-finale.md` | Fiesta plaza (exit from the street, gate `beat_rival_6`), tournament screen and matches (staked pogs come back), the ending |
+
+If they were stopped before opening PRs, their branches may be on GitHub (`git ls-remote --heads origin`); resume each with a new agent on that branch (resume prompt in the first section of Next steps of the old handoff: fetch, `git checkout -B <branch> origin/<branch>`, continue).
+
 **Owner may veto (all in the PRs):** pog names and sets (PR #22), Rina (#21), Maricel and the yard's rainy light (#23). Open decisions for the owner: (1) house rules of rivals 5 (creek) and 6 (hall); (2) `CHOOSE_TOP`: the player's pogs on top of the opponent's (now) or interleaved (only `MatchRules.build_stack` changes); (3) Legends set length (move a rare or legendary out of `AlbumSets._SETS` if too long).
 
 **Known open points:**
@@ -90,10 +99,10 @@ _Last updated: 2026-11-29 by the coordinating session._
 - Pog face art, audio, album sets, other areas, rivals 2–6 and the tournament are later phases.
 
 ## Next steps
-1. **Check wave 2 on screen** (godot-visual-verification): bag Sets section, court with Rina and her talk, school yard with Maricel.
-2. **Wave 3 briefs first** (`docs/tasks/phase3-*.md`, owner table in `CLAUDE.md`), then at most 3 agents. Things that need no owner decision: (a) the alley + **rival 4** (plywood table "mesa", `CHOOSE_TOP`, opens after `beat_rival_2`, same pattern as `phase3-school-yard.md`); (b) the **plaza at fiesta night**, the **tournament screen** (wire `GameState.apply_tournament_result` into the match controller; staked pogs not at risk), the ending, gated by `beat_rival_6`; (c) polish: stack animation for pogs handed over by `MISS_HANDS_STACK` (needs a `SlamOutcome` contract change by the coordinator first). The creek (rival 5) and barangay hall (rival 6) wait for the owner's house rules.
-3. **Wave 4:** creek, hall, rivals 5–6 (once the owner picks the rules), post-game rematches with harder rules, then phase 4 (polish and release).
-4. **Ask the owner** to answer the open decisions above and to playtest.
+1. **Collect wave 3** (`feat/alley`, `feat/creek`, `feat/plaza-finale`): review each PR (owner table in `CLAUDE.md`, CI green, no AI attribution), rebase-merge in this order: alley, creek, plaza-finale; tests on `main` after each. Check the new areas on screen.
+2. **Wave 4** (briefs first): the barangay hall + rival 6 (`DOUBLE_CHOOSE_TOP`, tiled floor; gate needs rivals 3, 4 and 5 beaten, so `AreaData` needs a multi-flag gate or `GameState` sets one combined flag: coordinator decides and changes the contract); the stack view animating `SlamOutcome.handed_over`; post-game rematches with harder rules.
+3. **Check wave 2 on screen** if not done (bag Sets section, court with Rina, school yard with Maricel).
+4. **Ask the owner** to answer the open decisions (provisional rules for rivals 5 and 6, `CHOOSE_TOP` order, Legends set length) and to playtest.
 
 ## Autopilot prompt for the next session or account
 Paste this into a new coordinating session. It runs on its own until the 5-hour usage limit is nearly used, then hands over.
