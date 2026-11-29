@@ -4,14 +4,24 @@
 
 [sub_resource type="Environment" id="environment"]
 background_mode = 1
-background_color = Color(0.12, 0.12, 0.13, 1)
+background_color = Color(0.96, 0.66, 0.44, 1)
 ambient_light_source = 2
-ambient_light_color = Color(1, 1, 1, 1)
-ambient_light_energy = 0.45
+ambient_light_color = Color(0.93, 0.7, 0.68, 1)
+ambient_light_energy = 0.6
+tonemap_mode = 2
+tonemap_white = 4.0
+glow_enabled = true
+glow_intensity = 0.7
+glow_bloom = 0.03
+glow_hdr_threshold = 1.0
+adjustment_enabled = true
+adjustment_saturation = 1.1
 
 [sub_resource type="StandardMaterial3D" id="ground_material"]
-albedo_color = Color(0.22, 0.22, 0.22, 1)
+albedo_color = Color(0.78, 0.78, 0.8, 1)
 roughness = 1.0
+uv1_scale = Vector3(20, 20, 1)
+texture_filter = 2
 
 [sub_resource type="PlaneMesh" id="ground_mesh"]
 material = SubResource("ground_material")
@@ -38,6 +48,8 @@ fov = 45.0
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.866025, 0.409576, -0.286788, 0, 0.573576, 0.819152, 0.5, -0.709406, 0.496732, 0, 2, 0)
+light_color = Color(1, 0.86, 0.7, 1)
+light_energy = 1.4
 shadow_enabled = true
 directional_shadow_max_distance = 10.0
 
