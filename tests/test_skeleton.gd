@@ -104,3 +104,9 @@ func test_area_gates_need_every_flag() -> void:
 	check(not SceneFlow.is_open(area), "closed while one rival is left")
 	GameState.set_flag(&"beat_rival_5")
 	check(SceneFlow.is_open(area), "open once all are beaten")
+
+
+func test_npc_post_game_fields_default_to_unchanged() -> void:
+	var npc := NpcData.new()
+	check_eq(npc.postgame_house_rule, MatchEnums.HouseRule.NONE, "no harder rule by default")
+	check(npc.postgame_opponent == null, "no stronger opponent by default")

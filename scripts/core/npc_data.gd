@@ -18,3 +18,9 @@ extends Resource
 @export var surface_name: String = "Semento"
 ## Added to every pog's flip probability in matches against this NPC.
 @export_range(-0.2, 0.2) var surface_bonus: float = 0.0
+
+@export_group("Post-game")
+## The harder house rule for rematches after the fiesta tournament is won (GDD §6). NONE keeps house_rule.
+@export var postgame_house_rule: MatchEnums.HouseRule = MatchEnums.HouseRule.NONE
+## A stronger opponent for those rematches. Null keeps opponent.
+@export var postgame_opponent: OpponentTemplate
