@@ -2,9 +2,7 @@ class_name MagboboteScreen
 extends MenuScreen
 ## Owner: feat/screens. The magbobote buys all the junk found in the world for common pogs (GDD §5).
 
-## Commons given per item, and the kinds listed. A copy of feat/slice-logic's table for display
-## only; GameState.trade_all_junk() decides what is really paid.
-const COMMONS_PER_ITEM: Dictionary[StringName, int] = {&"bote": 2, &"dyaryo": 1, &"tansan": 1}
+## Display names of the junk kinds in GameState.JUNK_VALUES.
 const KIND_NAMES: Dictionary[StringName, String] = {
 	&"bote": "Bote (bottles)",
 	&"dyaryo": "Dyaryo (newspapers)",
@@ -22,10 +20,10 @@ var _count_labels: Dictionary[StringName, Label] = {}
 func _ready() -> void:
 	super()
 	_sell_all.pressed.connect(_on_sell_all)
-	for kind: StringName in COMMONS_PER_ITEM:
+	for kind: StringName in GameState.JUNK_VALUES:
 		_add_cell(KIND_NAMES[kind])
 		_count_labels[kind] = _add_cell("0")
-		_add_cell(commons(COMMONS_PER_ITEM[kind]))
+		_add_cell(commons(GameState.JUNK_VALUES[kind]))
 
 
 ## Opens with nothing received yet.
