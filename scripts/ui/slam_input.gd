@@ -22,6 +22,12 @@ const TARGET_RADIUS := 18.0
 const METER_SIZE := Vector2(420.0, 32.0)
 ## Gap between the power meter and the bottom of the widget, in pixels.
 const METER_BOTTOM_MARGIN := 56.0
+## Width of the meter's ink border, in pixels.
+const METER_BORDER := 4.0
+## How far the power marker sticks out above and below the meter, in pixels.
+const MARKER_OVERHANG := 10.0
+## Width of the power marker, in pixels.
+const MARKER_WIDTH := 5.0
 
 ## Picks where on its path the aim target starts. Seed it for repeatable slams.
 var rng := RandomNumberGenerator.new()
@@ -86,20 +92,25 @@ func _draw() -> void:
 	if _tuning == null:
 		return
 	var target := make_canvas_position_local(_stack_rect.get_center() + _aim_offset() * _stack_rect.size / 2.0)
-	draw_arc(target, TARGET_RADIUS, 0.0, TAU, 48, Color.BLACK, 7.0, true)
-	draw_arc(target, TARGET_RADIUS, 0.0, TAU, 48, Color.WHITE, 3.0, true)
-	draw_circle(target, 4.0, Color.WHITE)
+	# Chalk-yellow inside an ink outline reads on both the concrete and the pogs.
+	draw_arc(target, TARGET_RADIUS, 0.0, TAU, 48, PixelTextures.INK, 7.0, true)
+	draw_arc(target, TARGET_RADIUS, 0.0, TAU, 48, PixelTextures.YELLOW, 3.0, true)
+	draw_circle(target, 5.0, PixelTextures.INK)
+	draw_circle(target, 3.0, PixelTextures.YELLOW)
 
 	var meter := Rect2(Vector2((size.x - METER_SIZE.x) / 2.0, size.y - METER_BOTTOM_MARGIN - METER_SIZE.y), METER_SIZE)
 	var spot_width := _tuning.sweet_spot_width(_slammer) * METER_SIZE.x
 	var spot_x := meter.position.x + SWEET_SPOT_CENTRE * METER_SIZE.x
-	draw_rect(meter, Color(0.15, 0.15, 0.15))
-	draw_rect(Rect2(spot_x - spot_width / 2.0, meter.position.y, spot_width, METER_SIZE.y), Color(0.2, 0.7, 0.3))
-	draw_line(Vector2(spot_x, meter.position.y), Vector2(spot_x, meter.end.y), Color.BLACK, 2.0)
-	draw_rect(meter, Color.WHITE, false, 2.0)
+	draw_rect(meter.grow(METER_BORDER), PixelTextures.INK)
+	draw_rect(meter, PixelTextures.CREAM)
+	draw_rect(Rect2(spot_x - spot_width / 2.0, meter.position.y, spot_width, METER_SIZE.y), PixelTextures.GREEN)
+	draw_line(Vector2(spot_x, meter.position.y), Vector2(spot_x, meter.end.y), PixelTextures.INK, 2.0)
 	if _aim >= 0.0:
 		var marker_x := meter.position.x + _power_position() * METER_SIZE.x
-		draw_line(Vector2(marker_x, meter.position.y - 8.0), Vector2(marker_x, meter.end.y + 8.0), Color.WHITE, 5.0)
+		var marker_top := Vector2(marker_x, meter.position.y - MARKER_OVERHANG)
+		var marker_bottom := Vector2(marker_x, meter.end.y + MARKER_OVERHANG)
+		draw_line(marker_top, marker_bottom, PixelTextures.INK, MARKER_WIDTH + 4.0)
+		draw_line(marker_top, marker_bottom, PixelTextures.RED, MARKER_WIDTH)
 
 
 func _is_slamming() -> bool:
