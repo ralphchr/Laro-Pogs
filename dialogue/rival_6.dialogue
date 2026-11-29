@@ -1,0 +1,28 @@
+~ start
+if GameState.has_flag("won_fiesta_tournament")
+	Tessie: Ang kampeon ng piyesta! Nakita ko 'yung finals mula sa gilid ng entablado.
+	Tessie: Patas na patas ang laro mo. Kaya heto, mas mahirap na ang rematch natin.
+	Tessie: Dalawang tira kada turn, tapos isang mintis, ubos ang tumpok. Pareho tayong delikado.
+	Tessie: Apat hanggang walong pogs ang taya ko ngayon. Laro?
+elif GameState.has_flag("beat_rival_6")
+	Tessie: {{GameState.player_name}}. Wala akong masabi. Patas na laban, at ikaw ang nanalo.
+	Tessie: Kaya ito ang balita, sa'yo ko unang sasabihin: bukas na ang plaza para sa'yo.
+	Tessie: May paligsahan ng pogs sa piyesta, para sa lahat ng may pogs. Magpalista ka lang kay Kagawad Liza.
+	Tessie: Pagkatapos nito, ikaw na ang pambato ng barangay. Dalhin mo ang pinakamagaling mong pogs.
+	Tessie: Pero kung gusto mo ng isa pang laro bago ka umalis, nandito pa rin ako. Dalawa hanggang apat na pares pa rin.
+else
+	Tessie: Pasok ka, pasok. Upo ka muna, may palamig sa mesa. Pasensya na sa bangko, matigas.
+	Tessie: Ako si Tessie. Anak ako ng kalihim ng barangay, kaya dito ako laging nakatambay pag may pulong.
+	Tessie: Nabalitaan kong natalo mo sina Maricel, Biboy at Nonoy. Hindi 'yun swerte, tatlong magkakaibang rule 'yun.
+	Tessie: Dito sa hall, dobleng tore ang laro. Dalawang pogs ang bawat taya, kaya mataas ang stack at mahaba ang laban.
+	Tessie: At ikaw ang mag-aayos ng sa'yo. Ikaw ang pipili kung alin sa pogs mo ang nasa ibabaw.
+	Tessie: Bakit? Para patas. Pag may natalo ka, ikaw ang pumili noon, hindi ako. Wala tayong sisisihin.
+	Tessie: Makinis ang baldosa, kaya medyo tumatalbog ang pog. Konti lang 'yun, pareho nating mararamdaman.
+	Tessie: Dalawa hanggang apat na pares ang tinatanggap ko. Ibig sabihin, apat hanggang walong pogs. Laro tayo?
+- Sige, patas na laban.
+	Tessie: Salamat. Ayusin mo nang mabuti ang ibabaw, ha.
+	do SceneFlow.request_match("rival_6")
+	=> END
+- Mamaya na muna.
+	Tessie: Sige lang. Uminom ka muna ng palamig. Hindi naman ako aalis.
+	=> END
