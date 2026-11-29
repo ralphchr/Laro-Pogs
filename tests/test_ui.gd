@@ -170,6 +170,62 @@ func test_stake_step_buttons_change_n_within_the_bag() -> void:
 	picker.free()
 
 
+func test_stake_picker_counts_pairs_under_double_stack() -> void:
+	var picker: StakePicker = _spawn("stake_picker")
+	var chosen: Array[Array] = []
+	picker.stake_chosen.connect(func(pogs: Array[PogData]) -> void: chosen.append(pogs))
+	picker.open(_bag(), 2)
+	var amount: SpinBox = picker.get_node("%Amount")
+	var confirm: Button = picker.get_node("%Confirm")
+	check_eq(amount.max_value, 2.0, "five pogs make two pairs")
+	check((picker.get_node("%Title") as Label).text.contains("2 pogs"), "the title shows the doubling")
+	check_eq(confirm.text, "Confirm (0/2)", "n = 1 wants two pogs")
+	(picker.get_node("%AutoPick") as Button).pressed.emit()
+	check(not confirm.disabled, "auto-pick selects 2 x n")
+	amount.value = 2
+	amount.value_changed.emit(2.0)  # a SpinBox outside the tree does not emit it itself
+	check(confirm.disabled, "two pairs wants four pogs")
+	(picker.get_node("%AutoPick") as Button).pressed.emit()
+	check(not confirm.disabled, "auto-pick follows n")
+	confirm.pressed.emit()
+	check_eq(chosen.size(), 1, "stake_chosen emitted")
+	if chosen.size() == 1:
+		check_eq(chosen[0].size(), 4, "four pogs staked for n = 2")
+	picker.open(_bag())
+	check_eq(amount.max_value, 5.0, "a plain open counts single pogs again")
+	check_eq((picker.get_node("%Title") as Label).text, "Pusta: pick your pogs", "plain title again")
+	picker.free()
+
+
+func test_top_picker_keeps_the_set_moves_pogs_and_confirms() -> void:
+	var picker: TopPicker = _spawn("top_picker")
+	var chosen: Array[Array] = []
+	picker.order_chosen.connect(func(pogs: Array[PogData]) -> void: chosen.append(pogs))
+	var bag: Array[PogData] = []
+	bag.assign(_bag().slice(0, 3))
+	picker.open(bag)
+	var list: VBoxContainer = picker.get_node("%PogList")
+	check(picker.visible, "open shows the picker")
+	check_eq(list.get_child_count(), 3, "one row per pog")
+	check_eq(picker.order(), bag, "starts in the order given")
+	check((list.get_child(0).get_node("Up") as Button).disabled, "the top cannot go up")
+	check((list.get_child(2).get_node("Down") as Button).disabled, "the bottom cannot go down")
+	check((list.get_child(0).get_node("Name") as Label).text.contains("top"), "the top row says so")
+	(list.get_child(0).get_node("Down") as Button).pressed.emit()
+	check_eq(picker.order(), [bag[1], bag[0], bag[2]] as Array[PogData], "down moves a pog one place")
+	(list.get_child(2).get_node("Up") as Button).pressed.emit()
+	check_eq(picker.order(), [bag[1], bag[2], bag[0]] as Array[PogData], "up moves a pog one place")
+	check((list.get_child(0).get_node("Name") as Label).text.begins_with("1. B"), "rows are renumbered")
+	check_eq((list.get_child(0).get_node("Down") as Button).focus_mode, Control.FOCUS_ALL, "buttons take focus")
+	(picker.get_node("%Confirm") as Button).pressed.emit()
+	check_eq(chosen.size(), 1, "order_chosen emitted")
+	if chosen.size() == 1:
+		check_eq(chosen[0], [bag[1], bag[2], bag[0]] as Array[PogData], "the confirmed order")
+	picker.open(bag)
+	check_eq(picker.order(), bag, "reopen starts from the given order")
+	picker.free()
+
+
 func test_hand_picker_choose_and_result() -> void:
 	var picker: HandPicker = _spawn("hand_picker")
 	var hands: Array[MatchEnums.Hand] = []

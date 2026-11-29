@@ -3,14 +3,18 @@ extends Control
 ## Owner: feat/slam-input. Choose n and which pogs from the Playing bag (GDD §3.1 step 2).
 ## Stays open after stake_chosen: hide() it on acceptance, or call show_refusal().
 
-## The player confirmed exactly n pogs, in bag order.
+## The player confirmed exactly n pogs (per_n * n under a house rule that stakes more), in bag order.
 signal stake_chosen(pogs: Array[PogData])
 
 ## Side of a pog's colour swatch, in pixels.
 const SWATCH_SIZE := 24
 
 var _bag: Array[PogData] = []
+## Pogs each unit of n stands for: 2 under DOUBLE_STACK, where n counts pairs.
+var _per_n: int = 1
 
+@onready var _title: Label = %Title
+@onready var _amount_label: Label = %AmountLabel
 @onready var _list: VBoxContainer = %PogList
 @onready var _amount: SpinBox = %Amount
 @onready var _less: Button = %Less
@@ -39,14 +43,26 @@ func _ready() -> void:
 	_confirm.pressed.connect(_on_confirm)
 
 
-## Lists the bag as toggle buttons, with n = 1 and nothing selected.
-func open(bag: Array[PogData]) -> void:
+## A pog's colour swatch as a button icon.
+static func swatch_icon(pog: PogData) -> Texture2D:
+	var swatch := Image.create_empty(SWATCH_SIZE, SWATCH_SIZE, false, Image.FORMAT_RGBA8)
+	swatch.fill(pog.color)
+	return ImageTexture.create_from_image(swatch)
+
+
+## Lists the bag as toggle buttons, with n = 1 and nothing selected. Each n stands for per_n pogs
+## (2 under DOUBLE_STACK), so the player picks per_n * n pogs.
+func open(bag: Array[PogData], per_n: int = 1) -> void:
 	_bag = bag.duplicate()
+	_per_n = per_n
+	_title.text = "Pusta: pick your pogs" if per_n == 1 else "Pusta: double stack, %d pogs for each n" % per_n
+	_amount_label.text = "Pogs per side (n):" if per_n == 1 else "Pairs per side (n):"
 	for child: Node in _list.get_children():
 		child.free()
 	for pog: PogData in _bag:
 		_list.add_child(_make_toggle(pog))
-	_amount.max_value = maxi(_bag.size(), 1)
+	@warning_ignore("integer_division")
+	_amount.max_value = maxi(_bag.size() / per_n, 1)
 	_amount.value = 1
 	_refusal.text = ""
 	_update_confirm()
@@ -62,12 +78,10 @@ func show_refusal(text: String) -> void:
 
 
 func _make_toggle(pog: PogData) -> Button:
-	var swatch := Image.create_empty(SWATCH_SIZE, SWATCH_SIZE, false, Image.FORMAT_RGBA8)
-	swatch.fill(pog.color)
 	# A CheckBox is a toggle button whose selected state is easy to see in the default theme.
 	var button := CheckBox.new()
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.icon = ImageTexture.create_from_image(swatch)
+	button.icon = swatch_icon(pog)
 	button.text = "%s (%s)" % [pog.display_name, str(PogData.Rarity.find_key(pog.rarity)).capitalize()]
 	button.toggled.connect(func(_on: bool) -> void: _update_confirm())
 	return button
@@ -83,13 +97,13 @@ func _selected() -> Array[PogData]:
 
 func _update_confirm() -> void:
 	var count := _selected().size()
-	var wanted := int(_amount.value)
+	var wanted := int(_amount.value) * _per_n
 	_confirm.text = "Confirm (%d/%d)" % [count, wanted]
 	_confirm.disabled = count != wanted
 
 
 func _on_auto_pick() -> void:
-	var picked := auto_pick(_bag, int(_amount.value))
+	var picked := auto_pick(_bag, int(_amount.value) * _per_n)
 	for i: int in _bag.size():
 		(_list.get_child(i) as Button).button_pressed = i in picked
 
