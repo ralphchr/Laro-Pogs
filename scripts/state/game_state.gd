@@ -55,6 +55,8 @@ var equipped_slammer: SlammerData
 var flags: Dictionary[StringName, bool] = {}
 ## Rare and better pogs an NPC won from the player, by NPC id. That NPC stakes them again (GDD §5).
 var npc_pogs: Dictionary[StringName, Array] = {}
+## The fiesta tournament the player has entered and not finished; null when none (GDD §6).
+var tournament: Tournament
 
 
 ## Fresh save: name, starting bag and starter slammer.
@@ -69,6 +71,7 @@ func new_game(p_player_name: String) -> void:
 	slammers.assign([equipped_slammer])
 	flags.clear()
 	npc_pogs.clear()
+	tournament = null
 	changed.emit()
 
 
@@ -140,6 +143,11 @@ func bag_value() -> int:
 	for pog: PogData in bag:
 		total += _POG_VALUES[pog.rarity]
 	return total
+
+
+## One pog's worth in commons.
+func pog_value(pog: PogData) -> int:
+	return _POG_VALUES[pog.rarity]
 
 
 ## In commons.
@@ -215,10 +223,45 @@ func apply_match_result(npc: NpcData, state: MatchState) -> String:
 		npc_pogs[npc.id] = held
 	if npc.is_rival and state.player_won.size() > state.opponent_won.size():
 		flags[StringName("beat_%s" % npc.id)] = true
-	var line := ""
-	if bag.is_empty():
-		bag.append_array(PogCatalogue.commons(_SAFETY_NET_COMMONS))
-		line = _SAFETY_NET_LINE % _SAFETY_NET_COMMONS
+	var line := _safety_net()
+	changed.emit()
+	return line
+
+
+## Whether the player may enter the fiesta tournament now: not won, not already in, fee affordable.
+func can_enter_tournament() -> bool:
+	return not has_flag(Tournament.WON_FLAG) and tournament == null and Tournament.can_enter(bag)
+
+
+## Pays the entry fee and draws the bracket from the 7 NPCs. False, with nothing changed, if
+## can_enter_tournament is false or the NPCs are not 7 different ones that play pogs. An emptied bag
+## gets the safety net, so the player can still stake in the tournament matches.
+func enter_tournament(npcs: Array[NpcData], rng: RandomNumberGenerator) -> bool:
+	if not can_enter_tournament():
+		return false
+	var entered := Tournament.new()
+	if not entered.enter(bag, npcs, rng):
+		return false
+	tournament = entered
+	_safety_net()
+	changed.emit()
+	return true
+
+
+## After a tournament match: advances the bracket and moves no pogs (staked pogs are not at risk, GDD §6).
+## Winning the final sets the won flag and adds the prize pog to the album (safe: it is unique) and the
+## prize slammer to the slammers. The finished run is cleared, so a loser can enter again and a winner can't.
+## Returns a line to show, or "" with no tournament.
+func apply_tournament_result(won: bool) -> String:
+	if tournament == null:
+		return ""
+	var line := tournament.apply_match_result(won)
+	if tournament.player_won():
+		flags[Tournament.WON_FLAG] = true
+		album.append(tournament.prize_pog())
+		slammers.append(tournament.prize_slammer())
+	if tournament.is_over():
+		tournament = null
 	changed.emit()
 	return line
 
@@ -244,6 +287,8 @@ func save_game() -> void:
 		"flags": flags,
 		"npc_pogs": held,
 	}
+	if tournament != null:
+		data["tournament"] = tournament.to_dict()
 	# Written beside the save and renamed over it, so a failed write can't destroy the only slot.
 	var temp_path := save_path + ".tmp"
 	var file := FileAccess.open(temp_path, FileAccess.WRITE)
@@ -281,6 +326,7 @@ func load_game() -> bool:
 	npc_pogs.clear()
 	for id: String in data["npc_pogs"]:
 		npc_pogs[StringName(id)] = _pogs_from(data["npc_pogs"][id])
+	tournament = Tournament.from_dict(data["tournament"]) if data.has("tournament") else null
 	changed.emit()
 	return true
 
@@ -291,6 +337,14 @@ func _move(pog: PogData, from: Array[PogData], to: Array[PogData]) -> void:
 	from.erase(pog)
 	to.append(pog)
 	changed.emit()
+
+
+## Refills an empty bag with commons. Returns a line to show, or "" when the bag wasn't empty.
+func _safety_net() -> String:
+	if not bag.is_empty():
+		return ""
+	bag.append_array(PogCatalogue.commons(_SAFETY_NET_COMMONS))
+	return _SAFETY_NET_LINE % _SAFETY_NET_COMMONS
 
 
 ## Removes bag pogs, lowest value first, until price is covered. No change is given.
@@ -335,6 +389,9 @@ func _is_valid_save(data: Variant) -> bool:
 	if not (data.get("player_name") is String and data.get("junk") is Dictionary
 			and data.get("flags") is Dictionary and data.get("npc_pogs") is Dictionary
 			and data.get("slammers") is Array and _is_number(data.get("equipped"))):
+		return false
+	# Added in phase 3: older saves have no tournament entry, which means none in progress.
+	if data.has("tournament") and not Tournament.is_valid_dict(data["tournament"]):
 		return false
 	var equipped: float = data["equipped"]
 	return (equipped >= 0 and equipped < data["slammers"].size()
