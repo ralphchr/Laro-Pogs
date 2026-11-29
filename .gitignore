@@ -1,0 +1,11 @@
+# Godot
+.godot/
+/export/
+*.translation
+
+# Claude Code local state
+.claude/autoharness/
+.claude/settings.local.json
+import.log
+test.log
+.claude/worktrees/
