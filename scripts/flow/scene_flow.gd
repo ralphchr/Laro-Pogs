@@ -16,6 +16,9 @@ var play_intro: bool = false
 ## The street currently shown, or null. World sets and clears it.
 var world: World
 
+## The call queued during a conversation. It returns whether it ran.
+var _pending: Callable
+
 
 ## The NPC with this id (data/npcs/<id>.tres), or null if there is none.
 static func npc_data(npc_id: StringName) -> NpcData:
@@ -42,17 +45,21 @@ func continue_game() -> bool:
 
 ## Queues a match against the NPC with this id; it starts when the conversation closes.
 func request_match(npc_id: StringName) -> void:
-	print("SceneFlow.request_match(%s)" % npc_id)
+	_pending = _start_match.bind(npc_id)
 
 
 ## Queues a full-screen menu (&"sari_sari", &"magbobote" or &"bag"); it opens when the conversation closes.
 func open_screen(screen: StringName) -> void:
-	print("SceneFlow.open_screen(%s)" % screen)
+	_pending = _show_screen.bind(screen)
 
 
 ## Runs the call queued during a conversation. True if one ran.
 func run_pending() -> bool:
-	return false
+	if not _pending.is_valid():
+		return false
+	var queued := _pending
+	_pending = Callable()
+	return queued.call()
 
 
 ## Leaves the match scene for the street, at return_position. The match has already saved.
@@ -65,6 +72,27 @@ func _enter_street(with_intro: bool) -> void:
 	play_intro = with_intro
 	return_position = Vector3.INF
 	_change_scene(WORLD_SCENE)
+
+
+## False for an unknown id, so the player isn't left frozen waiting for a match.
+func _start_match(npc_id: StringName) -> bool:
+	var npc := npc_data(npc_id)
+	if npc == null:
+		push_error("No NPC to play a match against: %s" % npc_id)
+		return false
+	current_npc = npc
+	return_position = world.player.global_position if world else Vector3.INF
+	_change_scene(MATCH_SCENE)
+	return true
+
+
+## False without a street or for an unknown screen, so the player isn't left frozen.
+func _show_screen(screen: StringName) -> bool:
+	if world == null or not World.SCREENS.has(screen):
+		push_error("Can't open the screen: %s" % screen)
+		return false
+	world.open_screen(screen)
+	return true
 
 
 ## Deferred: a queued match starts while the closing balloon is still leaving the old scene.
