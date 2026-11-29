@@ -89,6 +89,33 @@ func test_each_landing_ends_in_its_own_pose() -> void:
 	view.free()
 
 
+func test_handover_slides_the_stack_past_itself_to_the_receiver() -> void:
+	var view := _view()
+	view.show_stack(_pogs(5))
+	var from: Array[Transform3D] = []
+	for pog: Node in view.get_node("Pogs").get_children():
+		from.append((pog as Node3D).transform)
+	# The player's side is the near edge of the screen (+z), the opponent's the far one (-z).
+	for receiver: MatchEnums.Side in [MatchEnums.Side.PLAYER, MatchEnums.Side.OPPONENT]:
+		var toward := 1.0 if receiver == MatchEnums.Side.PLAYER else -1.0
+		var ends := view.plan_handover(from, receiver)
+		check_eq(ends.size(), 5, "one end pose per handed-over pog")
+		var spots := {}
+		for i: int in ends.size():
+			check(ends[i].origin.z * toward > StackView.POG_RADIUS * 2.0, "pog %d ends past the stack on side %d" % [i, receiver])
+			check(ends[i].basis.y.y < -0.99, "pog %d stays face-down" % i)
+			check(is_equal_approx(ends[i].origin.y, from[i].origin.y), "pog %d keeps its height" % i)
+			spots[ends[i].origin] = true
+		check_eq(spots.size(), 5, "no two pogs share a spot")
+	view.free()
+
+
+func test_no_handover_plans_no_move() -> void:
+	var view := _view()
+	check(view.plan_handover([], MatchEnums.Side.PLAYER).is_empty(), "nothing handed over, nothing planned")
+	view.free()
+
+
 func test_slammer_misses_by_the_aim_error() -> void:
 	var view := _view()
 	view.show_stack(_pogs(10))
