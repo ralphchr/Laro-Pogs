@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="AreaData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/area_data.gd" id="1_area"]
+
+[resource]
+script = ExtResource("1_area")
+id = &"court"
+display_name = "Basketball Court"
+scene_path = "res://scenes/areas/court.tscn"
+lighting = 0
+gate_flag = &"beat_rival_1"
+closed_hint = "Sarado pa ang court. Talunin mo muna si Jun-Jun."
