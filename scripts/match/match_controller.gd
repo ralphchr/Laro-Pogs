@@ -8,15 +8,9 @@ const OPPONENT_THINK_TIME := 0.6
 const RESULT_PAUSE := 1.2
 const SETTLE_PAUSE := 0.4
 
-const STARTING_BAG_SIZE := 12
-## GDD §5 safety net: commons given when the Playing bag runs out.
-const SAFETY_NET_GIFT := 5
-
 var tuning := MatchTuning.new()
 var rules := MatchRules.new(tuning)
 var rng := RandomNumberGenerator.new()
-## The player's Playing bag.
-var bag: Array[PogData] = []
 var state: MatchState
 
 var _opponents: Array[OpponentTemplate] = [
@@ -25,11 +19,9 @@ var _opponents: Array[OpponentTemplate] = [
 	preload("res://data/opponents/risky.tres"),
 	preload("res://data/opponents/sharp.tres"),
 ]
-var _player_slammer := SlammerData.make(&"starter", "Starter pamato", 0.5, 0.5)
 var _npc: NpcData
 var _last_slam := ""
 var _match_started_ms := 0
-var _pogs_made := 0
 
 @onready var _stack_view: StackView = $StackView
 @onready var _hud: Label = $UI/Hud
@@ -48,12 +40,11 @@ func _ready() -> void:
 	_stake_picker.stake_chosen.connect(_on_stake_chosen)
 	_hand_picker.hand_chosen.connect(_on_hand_chosen)
 	_slam_input.slam_committed.connect(_resolve)
-	for i: int in STARTING_BAG_SIZE:
-		var rarity := PogData.Rarity.RARE if i == 0 else (PogData.Rarity.UNCOMMON if i < 4 else PogData.Rarity.COMMON)
-		_give_pog(rarity)
 	if SceneFlow.current_npc != null:
 		_challenge(SceneFlow.current_npc)
 	else:
+		if GameState.player_name.is_empty():
+			GameState.new_game("Tester")
 		_show_opponent_menu("Laro, Pogs!\nPick an opponent.  (F1: tuning panel)")
 
 
@@ -96,7 +87,7 @@ func _challenge(npc: NpcData) -> void:
 	_npc = npc
 	_menu.hide()
 	_stack_view.show_stack([])
-	_stake_picker.open(bag)
+	_stake_picker.open(GameState.bag)
 
 
 func _on_stake_chosen(pogs: Array[PogData]) -> void:
@@ -107,9 +98,9 @@ func _on_stake_chosen(pogs: Array[PogData]) -> void:
 		return
 	_stake_picker.hide()
 	for pog: PogData in pogs:
-		bag.erase(pog)
-	state = new_state(_npc, _player_slammer, n)
-	state.stack = rules.build_stack(pogs, OpponentAI.pick_stake_pogs(opponent, n, rng), rng)
+		GameState.bag.erase(pog)
+	state = new_state(_npc, GameState.equipped_slammer, n)
+	state.stack = rules.build_stack(pogs, GameState.opponent_stake(_npc, n, rng), rng)
 	_last_slam = ""
 	_stack_view.show_stack(state.stack)
 	_hand_picker.open()
@@ -157,19 +148,14 @@ func _finish_match() -> void:
 	var seconds := (Time.get_ticks_msec() - _match_started_ms) / 1000.0
 	var mine := state.player_won.size()
 	var theirs := state.opponent_won.size()
-	bag.append_array(state.player_won)
 	# Gate metrics (GDD §10): copy these lines from the output to judge match length and win rate.
 	print("MATCH opponent=%s n=%d slams=%d seconds=%.1f player=%d opponent=%d" % [
 			state.opponent.id, state.stake_per_side, state.slam_count, seconds, mine, theirs])
 	var verdict := "Panalo ka!" if mine > theirs else ("Talo ka." if mine < theirs else "Tabla!")
-	var gift := ""
-	if bag.is_empty():
-		for i: int in SAFETY_NET_GIFT:
-			_give_pog(PogData.Rarity.COMMON)
-		gift = "\nUbos na pogs mo! Kuya gave you %d commons." % SAFETY_NET_GIFT
-	_show_opponent_menu("%s  You %d – %d %s  (net %+d)\n%d slams in %.0f s.  Bag: %d pogs.%s\n\nPlay again:" % [
+	var line := GameState.apply_match_result(_npc, state)
+	_show_opponent_menu("%s  You %d – %d %s  (net %+d)\n%d slams in %.0f s.  Bag: %d pogs.\n%s\n\nPlay again:" % [
 			verdict, mine, theirs, _npc.display_name, mine - state.stake_per_side,
-			state.slam_count, seconds, bag.size(), gift])
+			state.slam_count, seconds, GameState.bag.size(), line])
 
 
 func _update_hud() -> void:
@@ -179,9 +165,3 @@ func _update_hud() -> void:
 			_npc.display_name, state.slam_count + 1, turn,
 			state.player_won.size(), _npc.display_name, state.opponent_won.size(), state.stack.size(),
 			_last_slam]
-
-
-func _give_pog(rarity: PogData.Rarity) -> void:
-	_pogs_made += 1
-	bag.append(PogData.make(StringName("player_%d" % _pogs_made), "Pog #%d" % _pogs_made, rarity,
-			Color.from_hsv(rng.randf(), 0.55, 0.95)))
