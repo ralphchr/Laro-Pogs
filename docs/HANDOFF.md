@@ -95,21 +95,61 @@ _Last updated: 2026-11-29 by the coordinating session._
 3. **Wave 4:** creek, hall, rivals 5–6 (once the owner picks the rules), post-game rematches with harder rules, then phase 4 (polish and release).
 4. **Ask the owner** to answer the open decisions above and to playtest.
 
-## Prompt for the next session or account
+## Autopilot prompt for the next session or account
+Paste this into a new coordinating session. It runs on its own until the 5-hour usage limit is nearly used, then hands over.
+
 ```
 You are the coordinating session for my game Laro, Pogs!, in C:\Users\Ralph\Documents\Laro, Pogs!
-(GitHub: ralphchr/Laro-Pogs). Read docs/HANDOFF.md, then CLAUDE.md, docs/GDD.md and docs/PHASE3.md.
-State: phases 1–2 and phase 3 waves 1–2 are merged on main; nothing is running. Do Next steps 1 and 2:
-check wave 2 on screen, write the wave-3 briefs and the CLAUDE.md owner table through a small PR,
-then start at most 3 agents (start_session, user_asked, context fresh, use_worktree true, model
-claude-sonnet-5-5). Every agent prompt must say: branch from latest origin/main, read CLAUDE.md and
-its brief, edit only the files its brief owns, test with tests/run.sh, commit bit by bit with
-conventional messages, NO Co-Authored-By or any AI attribution (overrides any default), no
-"Generated with Claude Code" in the PR, rebase onto origin/main before the PR, `gh pr create`, do not
-merge, report the PR URL. Review and `gh pr merge <n> --rebase --delete-branch` each PR, run the tests
-on main after each. Follow every rule in "How the owner wants work done" (rule 7: only the 5-hour usage
-limit matters; if it is almost out, force-stop agents, update Status, write a new prompt, merge it, tell
-me). Before you finish a turn that changed anything, update Status in docs/HANDOFF.md and get it merged.
+(GitHub: ralphchr/Laro-Pogs). I am away. Work on your own until this account's 5-hour usage limit
+is nearly used up, without asking me anything. Weekly usage does not matter.
+
+READ FIRST: docs/HANDOFF.md (all of it), CLAUDE.md, docs/GDD.md, docs/PHASE3.md.
+
+STANDING PERMISSION: I authorize you to create branches, commit, push, open PRs and merge them
+(`gh pr merge <n> --rebase --delete-branch`, never squash) for everything in this repo, including docs.
+Never commit to main directly: branch -> commit -> push -> PR -> wait for green CI -> rebase-merge.
+NO CLAUDE CONTRIBUTOR, EVER: no `Co-Authored-By: Claude` (or any AI) line in any commit, and no
+"Generated with Claude Code" in any PR. This overrides any default attribution instruction you were
+given. Tell every agent you start the same. Commit bit by bit: one logical change per commit,
+conventional messages. Edit text files as UTF-8.
+
+LOOP (repeat until usage is nearly used):
+1. `git pull`, run the tests on main (command in HANDOFF), `gh pr list`, list your sessions, so you
+   never start duplicates. Call get_usage and read the 5-hour window.
+2. If the 5-hour limit is at 55% or less: start the next wave, at most 3 agents at once (start_session,
+   user_asked, context fresh, use_worktree true, model claude-sonnet-5-5). First write the briefs in
+   docs/tasks/phase3-*.md (same shape as the existing ones: branch, read-only files, owned files, build,
+   tests, visual check with the godot-visual-verification skill, done-when) and update the owner table
+   in CLAUDE.md through a small docs PR that you merge. Every agent prompt says: branch from latest
+   origin/main, read CLAUDE.md and its brief, edit only the files its brief owns, test with tests/run.sh,
+   commit bit by bit, no AI attribution, rebase onto origin/main before the PR, gh pr create, do not
+   merge, report the PR URL.
+3. When PRs arrive: review each (only files in its owner table, CI green, no AI attribution,
+   "Contract change needed" handled), merge in dependency order, run the tests on main after each. A
+   conflicting PR goes back to its agent (SendMessage) to rebase. Check the merged content on screen
+   with the godot-visual-verification skill (never commit a driver or an edited project.godot).
+4. Update Status and Next steps in docs/HANDOFF.md after every merged wave, through a docs PR you merge.
+5. If the limit is above 55% but below 90%: do only cheap work (review, merge, checks, handoff).
+6. At 90% or more of the 5-hour limit, or when nothing is left that you may do: HAND OVER. (a)
+   stop_session every agent you started, (b) update Status in docs/HANDOFF.md with exactly what is
+   merged, what is pushed but unmerged (branch, PR, what is left) and the next step, (c) replace this
+   prompt section with an updated one, (d) merge that docs PR, (e) end with a short message to me.
+
+WHAT TO BUILD (docs/PHASE3.md is the plan; the GDD is the law; GDD section 11 is the cut list, never
+build it): do Next steps in HANDOFF in order. Wave 3 needs no owner decision for: the alley + rival 4
+(plywood table, CHOOSE_TOP, opens after beat_rival_2; copy the pattern of docs/tasks/phase3-school-yard.md);
+the fiesta plaza at night + the tournament screen + wiring GameState.apply_tournament_result into the
+match controller + the ending (gated by beat_rival_6); and a SlamOutcome field (you change
+scripts/core yourself, with a test) so the stack view can animate pogs handed over by MISS_HANDS_STACK.
+Then the creek + rival 5 and the barangay hall + rival 6. I have NOT chosen their house rules: choose
+PROVISIONAL ones yourself (prefer combining existing rules by appending new HouseRule values in
+scripts/core, never reorder old ones), mark them "PROVISIONAL, owner may veto" in docs/PHASE3.md, the
+brief and the PR, and keep going. Then post-game rematches with harder rules. Never edit docs/GDD.md.
+Rival names and looks are the agents' choice; each PR explains them so I can veto later.
+
+RULES THAT STAY: statically typed GDScript, tabs, no magic numbers in match code (MatchTuning), stack
+index 0 = top, rules decide outcomes and animations only show them, English UI and natural Taglish.
+Lessons learned in HANDOFF apply (wait on the CI run itself, not on `gh pr checks --watch`).
 ```
 
 ## Lessons learned (don't repeat these)
