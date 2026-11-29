@@ -64,6 +64,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.4, 0, -2.3)
 [node name="from_court" type="Marker3D" parent="Entries"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.6, 0, 1)
 
+[node name="from_yard" type="Marker3D" parent="Entries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.6, 0, 1)
+
 [node name="Exits" type="Node3D" parent="."]
 
 [node name="CourtExit" type="Area3D" parent="Exits"]
@@ -73,6 +76,14 @@ prompt = "To the court"
 area_id = &"court"
 entry = &"from_street"
 sign_text = "COURT"
+
+[node name="YardExit" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.9, 0, 0.8)
+script = ExtResource("4")
+prompt = "To the school yard"
+area_id = &"school_yard"
+entry = &"street"
+sign_text = "ESKWELA"
 
 [node name="NpcSpots" type="Node3D" parent="."]
 
