@@ -35,4 +35,5 @@ func test_world_scene_has_the_world_script() -> void:
 	var world := (load("res://scenes/flow/world.tscn") as PackedScene).instantiate()
 	check(world is World, "world.tscn is a World")
 	check(world.has_node(^"UI/HUD"), "the HUD label sits under UI")
+	check(world.has_node(^"UI/Hint"), "the closed-way hint sits under UI")
 	world.free()
