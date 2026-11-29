@@ -22,6 +22,8 @@ const SHARP_NEAR := 1.8
 const SHARP_FAR := 3.6
 
 var target: Node3D
+## Half the length of the area the view must stay inside.
+var half_length := STREET_HALF_LENGTH
 
 var _focus_x := 0.0
 var _distance := DISTANCE_DEFAULT
@@ -70,7 +72,7 @@ func _goal_x() -> float:
 		return _focus_x
 	var size := get_viewport().get_visible_rect().size
 	var half_view := _distance * tan(deg_to_rad(fov / 2.0)) * size.x / size.y
-	return clamp_focus(target.position.x, STREET_HALF_LENGTH, half_view)
+	return clamp_focus(target.position.x, half_length, half_view)
 
 
 func _apply() -> void:
