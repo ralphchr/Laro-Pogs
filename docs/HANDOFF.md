@@ -20,6 +20,8 @@ that changed anything, update the Status section of docs/HANDOFF.md and get it m
 4. **Never commit to `main` directly.** Even coordinator changes go through a branch and PR.
 5. **Ask before downloads or anything that can't be undone** (force-push, deleting branches the owner may need, new dependencies).
 6. Write in clear, plain English. The owner reads replies quickly.
+7. **If usage is almost out, hand over.** Always: (a) force-stop every other agent session you started (`stop_session`; their pushed branches are safe), (b) update the Status section of this file with exactly what is merged, what is pushed but unmerged (branch, PR, what is left), and the next step, (c) write a ready-to-paste prompt for the owner's other account (the same shape as "Prompt to paste into a new account" above, plus the current state), commit it through a small PR and merge it, and (d) tell the owner in your last message. Do this before usage runs out, not after.
+8. **The owner may leave a session running on its own** ("aim to finish what you can"). Then keep going without asking, except for the things rule 5 and the GDD reserve for the owner.
 
 ## Project at a glance
 - **Game:** single-player, 2.5D pixel art, 1990s Filipino barangay summer; pogs played **for keeps**. The design is in `docs/GDD.md` (owner-only edits; §11 is the cut list).
