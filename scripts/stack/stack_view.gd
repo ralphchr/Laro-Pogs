@@ -26,7 +26,7 @@ const FLIGHT_TIME := 0.8
 ## Handover (a miss gives the stack away): how far the stack slides, in metres, towards
 ## the receiver. The player's side is the bottom of the screen (towards the camera, +z),
 ## the opponent's the top (away from it, -z).
-const HANDOVER_DISTANCE := 0.75
+const HANDOVER_DISTANCE := 0.55
 ## Sideways wobble of each slid pog, so the pile reads as pushed rather than teleported.
 const HANDOVER_JITTER := 0.03
 ## Seconds: one pog's slide, and the spread between the top pog starting and the bottom one.
