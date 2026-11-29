@@ -56,6 +56,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 1)
 [node name="street" type="Marker3D" parent="Entries"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 1)
 
+[node name="creek" type="Marker3D" parent="Entries"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 0, 1)
+
 [node name="NpcSpots" type="Node3D" parent="."]
 
 [node name="rival_3" type="Marker3D" parent="NpcSpots"]
@@ -76,3 +79,11 @@ prompt = "To the street"
 area_id = &"street"
 entry = &"from_yard"
 sign_text = "STREET"
+
+[node name="CreekExit" type="Area3D" parent="Exits"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.7, 0, 1)
+script = ExtResource("3")
+prompt = "To the creek"
+area_id = &"creek"
+entry = &"school_yard"
+sign_text = "SAPA"
