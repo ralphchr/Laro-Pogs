@@ -93,12 +93,16 @@ func _build_board(shown: Tournament) -> void:
 		var column := VBoxContainer.new()
 		column.custom_minimum_size.x = COLUMN_WIDTH
 		column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		column.alignment = BoxContainer.ALIGNMENT_CENTER
-		column.add_theme_constant_override(&"separation", 12)
 		_rounds.add_child(column)
 		var heading := _clipped_label(headings[round_index])
 		heading.theme_type_variation = &"Heading"
 		column.add_child(heading)
+		# Centred under level headings, so each round sits between the matches that feed it.
+		var matches := VBoxContainer.new()
+		matches.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		matches.alignment = BoxContainer.ALIGNMENT_CENTER
+		matches.add_theme_constant_override(&"separation", 12)
+		column.add_child(matches)
 		var ids: Array[StringName] = []
 		if shown != null:
 			ids = shown.bracket.entrants(round_index)
@@ -107,7 +111,7 @@ func _build_board(shown: Tournament) -> void:
 			if slot % 2 == 0:
 				pair = VBoxContainer.new()
 				pair.add_theme_constant_override(&"separation", -4)
-				column.add_child(pair)
+				matches.add_child(pair)
 			var id: StringName = ids[slot] if slot < ids.size() else &""
 			var label := _clipped_label(_entrant_name(id))
 			label.theme_type_variation = &"Small"
