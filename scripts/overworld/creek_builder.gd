@@ -261,11 +261,20 @@ func _details() -> void:
 	var rubber := BlockKit.flat(PixelTextures.BLUE)
 	BlockKit.box(_root, Vector3(0.13, 0.03, 0.3), Vector3(-3.5, 0.02, -0.7), rubber, Vector3(0.0, 20.0, 0.0))
 	BlockKit.box(_root, Vector3(0.13, 0.03, 0.3), Vector3(-3.2, 0.02, -0.55), rubber, Vector3(0.0, -35.0, 0.0))
-	# Puddles that never dry.
-	var puddle := BlockKit.flat(CreekTextures.WATER.darkened(0.1))
-	puddle.roughness = 0.2
-	for at: Vector2 in [Vector2(-5.9, 0.4), Vector2(-0.9, 2.9), Vector2(6.0, 3.1)]:
-		BlockKit.cylinder(_root, 0.45, 0.012, Vector3(at.x, 0.004, at.y), puddle)
+	# Puddles that never dry: muddy water in two overlapping pools each.
+	var puddle := BlockKit.flat(CreekTextures.MUD.lerp(CreekTextures.WATER, 0.4).darkened(0.2))
+	puddle.roughness = 0.15
+	for at: Vector2 in [Vector2(-6.4, 1.9), Vector2(-0.9, 2.9), Vector2(6.0, 3.1)]:
+		BlockKit.cylinder(_root, 0.34, 0.012, Vector3(at.x, 0.004, at.y), puddle)
+		BlockKit.cylinder(_root, 0.2, 0.012, Vector3(at.x + 0.38, 0.003, at.y + 0.12), puddle)
+	# Pebbles and tufts of grass trodden into the bank.
+	var grass := BlockKit.tiled(PixelTextures.grass(), Color(0.85, 0.85, 0.75))
+	for index: int in 28:
+		var at := Vector3(_rng.randf_range(-9.6, 9.6), 0.004, _rng.randf_range(-0.8, 3.9))
+		if index % 3 == 0:
+			BlockKit.box(_root, Vector3(_rng.randf_range(0.3, 0.8), 0.008, _rng.randf_range(0.2, 0.5)), at, grass, Vector3(0.0, _rng.randf_range(0.0, 90.0), 0.0))
+		else:
+			BlockKit.box(_root, Vector3(0.12, 0.06, 0.09), at + Vector3(0.0, 0.025, 0.0), _stone, Vector3(0.0, _rng.randf_range(0.0, 90.0), 0.0))
 
 
 func _dragonflies() -> void:
