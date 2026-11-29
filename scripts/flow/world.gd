@@ -9,6 +9,9 @@ const NPC_BODY_SIZE := Vector3(0.6, 1.4, 0.4)
 const DEMO_SAVE_PATH := "user://demo_save.json"
 const HINT_SECONDS := 3.0
 const INTRO_DIALOGUE := "res://dialogue/intro.dialogue"
+## Where the ending plays once the fiesta is won (GDD §6).
+const PLAZA := &"plaza"
+const ENDING_SCENE := preload("res://scenes/ending/ending.tscn")
 ## The menus open_screen() knows.
 const SCREENS: Dictionary[StringName, PackedScene] = {
 	&"sari_sari": preload("res://scenes/screens/sari_sari_screen.tscn"),
@@ -116,6 +119,16 @@ func _load_area() -> void:
 	_hint.hide()
 	_add_residents(_area)
 	GameState.save_game()
+	if data.id == PLAZA and Ending.is_due():
+		_play_ending()
+
+
+## The ending covers the plaza; the player stands still until it is over.
+func _play_ending() -> void:
+	player.input_enabled = false
+	var ending := ENDING_SCENE.instantiate() as Ending
+	ending.finished.connect(_on_ending_finished.bind(ending))
+	_ui.add_child(ending)
 
 
 ## One NPC at every marker under NpcSpots that has data under the marker's name.
@@ -168,6 +181,13 @@ func _on_screen_closed(menu: MenuScreen) -> void:
 	if not SceneFlow.run_pending():
 		# Deferred, so the press that closed the menu can't reach the player.
 		_free_player.call_deferred()
+
+
+func _on_ending_finished(ending: Ending) -> void:
+	ending.queue_free()
+	GameState.save_game()
+	# Deferred, so the press that ended it can't reach the player.
+	_free_player.call_deferred()
 
 
 func _free_player() -> void:
