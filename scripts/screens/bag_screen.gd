@@ -71,10 +71,12 @@ func _show_sets() -> void:
 		title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		title.mouse_filter = Control.MOUSE_FILTER_PASS
+		title.theme_type_variation = &"Small"
 		row.add_child(title)
 		var progress := GameState.set_progress(set_id)
 		var count := Label.new()
 		count.mouse_filter = Control.MOUSE_FILTER_PASS
+		count.theme_type_variation = &"Small"
 		if done.has(set_id):
 			count.text = "Done"
 			count.add_theme_color_override(&"font_color", RARITY_COLORS[PogData.Rarity.UNCOMMON])
