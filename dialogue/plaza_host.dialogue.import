@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://c2jkqf5iynk6p"
+path="res://.godot/imported/plaza_host.dialogue-a11954d177fc6a4e87b0b86cf123a63c.tres"
+
+[deps]
+
+source_file="res://dialogue/plaza_host.dialogue"
+dest_files=["res://.godot/imported/plaza_host.dialogue-a11954d177fc6a4e87b0b86cf123a63c.tres"]
+
+[params]
+
+defaults=true

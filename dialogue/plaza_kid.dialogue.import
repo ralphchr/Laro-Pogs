@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://cjxoxyeueqbfm"
+path="res://.godot/imported/plaza_kid.dialogue-6a9efe1e329a9183f852540ac3e81500.tres"
+
+[deps]
+
+source_file="res://dialogue/plaza_kid.dialogue"
+dest_files=["res://.godot/imported/plaza_kid.dialogue-6a9efe1e329a9183f852540ac3e81500.tres"]
+
+[params]
+
+defaults=true
