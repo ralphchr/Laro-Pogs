@@ -8,9 +8,15 @@ enum Side { PLAYER, OPPONENT }
 enum Hand { BATO, PAPEL, GUNTING }
 ## How a pog ends a slam. Everything except FACE_DOWN is won by the slammer.
 enum Landing { FACE_DOWN, FACE_UP, EDGE, KNOCKED_AWAY }
-## A rival's house rule (GDD §4). Add rules only when a rival needs one.
+## A rival's house rule (GDD §4). Add rules only when a rival needs one. New values go at the end: saved .tres files store the numbers.
 enum HouseRule {
 	NONE,
 	## Each turn is two slams instead of one.
 	TWO_SLAMS,
+	## A slam that wins no pog (a miss) hands the whole remaining stack to the other side.
+	MISS_HANDS_STACK,
+	## "Double-height stack": each side stakes twice as many pogs, so the stack is twice as tall.
+	DOUBLE_STACK,
+	## The player chooses which of their staked pogs go on top of the stack.
+	CHOOSE_TOP,
 }
