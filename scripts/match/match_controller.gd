@@ -16,6 +16,8 @@ const _HOUSE_RULE_TEXT: Dictionary[MatchEnums.HouseRule, String] = {
 	MatchEnums.HouseRule.MISS_HANDS_STACK: "a missed slam hands over the stack (talo ang mintis)",
 	MatchEnums.HouseRule.DOUBLE_STACK: "double stack, twice the pogs each (dobleng tore)",
 	MatchEnums.HouseRule.CHOOSE_TOP: "you choose which pogs go on top (ikaw ang pipili ng ibabaw)",
+	MatchEnums.HouseRule.TWO_SLAMS_MISS_HANDS: "two slams per turn, but a miss hands over the stack (dalawang tira, talo ang mintis)",
+	MatchEnums.HouseRule.DOUBLE_CHOOSE_TOP: "double stack, and you choose the top (dobleng tore, ikaw ang pipili)",
 }
 
 var tuning := MatchTuning.new()

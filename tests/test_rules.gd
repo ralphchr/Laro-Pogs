@@ -244,6 +244,27 @@ func test_other_rules_let_a_miss_stay_a_miss() -> void:
 		check_eq(state.stack.size(), 6, "rule %d: a miss leaves the stack alone" % rule)
 
 
+func test_combined_rules_act_like_both_parts() -> void:
+	var combo := MatchEnums.HouseRule.TWO_SLAMS_MISS_HANDS
+	var tall := MatchEnums.HouseRule.DOUBLE_CHOOSE_TOP
+	check_eq(MatchRules.stake_size(tall, 3), 6, "double-choose-top stakes double")
+	check(MatchRules.player_orders_top(tall), "double-choose-top lets the player order the top")
+	check_eq(MatchRules.stake_size(combo, 3), 3, "two-slams-miss stakes n")
+	check(not MatchRules.player_orders_top(combo), "two-slams-miss keeps the stack as built")
+	var player := MatchEnums.Side.PLAYER
+	var opponent := MatchEnums.Side.OPPONENT
+	var tuning := _bare_tuning()
+	tuning.base_p = 0.5
+	check_eq(_turn_log(MatchRules.new(tuning), 2, tall), [[player, 0], [opponent, 0]], "double-choose-top takes one slam a turn")
+	var rules := MatchRules.new(_bare_tuning())
+	var rng := _rng(SEED)
+	var state := _state(rules, 3, rng)
+	state.house_rule = combo
+	rules.resolve_slam(state, SlamAttempt.make(0.0, 0.0), rng)
+	check(state.is_over(), "two-slams-miss: a miss hands the stack over")
+	check_eq(state.opponent_won.size(), 6, "the other side gets the stack")
+
+
 func test_double_stack_doubles_both_stakes() -> void:
 	for n: int in [1, 3, 5]:
 		check_eq(MatchRules.stake_size(MatchEnums.HouseRule.DOUBLE_STACK, n), 2 * n, "double stack stakes 2 x %d" % n)

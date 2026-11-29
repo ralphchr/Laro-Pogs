@@ -16,16 +16,20 @@ const _BEATS: Dictionary = {
 }
 
 ## Slams a turn takes under each house rule that changes it; every other rule takes one.
-const _SLAMS_PER_TURN: Dictionary = {MatchEnums.HouseRule.TWO_SLAMS: 2}
+const _SLAMS_PER_TURN: Dictionary = {MatchEnums.HouseRule.TWO_SLAMS: 2, MatchEnums.HouseRule.TWO_SLAMS_MISS_HANDS: 2}
 
 ## How many pogs each chosen n becomes under each house rule that changes the stake; every other rule takes n.
-const _STAKE_MULTIPLIER: Dictionary = {MatchEnums.HouseRule.DOUBLE_STACK: 2}
+const _STAKE_MULTIPLIER: Dictionary = {MatchEnums.HouseRule.DOUBLE_STACK: 2, MatchEnums.HouseRule.DOUBLE_CHOOSE_TOP: 2}
 
 ## House rules where a slam that wins nothing hands the rest of the stack to the other side.
-const _MISS_HANDS_STACK_RULES: Array[MatchEnums.HouseRule] = [MatchEnums.HouseRule.MISS_HANDS_STACK]
+const _MISS_HANDS_STACK_RULES: Array[MatchEnums.HouseRule] = [
+	MatchEnums.HouseRule.MISS_HANDS_STACK, MatchEnums.HouseRule.TWO_SLAMS_MISS_HANDS,
+]
 
 ## House rules where the player's staked pogs keep the order they chose, on top of the stack.
-const _PLAYER_ORDERS_TOP_RULES: Array[MatchEnums.HouseRule] = [MatchEnums.HouseRule.CHOOSE_TOP]
+const _PLAYER_ORDERS_TOP_RULES: Array[MatchEnums.HouseRule] = [
+	MatchEnums.HouseRule.CHOOSE_TOP, MatchEnums.HouseRule.DOUBLE_CHOOSE_TOP,
+]
 
 var tuning: MatchTuning
 
