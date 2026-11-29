@@ -70,26 +70,31 @@ static func banana_leaf() -> ImageTexture:
 	return _finish(image)
 
 
-## Tall grass and reeds for the water's edge, on a transparent background.
+## Tall grass and reeds for the water's edge: thin separate blades on a transparent background.
 static func reeds() -> ImageTexture:
 	var image := _blank(TILE, TILE)
 	var rng := _rng(241)
-	for blade: int in 9:
-		var x := 2 + blade + rng.randi_range(0, 3)
-		var top := rng.randi_range(2, 9)
-		_rect(image, Rect2i(x, top, 1, 15 - top), LEAF.lightened(rng.randf_range(0.0, 0.35)))
+	for x: int in [1, 3, 6, 8, 11, 13]:
+		var top := rng.randi_range(3, 10)
+		var color := LEAF.lightened(rng.randf_range(0.05, 0.35))
+		_rect(image, Rect2i(x, top + 2, 1, 14 - top), color)
+		_rect(image, Rect2i(x + (1 if x % 2 else -1), top, 1, 2), color.lightened(0.15))
 	for head: Vector2i in [Vector2i(4, 2), Vector2i(10, 4)]:
-		_rect(image, Rect2i(head, Vector2i(2, 4)), WOOD)
-	outline(image, INK)
+		_rect(image, Rect2i(head, Vector2i(1, 4)), WOOD)
+		_rect(image, Rect2i(head + Vector2i(0, 4), Vector2i(1, 16 - head.y - 4)), LEAF.darkened(0.1))
 	return _finish(image)
 
 
-## A red dragonfly seen from above, wings spread. 9x7.
+## A red dragonfly seen from above: two pairs of slender pale wings and a long thin tail. 11x9.
 static func dragonfly() -> ImageTexture:
-	var image := _blank(9, 7)
+	var image := _blank(11, 9)
 	var wing := Color(0.85, 0.94, 1.0)
-	for wing_part: Rect2i in [Rect2i(0, 1, 4, 2), Rect2i(5, 1, 4, 2), Rect2i(1, 4, 3, 1), Rect2i(5, 4, 3, 1)]:
-		_rect(image, wing_part, wing)
-	_rect(image, Rect2i(4, 0, 1, 7), RED)
-	_rect(image, Rect2i(3, 0, 3, 1), RED.darkened(0.3))
+	# The left wings, mirrored to the right.
+	for pixel: Vector2i in [Vector2i(0, 0), Vector2i(1, 1), Vector2i(2, 1), Vector2i(2, 2), Vector2i(3, 2), Vector2i(4, 2),
+			Vector2i(4, 4), Vector2i(3, 4), Vector2i(2, 5), Vector2i(1, 5)]:
+		image.set_pixelv(pixel, wing)
+		image.set_pixel(10 - pixel.x, pixel.y, wing)
+	_rect(image, Rect2i(5, 2, 1, 7), RED)
+	_rect(image, Rect2i(4, 1, 3, 1), RED.darkened(0.35))
+	_rect(image, Rect2i(4, 3, 3, 1), RED.darkened(0.15))
 	return _finish(image)
