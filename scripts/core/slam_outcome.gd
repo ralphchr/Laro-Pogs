@@ -10,3 +10,5 @@ var stack_before: Array[PogData] = []
 var landings: Array[MatchEnums.Landing] = []
 ## Pogs the slammer won (every landing except FACE_DOWN).
 var won: Array[PogData] = []
+## Pogs handed to the other side by a miss (MISS_HANDS_STACK rules); empty otherwise. Not in stack_before order.
+var handed_over: Array[PogData] = []
