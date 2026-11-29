@@ -1,0 +1,24 @@
+~ start
+if GameState.has_flag("beat_rival_2")
+	Rina: Ikaw pala. 'Yung nanalo sa'kin.
+	Rina: Binilang ko ulit 'yung huling laban natin. Hindi swerte 'yun. Magaling ka talaga.
+	Rina: Kung gusto mo pang lumayo: may bakuran sa school, tapos may eskinita sa likod ng palengke. Dun ka naman.
+	Rina: Pero kung gusto mo ng rematch, andito lang ako. Pareho pa rin ang rule. Mintis, talo.
+else
+	Rina: Ikaw 'yung tumalo kay Jun-Jun, 'di ba? Narinig ko.
+	Rina: Rina. Dito ako sa court.
+	Rina: Isa lang ang rule ko. Talo ang mintis.
+	Rina: Pag tumira ka tapos wala kang nabaliktad, hindi lang turn mo ang mawawala. Sa'kin na ang buong natitirang tumpok. Tapos ang laro.
+	Rina: Kaya hindi ako nagmamadali. Binibilang ko muna lahat bago ako tumira. Dapat ikaw din.
+	Rina: Pinturado 'tong semento, makinis. Madali kumalas ang pog dito, para sa'ting dalawa. Konti lang 'yun.
+if GameState.has_flag("beat_rival_2")
+	Rina: Ano, bawi? Apat hanggang walo ang tinatanggap ko.
+else
+	Rina: Laro tayo? Apat hanggang walo ang tinatanggap ko.
+- Sige. Bilangan na.
+	Rina: Okay. Dahan-dahan lang. Walang nagmamadali dito.
+	do SceneFlow.request_match("rival_2")
+	=> END
+- Hindi pa ako handa.
+	Rina: Sige lang. Hindi naman ako aalis. Dito lang ako, nagbibilang.
+	=> END
