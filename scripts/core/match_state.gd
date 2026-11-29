@@ -8,6 +8,8 @@ var player_slammer: SlammerData
 var stake_per_side: int = 0
 ## Added to every pog's flip probability; set by the area's surface (GDD §4).
 var surface_bonus: float = 0.0
+## The rival's house rule (GDD §4); NONE for regular NPCs.
+var house_rule: MatchEnums.HouseRule = MatchEnums.HouseRule.NONE
 ## Shared stack, face-down. Index 0 = top.
 var stack: Array[PogData] = []
 var player_won: Array[PogData] = []
