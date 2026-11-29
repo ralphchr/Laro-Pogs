@@ -57,6 +57,8 @@ var flags: Dictionary[StringName, bool] = {}
 var npc_pogs: Dictionary[StringName, Array] = {}
 ## The fiesta tournament the player has entered and not finished; null when none (GDD §6).
 var tournament: Tournament
+## "Set complete: ..." lines (one per line) the bag screen has not shown yet; see take_set_message.
+var last_set_message: String = ""
 
 
 ## Fresh save: name, starting bag and starter slammer.
@@ -66,6 +68,7 @@ func new_game(p_player_name: String) -> void:
 	for rarity: int in _STARTING_POGS.size():
 		bag.append_array(PogCatalogue.of_rarity(rarity as PogData.Rarity).slice(0, _STARTING_POGS[rarity]))
 	album.clear()
+	last_set_message = ""
 	junk.clear()
 	equipped_slammer = _make_slammer(_STARTER_SLAMMER)
 	slammers.assign([equipped_slammer])
@@ -101,11 +104,31 @@ func reputation_title() -> String:
 ## Moves a bag pog to the safe collection. Ignored if the pog isn't in the bag.
 func move_to_album(pog: PogData) -> void:
 	_move(pog, bag, album)
+	if _grant_completed_sets():
+		changed.emit()
 
 
 ## Moves an album pog back to the bag. Ignored if the pog isn't in the album.
 func move_to_bag(pog: PogData) -> void:
 	_move(pog, album, bag)
+
+
+## (designs of the set the album holds, designs in the set). Only the album counts, not the bag.
+func set_progress(set_id: StringName) -> Vector2i:
+	return AlbumSets.progress(set_id, album)
+
+
+## The sets whose reward was given, in listing order. A finished set stays finished, even if its pogs
+## go back to the bag.
+func completed_sets() -> Array[StringName]:
+	return AlbumSets.ids().filter(func(set_id: StringName) -> bool: return has_flag(AlbumSets.flag(set_id)))
+
+
+## The "Set complete: ..." line waiting for the screen, once. "" when there is none.
+func take_set_message() -> String:
+	var message := last_set_message
+	last_set_message = ""
+	return message
 
 
 ## Ignored for a slammer the player doesn't own.
@@ -260,6 +283,7 @@ func apply_tournament_result(won: bool) -> String:
 		flags[Tournament.WON_FLAG] = true
 		album.append(tournament.prize_pog())
 		slammers.append(tournament.prize_slammer())
+		_grant_completed_sets()
 	if tournament.is_over():
 		tournament = null
 	changed.emit()
@@ -313,6 +337,7 @@ func load_game() -> bool:
 	player_name = data["player_name"]
 	bag.assign(_pogs_from(data["bag"]))
 	album.assign(_pogs_from(data["album"]))
+	last_set_message = ""
 	junk.clear()
 	for kind: String in data["junk"]:
 		junk[StringName(kind)] = int(data["junk"][kind])
@@ -337,6 +362,25 @@ func _move(pog: PogData, from: Array[PogData], to: Array[PogData]) -> void:
 	from.erase(pog)
 	to.append(pog)
 	changed.emit()
+
+
+## Gives the reward of every set the album now completes, once each (the flag set_<id> remembers it,
+## and is saved), and queues the "Set complete" line. True when any was given; the caller emits changed.
+func _grant_completed_sets() -> bool:
+	var granted := false
+	for set_id: StringName in AlbumSets.ids():
+		if has_flag(AlbumSets.flag(set_id)) or not AlbumSets.is_complete(set_id, album):
+			continue
+		flags[AlbumSets.flag(set_id)] = true
+		var slammer := AlbumSets.reward_slammer(set_id)
+		if slammer != null and not _owns_slammer(slammer.id):
+			slammers.append(slammer)
+		bag.append_array(AlbumSets.reward_pogs(set_id))
+		var line := "Set complete: %s! You got %s." % [AlbumSets.title(set_id), AlbumSets.reward_text(set_id)]
+		last_set_message = line if last_set_message.is_empty() else last_set_message + "
+" + line
+		granted = true
+	return granted
 
 
 ## Refills an empty bag with commons. Returns a line to show, or "" when the bag wasn't empty.
