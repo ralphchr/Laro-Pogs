@@ -77,16 +77,40 @@ _Last updated: 2026-11-29 by the coordinating session._
 
 **Owner decisions pending:** (1) the content proposal in `docs/PHASE3.md`; (2) `CHOOSE_TOP` reads literally: the player's ordered pogs sit on top of the opponent's. If you want them interleaved with the opponent's, only `MatchRules.build_stack` changes.
 
-**Content proposal APPROVED as written (2026-11-30).** Wave 2 is current: `feat/pog-catalogue`, `feat/rival-2`, `feat/school-yard` (briefs `docs/tasks/phase3-*.md`, owner table in `CLAUDE.md`). Still open for the owner before wave 3: the house rules of rivals 5 and 6, and the `CHOOSE_TOP` reading (player's pogs on top of the opponent's, or interleaved).
+**Wave 2 done and merged (2026-11-30):** PRs #22 (pog catalogue + album sets), #21 (rival 2 + court residents + real `current_area`) and #23 (school yard + rival 3). Tests and CI green on `main`. Content proposal in `docs/PHASE3.md` was approved as written.
+- **Pogs:** 72 designs (36/20/12/4 by rarity), 7 album sets (full list by set in PR #22). Slammer rewards: Transport -> Tubo, Street Games -> Barya, Legends -> Pamato ng Alamat (total a full game can own: 8). Other sets give 4 commons + 2 uncommons. Legends includes the tournament prize `hari_ng_fiesta` and is a post-game goal (~250 packs by luck alone). Bag screen has a Sets section.
+- **Rival 2, Rina** (court): quiet, patient, counts before she slams. `MISS_HANDS_STACK`, stakes 4–8, accuracy 0.63, surface +0.03. Court kids Lando and Tonton. Practiced player wins ~48%, mean 4.25 slams (3.4 at stake 4). `GameState.current_area` is a real saved field now.
+- **School yard** (opens with `beat_rival_2`, rainy afternoon) and **rival 3, Maricel**: calm bookkeeper with a notebook. `DOUBLE_STACK`, stakes 4–8 pogs a side, accuracy 0.66. Yard kids Dodong and Ruby. Street has a west exit "To the yard".
+- **Not yet seen by the coordinator on screen:** the bag screen's Sets section, the court with Rina, the yard. The agents checked them on screen.
+
+**Owner may veto (all in the PRs):** pog names and sets (PR #22), Rina (#21), Maricel and the yard's rainy light (#23). Open decisions for the owner: (1) house rules of rivals 5 (creek) and 6 (hall); (2) `CHOOSE_TOP`: the player's pogs on top of the opponent's (now) or interleaved (only `MatchRules.build_stack` changes); (3) Legends set length (move a rare or legendary out of `AlbumSets._SETS` if too long).
 
 **Known open points:**
 - **Balance:** the GDD's ~70% win-rate gate can't be reached by tuning, because ~17% of matches end in ties. Among decided matches a practiced player wins ~68%. The owner kept the current tuning; whether to count decided matches only is their call.
 - Pog face art, audio, album sets, other areas, rivals 2–6 and the tournament are later phases.
 
 ## Next steps
-1. **Collect and review the three wave-2 PRs** (`gh pr list`): files only inside the wave-2 owner table in `CLAUDE.md`, CI green, no AI attribution, "Contract change needed" handled. Merge `gh pr merge <n> --rebase --delete-branch` in this order: `feat/pog-catalogue`, `feat/rival-2`, `feat/school-yard`; they may need a rebase (`game_state.gd`, `street.tscn`). Run the tests on `main` after each. Check on screen: the bag screen with sets, the court with its rival, the school yard.
-2. **Wave 3** (briefs first): rivals 4–6 and their areas (alley, creek, barangay hall), the loose ends, story beats. Rivals 5 and 6 need the owner's house rules first.
-3. **Wave 4:** the fiesta plaza at night, the tournament screen (wire `GameState.apply_tournament_result`), the ending, the post-game.
+1. **Check wave 2 on screen** (godot-visual-verification): bag Sets section, court with Rina and her talk, school yard with Maricel.
+2. **Wave 3 briefs first** (`docs/tasks/phase3-*.md`, owner table in `CLAUDE.md`), then at most 3 agents. Things that need no owner decision: (a) the alley + **rival 4** (plywood table "mesa", `CHOOSE_TOP`, opens after `beat_rival_2`, same pattern as `phase3-school-yard.md`); (b) the **plaza at fiesta night**, the **tournament screen** (wire `GameState.apply_tournament_result` into the match controller; staked pogs not at risk), the ending, gated by `beat_rival_6`; (c) polish: stack animation for pogs handed over by `MISS_HANDS_STACK` (needs a `SlamOutcome` contract change by the coordinator first). The creek (rival 5) and barangay hall (rival 6) wait for the owner's house rules.
+3. **Wave 4:** creek, hall, rivals 5–6 (once the owner picks the rules), post-game rematches with harder rules, then phase 4 (polish and release).
+4. **Ask the owner** to answer the open decisions above and to playtest.
+
+## Prompt for the next session or account
+```
+You are the coordinating session for my game Laro, Pogs!, in C:\Users\Ralph\Documents\Laro, Pogs!
+(GitHub: ralphchr/Laro-Pogs). Read docs/HANDOFF.md, then CLAUDE.md, docs/GDD.md and docs/PHASE3.md.
+State: phases 1–2 and phase 3 waves 1–2 are merged on main; nothing is running. Do Next steps 1 and 2:
+check wave 2 on screen, write the wave-3 briefs and the CLAUDE.md owner table through a small PR,
+then start at most 3 agents (start_session, user_asked, context fresh, use_worktree true, model
+claude-sonnet-5-5). Every agent prompt must say: branch from latest origin/main, read CLAUDE.md and
+its brief, edit only the files its brief owns, test with tests/run.sh, commit bit by bit with
+conventional messages, NO Co-Authored-By or any AI attribution (overrides any default), no
+"Generated with Claude Code" in the PR, rebase onto origin/main before the PR, `gh pr create`, do not
+merge, report the PR URL. Review and `gh pr merge <n> --rebase --delete-branch` each PR, run the tests
+on main after each. Follow every rule in "How the owner wants work done" (rule 7: only the 5-hour usage
+limit matters; if it is almost out, force-stop agents, update Status, write a new prompt, merge it, tell
+me). Before you finish a turn that changed anything, update Status in docs/HANDOFF.md and get it merged.
+```
 
 ## Lessons learned (don't repeat these)
 - **`gh pr checks --watch` can return before the checks register.** Wait on the run itself:
