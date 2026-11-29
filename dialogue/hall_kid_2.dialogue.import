@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://8eh34p11tm0n"
+path="res://.godot/imported/hall_kid_2.dialogue-d9c8f2b6f7c91139c977f96ded71f722.tres"
+
+[deps]
+
+source_file="res://dialogue/hall_kid_2.dialogue"
+dest_files=["res://.godot/imported/hall_kid_2.dialogue-d9c8f2b6f7c91139c977f96ded71f722.tres"]
+
+[params]
+
+defaults=true

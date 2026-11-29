@@ -1,0 +1,14 @@
+~ start
+if GameState.has_flag("beat_rival_6")
+	Cherry: Narinig kong natalo mo si Tessie. Kahit si Mama, napatigil sa pagtipa ng makinilya.
+else
+	Cherry: Hinihintay ko si Mama, may pulong pa sila sa kabila. Matagal 'yan, parang kasal.
+	Cherry: Kung kay Tessie ka, magpahinga ka muna. Hindi siya nagmamadali, kaya 'wag ka ring magmadali.
+Cherry: Habang naghihintay, isang laro lang. Ayos?
+- Sige, game.
+	Cherry: Mabuti. Ayoko nang magbilang ng bubong.
+	do SceneFlow.request_match("hall_kid_2")
+	=> END
+- Pass muna.
+	Cherry: Sige. Dito lang ako sa bangko.
+	=> END
