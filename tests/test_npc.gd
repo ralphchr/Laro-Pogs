@@ -3,7 +3,7 @@ extends TestCase
 
 const NPC_DIR := "res://data/npcs"
 const DIALOGUE_DIR := "res://dialogue"
-const IDS: Array[String] = ["aling_bining", "alley_kid_1", "alley_kid_2", "court_kid_1", "court_kid_2", "creek_kid_1", "creek_kid_2", "kid_1", "kid_2", "mang_celso", "rival_1", "rival_2", "rival_3", "rival_4", "rival_5", "yard_kid_1", "yard_kid_2"]
+const IDS: Array[String] = ["aling_bining", "alley_kid_1", "alley_kid_2", "court_kid_1", "court_kid_2", "creek_kid_1", "creek_kid_2", "kid_1", "kid_2", "mang_celso", "plaza_host", "plaza_kid", "plaza_lolo", "plaza_vendor", "rival_1", "rival_2", "rival_3", "rival_4", "rival_5", "yard_kid_1", "yard_kid_2"]
 const PLAYERS: Array[String] = ["alley_kid_1", "alley_kid_2", "court_kid_1", "court_kid_2", "creek_kid_1", "creek_kid_2", "kid_1", "kid_2", "rival_1", "rival_2", "rival_3", "rival_4", "rival_5", "yard_kid_1", "yard_kid_2"]
 
 
@@ -39,7 +39,7 @@ func test_adults_are_adults_and_looks_differ() -> void:
 			check(false, "%s has a look" % id)
 			continue
 		var look := data.look
-		check_eq(look.is_adult, id in ["aling_bining", "mang_celso"], "%s is_adult" % id)
+		check_eq(look.is_adult, id in ["aling_bining", "mang_celso", "plaza_host", "plaza_lolo", "plaza_vendor"], "%s is_adult" % id)
 		looks[str([look.skin, look.hair, look.shirt, look.shorts, look.hair_style, look.is_adult])] = true
 	check_eq(looks.size(), IDS.size(), "every NPC has a distinct look")
 

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://dkkvi1r24i13p"
+path="res://.godot/imported/plaza_vendor.dialogue-bf8a5fe0f7df06048c3523e70456040f.tres"
+
+[deps]
+
+source_file="res://dialogue/plaza_vendor.dialogue"
+dest_files=["res://.godot/imported/plaza_vendor.dialogue-bf8a5fe0f7df06048c3523e70456040f.tres"]
+
+[params]
+
+defaults=true
