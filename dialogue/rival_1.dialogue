@@ -1,5 +1,10 @@
 ~ start
-if GameState.has_flag("beat_rival_1")
+if GameState.has_flag("won_fiesta_tournament")
+	Jun-Jun: Uy, kampeon! Nabalita sa buong kalye na nanalo ka sa fiesta, {{GameState.player_name}}.
+	Jun-Jun: Hindi ako galit. Nainggit lang nang konti. Konti lang!
+	Jun-Jun: Pero ako pa rin ang hari ng kalyeng 'to, kampeon ka man o hindi. Rematch tayo!
+	Jun-Jun: Dalawang tira pa rin, sa semento. Pero pag nagmintis ka, sa'kin na ang buong natitirang tumpok. Pang-kampeon 'to.
+elif GameState.has_flag("beat_rival_1")
 	Jun-Jun: O, si {{GameState.player_name}}. Yung naka-tsamba sa'kin.
 	Jun-Jun: Pawis lang kamay ko nu'n, ha. Bawi ako ngayon!
 	Jun-Jun: Dalawang tira pa rin, sa semento. Walang nagbago.

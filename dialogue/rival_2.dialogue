@@ -1,5 +1,9 @@
 ~ start
-if GameState.has_flag("beat_rival_2")
+if GameState.has_flag("won_fiesta_tournament")
+	Rina: Kampeon ng fiesta. Binilang ko ang bawat laban mo doon, {{GameState.player_name}}. Walang sablay sa bilang.
+	Rina: Kaya hindi na kita bibigyan ng madaling laban. Mintis, talo pa rin. Pero ngayon dalawang tira na kada turn.
+	Rina: Mas mabilis maubos ang tumpok. Dalawang tira, dalawang pagkakataong magkamali. Bilangin mong mabuti.
+elif GameState.has_flag("beat_rival_2")
 	Rina: Ikaw pala. 'Yung nanalo sa'kin.
 	Rina: Binilang ko ulit 'yung huling laban natin. Hindi swerte 'yun. Magaling ka talaga.
 	Rina: Kung gusto mo pang lumayo: may bakuran sa school, tapos may eskinita sa likod ng palengke. Dun ka naman.

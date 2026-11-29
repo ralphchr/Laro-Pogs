@@ -1,5 +1,9 @@
 ~ start
-if GameState.has_flag("beat_rival_3")
+if GameState.has_flag("won_fiesta_tournament")
+	Maricel: {{GameState.player_name}}. Kampeon ka na pala. Nasa notebook ko na 'yan, bagong pahina pa.
+	Maricel: Hindi ako takot. Nagbibilang lang ako, 'yun lang.
+	Maricel: Dobleng tore pa rin sa lupa. Pero ngayon, ikaw ang mag-aayos kung aling pog ang nasa ibabaw. Isusulat ko kung alin ang pinili mo.
+elif GameState.has_flag("beat_rival_3")
 	Maricel: {{GameState.player_name}}. Isang talo, nakasulat na sa notebook ko.
 	Maricel: Hindi ako galit. Nagbibilang lang ako, 'yun lang.
 	Maricel: Dobleng tore pa rin dito, sa lupa. Dalawang pogs ang bawat taya.
