@@ -34,7 +34,16 @@ Tests extend `TestCase` and use `check()` / `check_eq()`. New logic needs tests 
 | `project.godot`, `tests/test_skeleton.gd` | integration | Project settings and contract tests. |
 | `docs/GDD.md` | the owner (Ralph) | Never edit. |
 
-**Phase 3, wave 3 owners (these override the rows above for the files named; each brief lists its exact files):**
+**Phase 3, wave 4 owners (these override the rows above for the files named; each brief lists its exact files):**
+| Branch | Owns | Brief |
+|---|---|---|
+| `feat/hall` | the hall's scene, scripts, data and textures, the alley's scene and scripts (one exit only), `data/npcs/rival_6.tres`, `data/npcs/hall_kid_*.tres`, `data/opponents/rival_6*.tres`, `data/opponents/hall_*.tres`, `dialogue/rival_6.dialogue`, `dialogue/hall_kid_*.dialogue`, `tests/test_hall*.gd` | `docs/tasks/phase3-hall.md` |
+| `feat/handover-anim` | `scripts/stack/`, `scenes/stack/`, `tests/test_stack*.gd` | `docs/tasks/phase3-handover-anim.md` |
+| `feat/postgame` | `scripts/match/`, `scenes/match/` (post-game wiring), the post-game fields of `data/npcs/rival_1.tres` … `rival_5.tres`, `data/opponents/rival_*_postgame.tres` (not rival 6), post-game lines in `dialogue/rival_1.dialogue` … `rival_5.dialogue`, `tests/test_postgame*.gd` | `docs/tasks/phase3-postgame.md` |
+
+**Only `tests/test_npc.gd`'s `IDS` and `PLAYERS` lists are shared:** add your new NPC ids there, in alphabetical order, and expect the coordinator to merge those lines.
+
+**Phase 3, wave 3 owners (merged; kept for reference):**
 | Branch | Owns | Brief |
 |---|---|---|
 | `feat/alley` | `scenes/areas/alley.tscn`, `scripts/overworld/alley*.gd`, `data/areas/alley.tres`, `scripts/art/alley_textures.gd`, the court's scene and scripts (one exit only), `data/npcs/rival_4.tres`, `data/npcs/alley_kid_*.tres`, `data/opponents/rival_4.tres`, `data/opponents/alley_*.tres`, `dialogue/rival_4.dialogue`, `dialogue/alley_kid_*.dialogue`, `tests/test_alley*.gd` | `docs/tasks/phase3-alley.md` |
