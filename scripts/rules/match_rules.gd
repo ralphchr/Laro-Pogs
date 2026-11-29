@@ -18,6 +18,15 @@ const _BEATS: Dictionary = {
 ## Slams a turn takes under each house rule that changes it; every other rule takes one.
 const _SLAMS_PER_TURN: Dictionary = {MatchEnums.HouseRule.TWO_SLAMS: 2}
 
+## How many pogs each chosen n becomes under each house rule that changes the stake; every other rule takes n.
+const _STAKE_MULTIPLIER: Dictionary = {MatchEnums.HouseRule.DOUBLE_STACK: 2}
+
+## House rules where a slam that wins nothing hands the rest of the stack to the other side.
+const _MISS_HANDS_STACK_RULES: Array[MatchEnums.HouseRule] = [MatchEnums.HouseRule.MISS_HANDS_STACK]
+
+## House rules where the player's staked pogs keep the order they chose, on top of the stack.
+const _PLAYER_ORDERS_TOP_RULES: Array[MatchEnums.HouseRule] = [MatchEnums.HouseRule.CHOOSE_TOP]
+
 var tuning: MatchTuning
 
 
@@ -25,10 +34,24 @@ func _init(p_tuning: MatchTuning) -> void:
 	tuning = p_tuning
 
 
+## Pogs each side stakes when the player picks n, under house_rule (the stake picker's n counts pairs for DOUBLE_STACK).
+static func stake_size(house_rule: MatchEnums.HouseRule, n: int) -> int:
+	return n * _STAKE_MULTIPLIER.get(house_rule, 1)
+
+
+## Whether the player chooses the order of their staked pogs before the stack is built.
+static func player_orders_top(house_rule: MatchEnums.HouseRule) -> bool:
+	return house_rule in _PLAYER_ORDERS_TOP_RULES
+
+
 ## Both sides' staked pogs shuffled into one face-down stack. Index 0 = top.
-func build_stack(player_pogs: Array[PogData], opponent_pogs: Array[PogData], rng: RandomNumberGenerator) -> Array[PogData]:
+## Under CHOOSE_TOP nothing is shuffled: the player's pogs, in the order given, sit on top of the opponent's.
+func build_stack(player_pogs: Array[PogData], opponent_pogs: Array[PogData], rng: RandomNumberGenerator,
+		house_rule: MatchEnums.HouseRule = MatchEnums.HouseRule.NONE) -> Array[PogData]:
 	var stack: Array[PogData] = player_pogs.duplicate()
 	stack.append_array(opponent_pogs)
+	if player_orders_top(house_rule):
+		return stack
 	# Fisher-Yates by hand: Array.shuffle() ignores the seeded rng.
 	for i: int in range(stack.size() - 1, 0, -1):
 		var j := rng.randi_range(0, i)
@@ -72,6 +95,10 @@ func resolve_slam(state: MatchState, attempt: SlamAttempt, rng: RandomNumberGene
 	var player_slammed := state.turn == MatchEnums.Side.PLAYER
 	var pile := state.player_won if player_slammed else state.opponent_won
 	pile.append_array(outcome.won)
+	if outcome.won.is_empty() and state.house_rule in _MISS_HANDS_STACK_RULES:
+		# The miss gives the rest away, which also ends the match: the stack is empty.
+		(state.opponent_won if player_slammed else state.player_won).append_array(state.stack)
+		state.stack = []
 	state.slam_count += 1
 	state.slams_this_turn += 1
 	if state.slams_this_turn >= _SLAMS_PER_TURN.get(state.house_rule, 1):
