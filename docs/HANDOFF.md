@@ -53,18 +53,22 @@ _Last updated: 2026-11-29 by the coordinating session._
 - Match: story match against a street NPC with the player's real pogs, result screen, save.
 - The old agent worktrees under `.claude/worktrees/` are leftovers (Windows refused to delete them). They are safe to remove by hand.
 
-**Not yet done:** the full playthrough check (Next steps 1): title → new game → intro → walk → junk → sari-sari → Jun-Jun → match → result → street → save and continue. Only each piece was checked on its own; the win, loss and title-change result frames were never seen on screen.
+**Playthrough check done (2026-11-29, coordinator, scripted with real inputs; the driver was temporary and is not in the repo).** Title → new game → intro → walk → 6 junk pickups → Mang Celso (sold all junk for 8 commons) → Aling Bining (blind pack bought) → bag key → Jun-Jun → pre-match → stake → bato-bato-pik → slams → result → back on the street → title (Continue shown) → Continue. Everything worked and no script errors were logged:
+- The player is put back where they stood before the match, and is free to move.
+- The match saved, and Continue restored the same bag (21) and album.
+- The match ended 2–2 ("Tabla!"). The win, loss and title-change result screens were not seen on screen (unit tests only).
+- The player teleported next to each NPC instead of walking there, and the stake and hand buttons were pressed directly. Only the walk itself was checked by holding a key.
+
+**Found, not fixed (owner decision):**
+- **The match screen looks like the phase-1 prototype.** It has a plain grey background, flat grey pogs, and default dark Godot buttons and pickers. The street menus (sari-sari, magbobote, bag) are cream and red. Moving from the street into a match is a sharp style jump. Pog face art is a later phase, but the match menus and background could be styled in phase 2. That needs new briefs for `scripts/ui/` and `scripts/match/` (integration-owned).
 
 **Known open points:**
 - **Balance:** the GDD's ~70% win-rate gate can't be reached by tuning, because ~17% of matches end in ties. Among decided matches a practiced player wins ~68%. The owner kept the current tuning; whether to count decided matches only is their call.
 - Pog face art, audio, album sets, other areas, rivals 2–6 and the tournament are later phases.
 
 ## Next steps
-1. **Finish the slice (coordinator, through a small PR):**
-   - Play through with the **godot-visual-verification** skill: title → new game → intro → walk → junk → sari-sari → talk to Jun-Jun → match (two-slams rule) → result → back on the street → save and continue.
-   - Fix small issues, or hand bigger ones to an agent.
-2. **Hand it to the owner** to play (GDD §10 slice goal: is the art pipeline working, does the loop feel good?).
-3. **After the owner approves: phase 3 planning.** Contracts and briefs first, then parallel agents (max ~3–4 at a time on Pro usage).
+1. **Hand it to the owner** to play (GDD §10 slice goal: is the art pipeline working, does the loop feel good?). Ask them about the match-screen style (see Status).
+2. **After the owner approves: phase 3 planning.** Contracts and briefs first, then parallel agents (max ~3–4 at a time on Pro usage).
 
 ## Lessons learned (don't repeat these)
 - **`gh pr checks --watch` can return before the checks register.** Wait on the run itself:
