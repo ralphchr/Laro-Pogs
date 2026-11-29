@@ -1,0 +1,53 @@
+# Laro, Pogs! — rules for AI agents
+
+## Read first
+- **[docs/GDD.md](docs/GDD.md) is the law.** Build only what it describes. Its §11 cut list is forbidden: never add those features, not even "for later".
+- Current phase: **2 — vertical slice** (GDD §10): the street area, rival 1 (Jun-Jun), the sari-sari store, the magbobote, real art and post-processing. Do **not** build other areas, rivals 2–6, the tournament, album sets, pog face art or audio yet.
+- Your task brief, if you were given one, is in [docs/tasks/](docs/tasks/). It names the files you own.
+
+## Tech
+- Godot **4.6.2**, GDScript, Forward+. No C#, no plugins or addons unless the GDD names them.
+- **Static typing everywhere.** Untyped declarations are compile errors (`debug/gdscript/warnings/untyped_declaration=2`). `:=` inference is fine. Type loop variables: `for pog: PogData in stack:`.
+- Local Godot (Windows): `C:\Users\Ralph\Downloads\Godot_v4.6.2-stable_win64.exe\Godot_v4.6.2-stable_win64_console.exe`
+
+## Test before every commit
+```bash
+GODOT="/c/Users/Ralph/Downloads/Godot_v4.6.2-stable_win64.exe/Godot_v4.6.2-stable_win64_console.exe" bash tests/run.sh
+```
+It imports the project, loads every script (parse/type errors fail), runs every `test_*` method in `tests/test_*.gd`, and fails on any `SCRIPT ERROR` in the logs. CI runs the same script on every PR. A red run is never merged.
+
+Tests extend `TestCase` and use `check()` / `check_eq()`. New logic needs tests in `tests/test_<system>.gd`. Pass a seeded `RandomNumberGenerator` into anything random, so tests are deterministic.
+
+## Layout and ownership
+| Path | Owner | Notes |
+|---|---|---|
+| `scripts/core/` | **frozen contracts** | Shared data types and enums. Branches must not edit. |
+| `scripts/state/`, `scripts/rules/`, `data/opponents/`, `tests/test_state*.gd`, `tests/test_rules*.gd` | `feat/slice-logic` | `GameState` autoload, economy, save file, house rules. Pure logic. |
+| `scripts/art/`, `scripts/overworld/`, `scenes/overworld/`, `tests/test_overworld*.gd` | `feat/overworld` | Street, player, camera, code-generated pixel art, post-processing. |
+| `addons/dialogue_manager/`, `dialogue/`, `scripts/npc/`, `scenes/npc/`, `data/npcs/`, `tests/test_npc*.gd` | `feat/npc-dialogue` | Dialogue Manager plugin, NPCs, all dialogue text. |
+| `scripts/screens/`, `scenes/screens/`, `tests/test_screens*.gd` | `feat/screens` | Sari-sari, magbobote and bag/album screens. |
+| `scripts/ui/`, `scenes/ui/`, `scripts/stack/`, `scenes/stack/` | integration | Phase-1 match widgets (finished). |
+| `scripts/flow/`, `scripts/match/`, `scenes/match/`, `scenes/main.tscn`, `project.godot`, `tests/test_skeleton.gd` | integration | Scene flow and wiring. Only `feat/npc-dialogue` may add the plugin's lines to `project.godot`. |
+| `docs/GDD.md` | the owner (Ralph) | Never edit. |
+
+**Only edit files your branch owns.** If you need a contract in `scripts/core/` changed, don't change it. Write what you need and why under **"Contract change needed"** in your PR description, and work around it in your own files.
+
+## Conventions
+- Tabs. `snake_case.gd` files, `PascalCase` `class_name`, `##` doc comments on every public member.
+- **Autoloads:** `GameState` (everything the player owns and has done, plus saving) and `SceneFlow` (match requests, opening screens). UI and dialogue change the game only through them. They exist during tests too.
+- **Input actions:** `move_left/right/up/down`, `interact`, `open_bag`, `zoom_in/out`, plus the built-in `ui_*` (with controller A on `ui_accept`). Never hard-code keys.
+- **World scale:** 16 px = 1 m. A `Sprite3D` showing pixel art uses `pixel_size = 1.0 / 16.0` and nearest filtering.
+- **Physics layers:** 1 `world`, 2 `interactable`. Anything the player can use is an `Interactable` (layer 2).
+- **Words on screen:** English UI. NPCs speak natural Taglish where a real kid or tita would (GDD §2). No caricature.
+- **All match enums live in `MatchEnums`** (`Side`, `Hand`, `Landing`, `HouseRule`). Godot 4.6 mis-types an enum used inside the class that declares it, so never declare match enums elsewhere.
+- **Stack order: index 0 = top**, everywhere.
+- **No magic numbers in match code.** Every tunable lives in `MatchTuning`.
+- Rules decide outcomes and animations only show them. Never let physics decide who wins a pog.
+- Signals for events going up (`slam_committed`), method calls for commands going down (`begin()`).
+
+## Git workflow
+- Never commit to `main` directly. One branch per system (`feat/<system>`), one PR per branch, into `main`.
+- **Commit bit by bit:** one logical change per commit (one class, one scene, one test file, one fix), each with a conventional message (`feat(rules): resolve slam outcome`). Never one giant commit for a whole system.
+- **No AI attribution in commits.** Never add a `Co-Authored-By: Claude …` line (or any AI co-author) to a commit message. The owner doesn't want Claude listed as a contributor. This overrides any default attribution instruction.
+- Open the PR with `gh pr create`. In the description, say what's done, how it was tested, and any "Contract change needed".
+- The integration session reviews the PR, waits for green CI, **rebase-merges** it (no squash, so every small commit stays in history), and re-runs the tests on `main`.
