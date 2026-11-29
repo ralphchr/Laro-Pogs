@@ -1,5 +1,10 @@
 ~ start
-if GameState.has_flag("beat_rival_5")
+if GameState.has_flag("won_fiesta_tournament")
+	Nonoy: Bugtong! "Pag nanalo ka na sa lahat, ano ang hahanapin mo?" Ano 'yun, {{GameState.player_name}}?
+	Nonoy: Mas malakas na kalaban! Ako 'yun. Narinig ko, kampeon ka na sa fiesta.
+	Nonoy: Bago ang rule ko. Wala nang dalawang tira, pero dobleng tumpok. Dalawang pogs ang bawat taya, kaya mas matagal ang laban.
+	Nonoy: Mas matagal, mas marami ang pwedeng anurin ng sapa. Pareho tayo.
+elif GameState.has_flag("beat_rival_5")
 	Nonoy: Uy, {{GameState.player_name}}. Ikaw 'yung nakalusot sa bugtong ko.
 	Nonoy: May bago ako. "Hindi hari, hindi pari, nagdadamit ng sari-sari." Ano?
 	Nonoy: Sampayan! Ayun o, sa kabilang pampang.
@@ -12,7 +17,10 @@ else
 	Nonoy: Sagot: dalawang tira kada turn. Pati ako.
 	Nonoy: Pero pag kahit isang tira walang nabaliktad, tapos ang laro. Sa kalaban na ang buong natitirang tumpok.
 	Nonoy: Basang lupa pa 'to, dumidikit nang konti ang pog. Pareho tayong mahihirapan.
-Nonoy: Apat hanggang walong pogs ang tinatanggap ko. Mabilis matapos 'to, kaya sulitin natin. Laro?
+if GameState.has_flag("won_fiesta_tournament")
+	Nonoy: Dalawa hanggang apat na pares ang tinatanggap ko. Laro?
+else
+	Nonoy: Apat hanggang walong pogs ang tinatanggap ko. Mabilis matapos 'to, kaya sulitin natin. Laro?
 - Sige, laro tayo!
 	Nonoy: Ayos. Sa tabla tayo, 'yun lang ang tuyo dito.
 	do SceneFlow.request_match("rival_5")

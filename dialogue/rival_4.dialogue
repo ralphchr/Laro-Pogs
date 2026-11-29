@@ -1,5 +1,9 @@
 ~ start
-if GameState.has_flag("beat_rival_4")
+if GameState.has_flag("won_fiesta_tournament")
+	Biboy: Kampeon! {{GameState.player_name}}, halika, halika. Pinahaba ko 'yung mesa, para sa'yo 'yan.
+	Biboy: Nadagdagan ng plywood, tapos kinuha ko 'yung kahoy sa likod ng bahay. Dobleng tore na rito.
+	Biboy: Ikaw pa rin ang mag-aayos ng ibabaw, pero doble na ang kailangan mong ayusin. Mahirap 'yan, kampeon ka man.
+elif GameState.has_flag("beat_rival_4")
 	Biboy: O, {{GameState.player_name}}. Nilagyan ko ng bagong pako 'yung mesa mula nung tinalo mo 'ko.
 	Biboy: Hindi naman mesa ang may sala. Tiningnan ko lang, para sigurado.
 	Biboy: Ganun pa rin dito. Ikaw ang pipili ng ibabaw.
@@ -10,7 +14,10 @@ else
 	Biboy: Walang balasa. Nasa taas lahat ng taya mo, nasa ilalim ang akin.
 	Biboy: 'Yung pinakataas, 'yun ang pinakamadaling bumaliktad. Kaya 'wag mong ipatong doon 'yung ayaw mong mawala.
 	Biboy: Matalbog din ang plywood. Mas madaling tumihaya ang pogs, sa'yo man o sa'kin.
-Biboy: Tatlo hanggang anim ang taya ko. Laro tayo?
+if GameState.has_flag("won_fiesta_tournament")
+	Biboy: Tatlo hanggang limang pares ang taya ko. Laro tayo?
+else
+	Biboy: Tatlo hanggang anim ang taya ko. Laro tayo?
 - Game. Aayusin ko na.
 	Biboy: Sige. Dahan-dahan sa pagpatong, ikaw rin ang makikinabang.
 	do SceneFlow.request_match("rival_4")
