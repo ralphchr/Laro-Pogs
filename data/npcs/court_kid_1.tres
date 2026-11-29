@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/core/npc_data.gd" id="1_npc"]
+[ext_resource type="Script" path="res://scripts/core/character_look.gd" id="2_look"]
+[ext_resource type="Resource" path="res://dialogue/court_kid_1.dialogue" id="3_dialogue"]
+[ext_resource type="Resource" path="res://data/opponents/newbie.tres" id="4_opponent"]
+
+[sub_resource type="Resource" id="Resource_look"]
+script = ExtResource("2_look")
+skin = Color(0.867, 0.635, 0.447, 1)
+hair = Color(0.165, 0.102, 0.071, 1)
+shirt = Color(0.827, 0.827, 0.78, 1)
+shorts = Color(0.251, 0.29, 0.439, 1)
+hair_style = 3
+
+[resource]
+script = ExtResource("1_npc")
+id = &"court_kid_1"
+display_name = "Lando"
+look = SubResource("Resource_look")
+dialogue = ExtResource("3_dialogue")
+dialogue_start = "start"
+opponent = ExtResource("4_opponent")

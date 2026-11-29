@@ -1,0 +1,16 @@
+~ start
+if GameState.has_flag("beat_rival_2")
+	Lando: Ikaw 'yung nakatalo kay Ate Rina! Ni minsan hindi ko pa siya nakitang pumalya.
+	Lando: Turuan mo naman ako ng diskarte mo!
+else
+	Lando: Uy, taga-kalye ka? 'Yung bagong tumalo kay Jun-Jun?
+	Lando: Si Ate Rina 'yung nasa gitna. Tahimik lang 'yan, pero 'wag kang magpapalinlang.
+	Lando: Pag pumalya ka sa kanya, sa kanya na lahat ng natira. Walang awa.
+Lando: Maglaro tayo, bago ka lumaban sa kanya? Praktis lang!
+- Sige, game!
+	Lando: Yes! Hindi ako magaling, pasensya na agad.
+	do SceneFlow.request_match("court_kid_1")
+	=> END
+- Mamaya na.
+	Lando: Sige. Magtitira muna ako ng free throw. Nakailan na ako, tatlo na ata.
+	=> END

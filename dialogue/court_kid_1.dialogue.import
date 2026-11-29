@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://cwbeb8lt4nxft"
+path="res://.godot/imported/court_kid_1.dialogue-52b4516eb4b86e43abc5c8a2c76fad3b.tres"
+
+[deps]
+
+source_file="res://dialogue/court_kid_1.dialogue"
+dest_files=["res://.godot/imported/court_kid_1.dialogue-52b4516eb4b86e43abc5c8a2c76fad3b.tres"]
+
+[params]
+
+defaults=true
