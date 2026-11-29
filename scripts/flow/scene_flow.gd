@@ -90,14 +90,14 @@ func run_pending() -> bool:
 
 
 ## Goes to the area with this id, arriving at its entry marker. False, and stays put, for an unknown
-## area or one whose gate_flag is not set yet. The World swaps the area and autosaves; with no World
+## area or one whose required flags are not all set yet. The World swaps the area and autosaves; with no World
 ## (the title, a match) the area is only remembered for the next one.
 func travel_to(area_id: StringName, entry: StringName = &"") -> bool:
 	var data := area_data(area_id)
 	if data == null:
 		push_warning("No such area: %s" % area_id)
 		return false
-	if data.gate_flag != &"" and not GameState.has_flag(data.gate_flag):
+	if not is_open(data):
 		return false
 	_remember_area(area_id, entry)
 	if world:
@@ -129,7 +129,7 @@ func _remember_area(area_id: StringName, entry: StringName) -> void:
 ## The area a loaded save was in; the street when it has no such area or it can't be entered.
 func _saved_area() -> StringName:
 	var data := area_data(GameState.current_area)
-	if data and (data.gate_flag == &"" or GameState.has_flag(data.gate_flag)):
+	if data and is_open(data):
 		return data.id
 	return STREET
 
@@ -168,3 +168,8 @@ func _show_screen(screen: StringName) -> bool:
 ## Deferred: a queued match starts while the closing balloon is still leaving the old scene.
 func _change_scene(path: String) -> void:
 	get_tree().change_scene_to_file.call_deferred(path)
+
+
+## Whether every flag the area needs is set.
+static func is_open(data: AreaData) -> bool:
+	return data.required_flags().all(func(flag: StringName) -> bool: return GameState.has_flag(flag))
