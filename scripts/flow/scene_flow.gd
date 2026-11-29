@@ -2,7 +2,6 @@ extends Node
 ## Autoload "SceneFlow". Owner: feat/flow-world. Moves between the title, the street and matches,
 ## and opens full-screen menus. Dialogue calls it from mutations, e.g. `do SceneFlow.request_match("rival_1")`.
 ## Those calls run while the balloon is still open, so they are queued and run when it closes.
-## STUB on main: signatures are the contract; bodies are filled in by feat/flow-world.
 
 const TITLE_SCENE := "res://scenes/title/title.tscn"
 const WORLD_SCENE := "res://scenes/flow/world.tscn"
@@ -18,17 +17,25 @@ var play_intro: bool = false
 
 ## The NPC with this id (data/npcs/<id>.tres), or null if there is none.
 static func npc_data(npc_id: StringName) -> NpcData:
-	return null
+	var path := "res://data/npcs/%s.tres" % npc_id
+	if not ResourceLoader.exists(path):
+		return null
+	return load(path) as NpcData
 
 
 ## Starts a fresh save with the player's name, saves it, and goes to the street with the intro.
 func new_game(player_name: String) -> void:
-	pass
+	GameState.new_game(player_name)
+	GameState.save_game()
+	_enter_street(true)
 
 
 ## Loads the save and goes to the street. False (and stays put) when there is no readable save.
 func continue_game() -> bool:
-	return false
+	if not GameState.load_game():
+		return false
+	_enter_street(false)
+	return true
 
 
 ## Queues a match against the NPC with this id; it starts when the conversation closes.
@@ -48,4 +55,16 @@ func run_pending() -> bool:
 
 ## Leaves the match scene for the street, at return_position. The match has already saved.
 func return_to_street() -> void:
-	pass
+	current_npc = null
+	_change_scene(WORLD_SCENE)
+
+
+func _enter_street(with_intro: bool) -> void:
+	play_intro = with_intro
+	return_position = Vector3.INF
+	_change_scene(WORLD_SCENE)
+
+
+## Deferred: a queued match starts while the closing balloon is still leaving the old scene.
+func _change_scene(path: String) -> void:
+	get_tree().change_scene_to_file.call_deferred(path)
