@@ -18,6 +18,11 @@ var current_area: StringName:
 var current_entry: StringName = &""
 ## The NPC of the match being played. Null when the match scene runs on its own (F6 test mode).
 var current_npc: NpcData
+## True while that match is a fiesta tournament round: the staked pogs are not at risk (GDD §6).
+var tournament_match: bool = false
+## The run the last tournament match belonged to, so its bracket can still be shown after GameState
+## clears a finished one. Null after a new or loaded game; not saved.
+var last_tournament: Tournament
 ## Where the player stood before a match, so the street puts them back there. INF = PlayerSpawn.
 var return_position: Vector3 = Vector3.INF
 ## Set by new_game(): the street plays dialogue/intro.dialogue once when it next opens.
@@ -65,12 +70,17 @@ func request_match(npc_id: StringName) -> void:
 	_pending = _start_match.bind(npc_id)
 
 
-## Queues a full-screen menu (&"sari_sari", &"magbobote" or &"bag"); it opens when the conversation closes.
+## Queues the player's next fiesta tournament match; it starts when the conversation or menu closes.
+func request_tournament_match() -> void:
+	_pending = _start_tournament_match
+
+
+## Queues a full-screen menu (one of World.SCREENS); it opens when the conversation closes.
 func open_screen(screen: StringName) -> void:
 	_pending = _show_screen.bind(screen)
 
 
-## Runs the call queued during a conversation. True if one ran.
+## Runs the call queued during a conversation or by a menu. True if one ran.
 func run_pending() -> bool:
 	if not _pending.is_valid():
 		return false
@@ -98,11 +108,13 @@ func travel_to(area_id: StringName, entry: StringName = &"") -> bool:
 ## Leaves the match scene for the area it started in, at return_position. The match has already saved.
 func return_to_street() -> void:
 	current_npc = null
+	tournament_match = false
 	_change_scene(WORLD_SCENE)
 
 
 func _enter_world(area_id: StringName, with_intro: bool) -> void:
 	play_intro = with_intro
+	last_tournament = null
 	_remember_area(area_id, &"")
 	_change_scene(WORLD_SCENE)
 
@@ -129,8 +141,18 @@ func _start_match(npc_id: StringName) -> bool:
 		push_error("No NPC to play a match against: %s" % npc_id)
 		return false
 	current_npc = npc
+	tournament_match = false
 	return_position = world.player.global_position if world else Vector3.INF
 	_change_scene(MATCH_SCENE)
+	return true
+
+
+## False with no tournament under way or an unknown opponent, so the player isn't left frozen.
+func _start_tournament_match() -> bool:
+	if GameState.tournament == null or not _start_match(GameState.tournament.opponent_for_player()):
+		return false
+	# The match scene only loads at the end of the frame, so it sees this.
+	tournament_match = true
 	return true
 
 
