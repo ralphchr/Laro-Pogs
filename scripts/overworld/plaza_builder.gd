@@ -59,8 +59,10 @@ func _stage() -> void:
 	BlockKit.box(_root, Vector3(STAGE_WIDTH + 0.06, 0.14, 0.06), Vector3(STAGE_X, 0.45, STAGE_FRONT_Z + 0.02), BlockKit.flat(PixelTextures.YELLOW, 0.2))
 	BlockKit.box(_root, Vector3(1.6, 0.28, 0.35), Vector3(STAGE_X, 0.14, STAGE_FRONT_Z + 0.17), _concrete)
 	BlockKit.box(_root, Vector3(STAGE_WIDTH - 0.2, 2.5, 0.12), Vector3(STAGE_X, 1.8, BACK_WALL_Z + 0.25), _painted(Color("31508c")))
+	# The banner stands on the roof's front edge: from the fixed camera the roof hides the backdrop.
+	BlockKit.box(_root, Vector3(5.4, 1.4, 0.06), Vector3(STAGE_X, 3.7, STAGE_FRONT_Z + 0.34), _dark_wood)
 	var banner := BlockKit.picture(PlazaTextures.stage_banner(), Vector2.ONE, 0.35)
-	BlockKit.quad(_root, Vector2(5.6, 1.4), Vector3(STAGE_X, 2.05, BACK_WALL_Z + 0.33), banner)
+	BlockKit.quad(_root, Vector2(5.2, 1.3), Vector3(STAGE_X, 3.7, STAGE_FRONT_Z + 0.39), banner)
 	for side: float in [-1.0, 1.0]:
 		var edge := STAGE_X + side * (STAGE_WIDTH / 2.0 - 0.15)
 		for post_z: float in [BACK_WALL_Z + 0.3, STAGE_FRONT_Z - 0.15]:
@@ -76,7 +78,7 @@ func _stage() -> void:
 	BlockKit.box(_root, Vector3(0.12, 0.16, 0.12), Vector3(STAGE_X + 0.9, 1.72, STAGE_FRONT_Z - 0.45), _black)
 	var papers: Array[Color] = [PixelTextures.YELLOW, PixelTextures.PINK, PixelTextures.GREEN.lightened(0.3)]
 	for index: int in papers.size():
-		_parol(Vector3(STAGE_X - 2.8 + index * 2.8, 2.75, STAGE_FRONT_Z + 0.35), papers[index])
+		_parol(Vector3(STAGE_X - 2.8 + index * 2.8, 2.45, STAGE_FRONT_Z + 0.42), papers[index])
 	_light(Vector3(STAGE_X, 2.5, STAGE_FRONT_Z + 0.2), BULB_COLOR, 1.8, 6.0)
 	BlockKit.solid(_root, Vector3(STAGE_WIDTH, 3.0, depth + 0.4), Vector3(STAGE_X, 1.5, middle_z + 0.2))
 
