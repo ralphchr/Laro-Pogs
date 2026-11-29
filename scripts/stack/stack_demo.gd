@@ -31,16 +31,23 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"ui_accept") and not _busy:
 		_slam()
+	elif event is InputEventKey and event.pressed and not event.echo and not _busy:
+		match (event as InputEventKey).keycode:
+			KEY_M:
+				_slam(_miss_outcome(MatchEnums.Side.PLAYER))
+			KEY_O:
+				_slam(_miss_outcome(MatchEnums.Side.OPPONENT))
 
 
-func _slam() -> void:
+func _slam(outcome: SlamOutcome = null) -> void:
 	_busy = true
 	var view := $StackView as StackView
-	var outcome := _fake_outcome()
+	if outcome == null:
+		outcome = _fake_outcome()
 	view.play_outcome(outcome)
 	await view.outcome_finished
 	await get_tree().create_timer(LOOK_TIME).timeout
-	for pog: PogData in outcome.won:
+	for pog: PogData in outcome.won + outcome.handed_over:
 		_stack.erase(pog)
 	_show_stack()
 	_busy = false
@@ -64,4 +71,16 @@ func _fake_outcome() -> SlamOutcome:
 		outcome.landings.append(landing)
 		if landing != MatchEnums.Landing.FACE_DOWN:
 			outcome.won.append(pog)
+	return outcome
+
+
+## A miss under MISS_HANDS_STACK: nothing won, the whole stack handed to the other side.
+func _miss_outcome(slammer: MatchEnums.Side) -> SlamOutcome:
+	var outcome := SlamOutcome.new()
+	outcome.slammer_side = slammer
+	outcome.attempt = SlamAttempt.make(rng.randf(), rng.randf())
+	outcome.stack_before = _stack.duplicate()
+	outcome.landings.resize(_stack.size())
+	outcome.landings.fill(MatchEnums.Landing.FACE_DOWN)
+	outcome.handed_over = _stack.duplicate()
 	return outcome
