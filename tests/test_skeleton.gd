@@ -90,3 +90,17 @@ func test_area_data_defaults_to_an_open_golden_hour_area() -> void:
 	check_eq(area.lighting, AreaEnums.Lighting.GOLDEN_HOUR, "default lighting")
 	check_eq(area.gate_flag, &"", "no gate flag means always open")
 	check_eq(AreaEnums.Lighting.size(), 4, "morning, golden hour, rainy afternoon, fiesta night")
+
+
+func test_area_gates_need_every_flag() -> void:
+	var area := AreaData.new()
+	check_eq(area.required_flags(), [] as Array[StringName], "no flags: always open")
+	area.gate_flag = &"beat_rival_3"
+	area.also_requires = [&"beat_rival_4", &"beat_rival_5", &"beat_rival_3"]
+	check_eq(area.required_flags(), [&"beat_rival_3", &"beat_rival_4", &"beat_rival_5"] as Array[StringName], "all flags, once each")
+	GameState.new_game("Tester")
+	GameState.set_flag(&"beat_rival_3")
+	GameState.set_flag(&"beat_rival_4")
+	check(not SceneFlow.is_open(area), "closed while one rival is left")
+	GameState.set_flag(&"beat_rival_5")
+	check(SceneFlow.is_open(area), "open once all are beaten")
