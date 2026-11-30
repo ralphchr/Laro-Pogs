@@ -7,8 +7,8 @@ The GDD is the law; §11 is the cut list. Phase 3 (content) passed its check on 
 ## Waves
 | Wave | What | Briefs |
 |---|---|---|
-| **A: look, sound, menus** (now) | Pog face art drawn in code, as a PROVISIONAL stand-in for the GDD's AI-made and curated faces. Audio: the bus layout, placeholder sound effects made in code, and a music player for files the owner adds (GDD §8: real pog recordings and royalty-free music come from the owner). A pause menu with settings (volumes, fullscreen) and quit to title. | `phase4-pog-faces.md`, `phase4-audio.md`, `phase4-pause-menu.md` |
-| **B: feel and release** | Game feel on the slam (hit-stop, a small shake, particles), with no change to outcomes. A full-game balance pass and a scripted playthrough test from the title to the ending. A Windows export preset and an itch.io-ready build (the export templates are a download, so ask the owner first). | written when wave A is merged |
+| **A: look, sound, menus** (done, merged: PRs #42–#44) | Pog face art drawn in code, as a PROVISIONAL stand-in for the GDD's AI-made and curated faces. Audio: the bus layout, placeholder sound effects made in code, and a music player for files the owner adds (GDD §8: real pog recordings and royalty-free music come from the owner). A pause menu with settings (volumes, fullscreen) and quit to title. | `phase4-pog-faces.md`, `phase4-audio.md`, `phase4-pause-menu.md` |
+| **B: feel and release** (now) | Game feel on the slam (`phase4-slam-feel.md`). A whole-game playthrough test and a balance report, with no balance changes (`phase4-playthrough.md`). A Windows export and an itch.io-ready build: **waits for the owner's OK to download Godot's export templates** (about 1 GB). | `phase4-slam-feel.md`, `phase4-playthrough.md`; export brief after the OK |
 
 ## What the owner supplies (not blocking)
 - Real pog face art (GDD §7). The code faces read `PogData.face_texture`, so real art drops in.
