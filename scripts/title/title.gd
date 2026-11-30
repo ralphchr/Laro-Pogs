@@ -5,6 +5,8 @@ extends Control
 
 ## Longest name the player can have.
 const NAME_MAX := 12
+## Filled in for a controller player, who has no way to type one.
+const PAD_NAME := "Jojo"
 
 const _SETTINGS_MENU := preload("res://scenes/menus/settings_menu.tscn")
 const _HOW_TO_PLAY := preload("res://scenes/menus/how_to_play.tscn")
@@ -26,6 +28,8 @@ const _BOB_LAG := 0.9
 
 var _pog_textures: Array[ImageTexture] = []
 var _time := 0.0
+## Whether the last button pressed was on a controller.
+var _on_pad := false
 
 @onready var _sky: TextureRect = %Sky
 @onready var _logo: TextureRect = %Logo
@@ -73,6 +77,12 @@ func _process(delta: float) -> void:
 	_pogs.queue_redraw()
 
 
+func _input(event: InputEvent) -> void:
+	if event.is_pressed() and (event is InputEventKey or event is InputEventMouseButton
+			or event is InputEventJoypadButton):
+		_on_pad = event is InputEventJoypadButton
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if _confirm.visible and event.is_action_pressed(&"ui_cancel"):
 		get_viewport().set_input_as_handled()
@@ -81,8 +91,13 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_new_game_pressed() -> void:
 	if clean_name(_name.text).is_empty():
-		_message.text = "Type your name first"
-		_name.grab_focus()
+		if _on_pad:
+			_name.text = PAD_NAME
+			_message.text = "You'll play as %s. Press New game again." % PAD_NAME
+			_new_game.grab_focus()
+		else:
+			_message.text = "Type your name first"
+			_name.grab_focus()
 		return
 	if not GameState.has_save():
 		_start_new_game()
