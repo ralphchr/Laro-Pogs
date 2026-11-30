@@ -1,7 +1,6 @@
 extends Node
 ## Autoload "Audio". Owner: feat/audio. Sound effects and music (GDD §8).
 ## Game code only calls play_sfx / play_music with the ids below; files and synthesis live here.
-## STUB on main: signatures are the contract; bodies are filled in by feat/audio.
 
 ## Sound effect ids.
 const SFX_SLAM := &"slam"
@@ -21,15 +20,49 @@ const MUSIC_FIESTA := &"fiesta"
 const BUS_MUSIC := &"Music"
 const BUS_SFX := &"SFX"
 
+## Where the owner's files go (audio/README.md): a sound with a file there replaces its placeholder.
+const _SFX_PATH := "res://audio/sfx/%s.%s"
+const _SFX_EXTENSIONS: Array[String] = ["ogg", "wav"]
+## How many sound effects can ring at once.
+const _SFX_VOICES := 6
+## Each play is pitched up or down by at most this fraction, so repeats don't sound robotic.
+const _PITCH_SPREAD := 0.06
+
+var _rng := RandomNumberGenerator.new()
+var _streams: Dictionary[StringName, AudioStream] = {}
+var _voices: Array[AudioStreamPlayer] = []
+var _next_voice := 0
+
+
+func _ready() -> void:
+	# Sounds carry on under a paused game.
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	for i: int in _SFX_VOICES:
+		_voices.append(_new_player(BUS_SFX))
+
 
 ## Plays one sound effect by id. Unknown ids do nothing.
 func play_sfx(id: StringName) -> void:
-	pass
+	var stream := sfx_stream(id)
+	if stream == null or not is_inside_tree():
+		return
+	var voice := _voices[_next_voice]
+	_next_voice = (_next_voice + 1) % _voices.size()
+	voice.stream = stream
+	voice.pitch_scale = _rng.randf_range(1.0 - _PITCH_SPREAD, 1.0 + _PITCH_SPREAD)
+	voice.play()
 
 
 ## Crossfades to a music track by id; the same track again keeps playing. &"" stops the music.
 func play_music(track: StringName) -> void:
 	pass
+
+
+## The sound an id plays: the owner's file if there is one, else the placeholder. Null if unknown.
+func sfx_stream(id: StringName) -> AudioStream:
+	if not _streams.has(id):
+		_streams[id] = _load_sfx(id)
+	return _streams[id]
 
 
 ## Sets a bus's volume from 0.0 (silent) to 1.0 (full).
@@ -40,3 +73,18 @@ func set_bus_volume(bus: StringName, linear: float) -> void:
 ## A bus's volume from 0.0 to 1.0.
 func bus_volume(bus: StringName) -> float:
 	return 1.0
+
+
+func _load_sfx(id: StringName) -> AudioStream:
+	for extension: String in _SFX_EXTENSIONS:
+		var path := _SFX_PATH % [id, extension]
+		if ResourceLoader.exists(path):
+			return load(path) as AudioStream
+	return SfxSynth.make(id)
+
+
+func _new_player(bus: StringName) -> AudioStreamPlayer:
+	var player := AudioStreamPlayer.new()
+	player.bus = bus
+	add_child(player)
+	return player
