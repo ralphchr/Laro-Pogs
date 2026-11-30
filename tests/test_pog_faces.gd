@@ -43,6 +43,25 @@ func test_rim_shows_rarity_inside_an_ink_outline() -> void:
 		check(image.get_pixel(16, 2).is_equal_approx(_rounded(PogFaces.RIM_COLORS[rarity])), "rarity %d rim" % rarity)
 
 
+func test_stack_pogs_carry_their_face() -> void:
+	var view := (load("res://scenes/stack/stack_view.tscn") as PackedScene).instantiate() as StackView
+	var stack: Array[PogData] = [PogCatalogue.make(&"jeepney"), PogCatalogue.make(&"parol")]
+	view.show_stack(stack)
+	var pogs := view.get_node("Pogs").get_children()
+	for i: int in stack.size():
+		var material := (pogs[i] as MeshInstance3D).material_override as ShaderMaterial
+		check(material.get_shader_parameter("face_texture") == PogFaces.texture_for(stack[i]), "pog %d shows its face" % i)
+	view.free()
+
+
+func test_pog_chip_shows_the_face() -> void:
+	var pog := PogCatalogue.make(&"parol")
+	var chip := MenuScreen.pog_chip(pog)
+	var face := chip.get_child(0) as TextureRect
+	check(face != null and face.texture == PogFaces.texture_for(pog), "the chip leads with the face")
+	chip.free()
+
+
 ## Every catalogue design, then the tournament prize.
 func _designs() -> Array[PogData]:
 	var designs: Array[PogData] = []
