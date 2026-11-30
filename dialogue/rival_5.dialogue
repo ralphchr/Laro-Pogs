@@ -20,7 +20,7 @@ else
 if GameState.has_flag("won_fiesta_tournament")
 	Nonoy: I'll take two to four pairs. Playing?
 else
-	Nonoy: I'll take four to eight pogs. This one ends fast, so let's make it count. Playing?
+	Nonoy: I'll take five to eight pogs. This one ends fast, so let's make it count. Playing?
 - Sure, let's play!
 	Nonoy: Nice. We'll play on the plank, it's the only dry spot here.
 	do SceneFlow.request_match("rival_5")

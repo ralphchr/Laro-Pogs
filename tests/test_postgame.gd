@@ -54,7 +54,7 @@ func test_the_rematch_card_names_the_harder_rule() -> void:
 	var npc := SceneFlow.npc_data(&"rival_1")
 	var text := Ctl.pre_match_text(Ctl.effective_rules(npc, true), 20)
 	check(text.contains("two slams per turn, but a miss hands over the stack"), "the harder rule is on the card: %s" % text)
-	check(text.contains("4–7 pogs per side"), "the post-game stake range is on the card")
+	check(text.contains("5–7 pogs per side"), "the post-game stake range is on the card")
 
 
 ## A seeded post-game match against each rival: it ends, every pog is won by someone, and winning

@@ -26,5 +26,5 @@ is_rival = true
 house_rule = 6
 surface_name = "Tiles"
 surface_bonus = 0.02
-postgame_house_rule = 5
+postgame_house_rule = 6
 postgame_opponent = ExtResource("5_postgame")

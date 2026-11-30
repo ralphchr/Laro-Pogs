@@ -132,7 +132,7 @@ func test_rival_5_data_and_dialogue() -> void:
 	check_eq(data.house_rule, MatchEnums.HouseRule.TWO_SLAMS_MISS_HANDS, "house rule")
 	check_eq(data.surface_name, "Wet dirt", "surface")
 	check(data.surface_bonus != 0.0 and absf(data.surface_bonus) <= 0.05, "a small surface bonus")
-	check_eq(data.opponent.min_stake, 4, "min stake")
+	check_eq(data.opponent.min_stake, 5, "min stake")
 	check_eq(data.opponent.max_stake, 8, "max stake")
 	check(data.opponent.accuracy_mean > rival_3.opponent.accuracy_mean, "a little stronger than rival 3")
 	check(data.opponent.accuracy_mean < 0.8, "but not a wall")
