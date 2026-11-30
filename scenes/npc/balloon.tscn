@@ -83,39 +83,56 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_warm")
 
-[node name="Bottom" type="Control" parent="Balloon"]
+[node name="Stack" type="VBoxContainer" parent="Balloon"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 96.0
-offset_top = -214.0
+offset_top = -20.0
 offset_right = -96.0
 offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0
 mouse_filter = 2
+theme_override_constants/separation = 12
+alignment = 2
 
-[node name="Panel" type="PanelContainer" parent="Balloon/Bottom"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 0
+[node name="ResponsesMenu" type="VBoxContainer" parent="Balloon/Stack" node_paths=PackedStringArray("response_template")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/separation = 10
+alignment = 2
+script = ExtResource("3_menu")
+response_template = NodePath("ResponseTemplate")
+
+[node name="ResponseTemplate" type="Button" parent="Balloon/Stack/ResponsesMenu"]
+layout_mode = 2
+text = "Answer"
+
+[node name="Panel" type="PanelContainer" parent="Balloon/Stack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 194)
+layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 1
 
-[node name="Padding" type="MarginContainer" parent="Balloon/Bottom/Panel"]
+[node name="Padding" type="MarginContainer" parent="Balloon/Stack/Panel"]
+unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 1
 
-[node name="Lines" type="VBoxContainer" parent="Balloon/Bottom/Panel/Padding"]
+[node name="Lines" type="VBoxContainer" parent="Balloon/Stack/Panel/Padding"]
+unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 1
 theme_override_constants/separation = 8
 
-[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/Bottom/Panel/Padding/Lines"]
+[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/Stack/Panel/Padding/Lines"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 1
@@ -125,42 +142,20 @@ text = "Name"
 fit_content = true
 scroll_active = false
 
-[node name="DialogueLabel" parent="Balloon/Bottom/Panel/Padding/Lines" instance=ExtResource("2_label")]
+[node name="DialogueLabel" parent="Balloon/Stack/Panel/Padding/Lines" instance=ExtResource("2_label")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 text = "Dialogue..."
 
-[node name="ProgressSlot" type="Control" parent="Balloon/Bottom/Panel/Padding/Lines"]
+[node name="ProgressSlot" type="Control" parent="Balloon/Stack/Panel/Padding/Lines"]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(24, 12)
 layout_mode = 2
 size_flags_horizontal = 8
 mouse_filter = 2
 
-[node name="Progress" type="Polygon2D" parent="Balloon/Bottom/Panel/Padding/Lines/ProgressSlot"]
+[node name="Progress" type="Polygon2D" parent="Balloon/Stack/Panel/Padding/Lines/ProgressSlot"]
 unique_name_in_owner = true
 color = Color(0.784, 0.392, 0.235, 1)
 polygon = PackedVector2Array(0, 0, 24, 0, 12, 12)
-
-[node name="ResponsesMenu" type="VBoxContainer" parent="Balloon" node_paths=PackedStringArray("response_template")]
-unique_name_in_owner = true
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -456.0
-offset_top = -300.0
-offset_right = -96.0
-offset_bottom = -226.0
-grow_horizontal = 0
-grow_vertical = 0
-theme_override_constants/separation = 10
-alignment = 2
-script = ExtResource("3_menu")
-response_template = NodePath("ResponseTemplate")
-
-[node name="ResponseTemplate" type="Button" parent="Balloon/ResponsesMenu"]
-layout_mode = 2
-text = "Answer"
