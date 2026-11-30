@@ -37,6 +37,7 @@ Tests extend `TestCase` and use `check()` / `check_eq()`. New logic needs tests 
 **Phase 4, wave B owners (these override the rows above for the files named; each brief lists its exact files):**
 | Branch | Owns | Brief |
 |---|---|---|
+| `feat/english-dialogue-a`, `feat/english-dialogue-b`, `feat/english-ui` | see the table in the brief | `docs/tasks/phase4-english.md` |
 | `feat/slam-feel` | `scripts/stack/`, `scenes/stack/`, `tests/test_stack*.gd` | `docs/tasks/phase4-slam-feel.md` |
 | `feat/playthrough` | `tests/test_playthrough*.gd`, `docs/BALANCE.md` (no game code or data) | `docs/tasks/phase4-playthrough.md` |
 | `feat/export-setup` | `export_presets.cfg`, `tools/`, `docs/ITCH.md`, the `build/` line in `.gitignore`, README's Build section. **Never export the game until the owner says so.** | `docs/tasks/phase4-export.md` |
@@ -79,7 +80,7 @@ Tests extend `TestCase` and use `check()` / `check_eq()`. New logic needs tests 
 - **Input actions:** `move_left/right/up/down`, `interact`, `open_bag`, `zoom_in/out`, plus the built-in `ui_*` (with controller A on `ui_accept`). Never hard-code keys.
 - **World scale:** 16 px = 1 m. A `Sprite3D` showing pixel art uses `pixel_size = 1.0 / 16.0` and nearest filtering.
 - **Physics layers:** 1 `world`, 2 `interactable`. Anything the player can use is an `Interactable` (layer 2).
-- **Words on screen:** English UI. NPCs speak natural Taglish where a real kid or tita would (GDD §2). No caricature.
+- **Words on screen: English** (owner's decision, 2026-11-30, overriding GDD §2's Taglish). Keep a Tagalog word only if it has no real English equivalent or is a name; the allowed list is in `docs/tasks/phase4-english.md`. Characters keep their voice. No caricature.
 - **All match enums live in `MatchEnums`** (`Side`, `Hand`, `Landing`, `HouseRule`). Godot 4.6 mis-types an enum used inside the class that declares it, so never declare match enums elsewhere.
 - **Stack order: index 0 = top**, everywhere.
 - **No magic numbers in match code.** Every tunable lives in `MatchTuning`.
