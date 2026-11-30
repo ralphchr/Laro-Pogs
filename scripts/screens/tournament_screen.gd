@@ -87,7 +87,7 @@ func _refresh() -> void:
 ## One column per round and one for the champion; the two of a match sit together.
 func _build_board(shown: Tournament) -> void:
 	clear(_rounds)
-	var headings: Array[String] = Bracket._ROUND_NAMES.duplicate()
+	var headings: Array[String] = Bracket.ROUND_NAMES.duplicate()
 	headings.append("Champion")
 	for round_index: int in headings.size():
 		var column := VBoxContainer.new()

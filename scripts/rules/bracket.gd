@@ -6,7 +6,8 @@ extends RefCounted
 ## The player's slot id.
 const PLAYER_ID := &"player"
 const FIELD_SIZE := 8
-const _ROUND_NAMES: Array[String] = ["Quarterfinals", "Semifinals", "Finals"]
+## Round names, first round to final.
+const ROUND_NAMES: Array[String] = ["Quarterfinals", "Semifinals", "Finals"]
 ## Strength used for an id the bracket has no strength for (never happens with a valid save).
 const _DEFAULT_STRENGTH := 0.5
 
@@ -54,7 +55,7 @@ static func win_chance(strength_a: float, strength_b: float) -> float:
 
 
 func round_count() -> int:
-	return _ROUND_NAMES.size()
+	return ROUND_NAMES.size()
 
 
 ## Rounds the player has won so far.
@@ -64,7 +65,7 @@ func rounds_won() -> int:
 
 ## "Quarterfinals", "Semifinals" or "Finals": the round the player is in, or went out in.
 func round_name() -> String:
-	return _ROUND_NAMES[mini(_round, _ROUND_NAMES.size() - 1)]
+	return ROUND_NAMES[mini(_round, ROUND_NAMES.size() - 1)]
 
 
 ## The player's next opponent, or &"" when the run is over.
@@ -145,8 +146,8 @@ static func is_valid_dict(data: Variant) -> bool:
 	var alive: bool = data["player_alive"]
 	var round_index := int(data["round"])
 	# In: round r is under way and rounds 0..r exist. Out in round r: round r + 1 holds that round's winners.
-	if (round_index != data["round"] or round_index < 0 or round_index > _ROUND_NAMES.size()
-			or (not alive and round_index >= _ROUND_NAMES.size())
+	if (round_index != data["round"] or round_index < 0 or round_index > ROUND_NAMES.size()
+			or (not alive and round_index >= ROUND_NAMES.size())
 			or rounds.size() != round_index + (1 if alive else 2)):
 		return false
 	for r: int in rounds.size():
@@ -157,7 +158,7 @@ static func is_valid_dict(data: Variant) -> bool:
 			return false
 	if not (rounds[0].has(String(PLAYER_ID)) and data["strength"].values().all(_is_number)):
 		return false
-	return not alive or round_index >= _ROUND_NAMES.size() or rounds[round_index].has(String(PLAYER_ID))
+	return not alive or round_index >= ROUND_NAMES.size() or rounds[round_index].has(String(PLAYER_ID))
 
 
 static func _is_number(value: Variant) -> bool:
