@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/overworld/court.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/overworld/street_camera.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/overworld/area_exit.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/overworld/junk_pickup.tscn" id="4"]
 
 [sub_resource type="Environment" id="court_light"]
 background_mode = 1
@@ -87,3 +88,20 @@ prompt = "To the alley"
 area_id = &"alley"
 entry = &"court"
 sign_text = "ALLEY"
+
+[node name="Junk" type="Node3D" parent="."]
+
+[node name="BoteBench" parent="Junk" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 0, -3.7)
+kind = &"bote"
+pickup_id = &"court_bote_1"
+
+[node name="TansanWall" parent="Junk" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -4.2)
+kind = &"tansan"
+pickup_id = &"court_tansan_1"
+
+[node name="DyaryoEdge" parent="Junk" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0, 3.3)
+kind = &"dyaryo"
+pickup_id = &"court_dyaryo_1"
