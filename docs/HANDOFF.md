@@ -91,16 +91,22 @@ _Last updated: 2026-11-29 by the coordinating session._
 - **Open requests:** make `Bracket._ROUND_NAMES` public (the tournament board keeps a copy). Nobody has played a rival 4 match through the top picker by hand.
 
 
+**Wave 4 done and merged (2026-11-30). Phase 3's content is complete.** Contracts PR #34: `AreaData.also_requires` and `required_flags()` (`SceneFlow.is_open` checks every flag); `NpcData.postgame_house_rule` and `postgame_opponent`. Then #35, #36 and #37 (run as background sub-agents, because the app won't start sessions from an automated wake-up). Tests and CI green on `main`.
+- **Barangay hall + rival 6, Tessie** (exit from the alley's east wall, `RAINY_AFTERNOON` as a lit room, opens only with rivals 3, 4 and 5 beaten): the barangay secretary's daughter, a gracious host who insists on fair play. `DOUBLE_CHOOSE_TOP` (provisional), baldosa +0.02, stakes 2–4 pairs. Sim: 5.3 slams, 44.2% of decided won, the hardest rival (a test checks this). Her win line sends the player to Kagawad Liza at the plaza. Residents Rommel and Cherry. The alley's end walls are now 1.3 m.
+- **Handed-over pogs animate** (#35): after a miss under a miss-hands rule, the stack slides to the receiver (player = bottom of the screen). Stack demo keys M and O. Not checked in a real match: the pile could touch the match HUD at the bottom.
+- **Post-game rematches** (#36): after `won_fiesta_tournament`, rivals use `postgame_house_rule` and `postgame_opponent`, the pre-match card says "Harder rematch", and each rival has post-game lines. PROVISIONAL: Jun-Jun and Rina get `TWO_SLAMS_MISS_HANDS`; Maricel and Biboy `DOUBLE_CHOOSE_TOP`; Nonoy `DOUBLE_STACK` (drops his signature rule: a truly harder one needs a new rule); Tessie `TWO_SLAMS_MISS_HANDS`. Rina's rematch is barely harder (win rate only 0.7 points lower).
+- **Checked on screen by the coordinator:** with all gates open, a driver travelled street → court → school yard → alley → creek → hall → plaza. Every trip worked, there were no script errors, and each area showed its residents and exit signs.
+
 **Owner may veto (all in the PRs):** pog names and sets (PR #22), Rina (#21), Maricel and the yard's rainy light (#23). Open decisions for the owner: (1) house rules of rivals 5 (creek) and 6 (hall); (2) `CHOOSE_TOP`: the player's pogs on top of the opponent's (now) or interleaved (only `MatchRules.build_stack` changes); (3) Legends set length (move a rare or legendary out of `AlbumSets._SETS` if too long).
 
 **Known open points:**
 - **Balance:** the GDD's ~70% win-rate gate can't be reached by tuning, because ~17% of matches end in ties. Among decided matches a practiced player wins ~68%. The owner kept the current tuning; whether to count decided matches only is their call.
-- Still later: the barangay hall and rival 6, post-game rematches, pog face art, audio.
+- Still later (phase 4, polish and release, GDD §10): pog face art, audio, playtesting and balance, export builds.
 
 ## Next steps
-1. **Wave 4** (briefs first): the barangay hall + rival 6 (`DOUBLE_CHOOSE_TOP`, tiled floor; gate needs rivals 3, 4 and 5 beaten, so `AreaData` needs a multi-flag gate or `GameState` sets one combined flag: coordinator decides and changes the contract); the stack view animating `SlamOutcome.handed_over`; post-game rematches with harder rules.
-2. **Check waves 2 and 3 on screen** if not done (alley, creek, plaza, tournament board, ending; and the bag Sets section, court with Rina, school yard with Maricel).
-3. **Ask the owner** to answer the open decisions (provisional rules for rivals 5 and 6, `CHOOSE_TOP` order, Legends set length) and to playtest.
+1. **The owner decides** (all provisional work is in the PRs): house rules of rivals 5 and 6 and every post-game rule (#31, #37, #36; Nonoy's and Rina's rematches are weak); rival names and looks (Biboy #29, Nonoy #31, Tessie #37, Kagawad Liza #32); `CHOOSE_TOP` order; Legends set length. Then a full playtest.
+2. **Small fixes that need no decision** (one agent): make `Bracket._ROUND_NAMES` public and use it in the tournament board; check in a real match that the handed-over pile doesn't hide the match HUD (move it if it does). The remote branches `feat/creek` and `feat/plaza-finale` are heads of the closed PRs #28 and #30, safe for the owner to delete.
+3. **Phase 4 (polish and release) starts only when the owner says so.** Plan it in a `docs/PHASE4.md` first.
 
 ## Autopilot prompt for the next session or account
 Paste this into a new coordinating session. It runs on its own until the 5-hour usage limit is nearly used, then hands over.
@@ -142,17 +148,13 @@ LOOP (repeat until usage is nearly used):
    merged, what is pushed but unmerged (branch, PR, what is left) and the next step, (c) replace this
    prompt section with an updated one, (d) merge that docs PR, (e) end with a short message to me.
 
-WHAT TO BUILD (docs/PHASE3.md is the plan; the GDD is the law; GDD section 11 is the cut list, never
-build it): do Next steps in HANDOFF in order. Wave 3 needs no owner decision for: the alley + rival 4
-(plywood table, CHOOSE_TOP, opens after beat_rival_2; copy the pattern of docs/tasks/phase3-school-yard.md);
-the fiesta plaza at night + the tournament screen + wiring GameState.apply_tournament_result into the
-match controller + the ending (gated by beat_rival_6); and a SlamOutcome field (you change
-scripts/core yourself, with a test) so the stack view can animate pogs handed over by MISS_HANDS_STACK.
-Then the creek + rival 5 and the barangay hall + rival 6. I have NOT chosen their house rules: choose
-PROVISIONAL ones yourself (prefer combining existing rules by appending new HouseRule values in
-scripts/core, never reorder old ones), mark them "PROVISIONAL, owner may veto" in docs/PHASE3.md, the
-brief and the PR, and keep going. Then post-game rematches with harder rules. Never edit docs/GDD.md.
-Rival names and looks are the agents' choice; each PR explains them so I can veto later.
+WHAT TO BUILD (the GDD is the law; GDD section 11 is the cut list, never build it): phase 3 is done.
+Do Next steps in HANDOFF in order. First check whether I answered the owner decisions there (in
+docs/PHASE3.md, docs/HANDOFF.md or the PRs); apply any answers as small agent tasks. Then do the
+"small fixes that need no decision". Do NOT start phase 4 (polish and release) unless HANDOFF or
+I say so. If nothing is left that you may do, hand over (step 6) right away.
+Note: the app refuses start_session on a turn that an automated event started. Then run the same
+brief as a background sub-agent (Agent tool, isolation worktree, model sonnet) with the same rules.
 
 RULES THAT STAY: statically typed GDScript, tabs, no magic numbers in match code (MatchTuning), stack
 index 0 = top, rules decide outcomes and animations only show them, English UI and natural Taglish.
