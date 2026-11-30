@@ -1,26 +1,26 @@
 ~ start
 if GameState.has_flag("won_fiesta_tournament")
-	Kagawad Liza: Ayan na ang kampeon ng piyesta! {{GameState.player_name}}, hanggang ngayon pinag-uusapan 'yung finals mo.
-	Kagawad Liza: Nasa'yo na ang premyo, anak. Isang taon mo 'yang ipagmalaki.
-	Kagawad Liza: Gusto mo bang silipin ulit ang listahan?
-	- Opo, patingin.
+	Kagawad Liza: Here comes the fiesta champion! {{GameState.player_name}}, people are still talking about your finals.
+	Kagawad Liza: The prize is yours now, dear. Be proud of it all year.
+	Kagawad Liza: Want another peek at the list?
+	- Yes, please.
 		do SceneFlow.open_screen("tournament")
 		=> END
-	- Mamaya na po.
-		Kagawad Liza: Sige. Kumain ka muna ng bibingka kay Aling Puring.
+	- Maybe later.
+		Kagawad Liza: Sure. Go have some of Aling Puring's bibingka first.
 		=> END
 elif GameState.tournament != null
-	Kagawad Liza: {{GameState.player_name}}, nakalista ka na. May laban ka pa sa mesa.
-	Kagawad Liza: Inom ka muna ng tubig, tapos sabihan mo ako pag handa ka na.
+	Kagawad Liza: {{GameState.player_name}}, you're on the list. You still have a match waiting at the table.
+	Kagawad Liza: Have some water first, then tell me when you're ready.
 else
-	Kagawad Liza: Maligayang piyesta! Ako si Kagawad Liza, ako ang bahala sa mga palaro ngayong gabi.
-	Kagawad Liza: Ang pogs tournament: walong manlalaro, isang talo ay tanggal, tatlong laban hanggang kampeon.
-	Kagawad Liza: Ang entry fee, pogs na kasing-halaga ng {{Tournament.ENTRY_FEE}} commons, galing sa bag mo.
-	Kagawad Liza: Pero ang itataya mo sa bawat laban, babalik sa'yo. Walang mawawala sa mesa, manalo o matalo.
-- Tingnan ang bracket.
-	Kagawad Liza: O, heto ang listahan.
+	Kagawad Liza: Happy fiesta! I'm Kagawad Liza, I'm running tonight's palaro.
+	Kagawad Liza: The pogs tournament: eight players, one loss and you're out, three matches to be champion.
+	Kagawad Liza: The entry fee is pogs worth {{Tournament.ENTRY_FEE}} commons, taken from your bag.
+	Kagawad Liza: But whatever you stake in each match comes back to you. Nothing on the table is lost, win or lose.
+- See the bracket.
+	Kagawad Liza: Sure, here's the list.
 	do SceneFlow.open_screen("tournament")
 	=> END
-- Mamaya na po.
-	Kagawad Liza: Sige, nandito lang ako sa tabi ng mesa.
+- Maybe later.
+	Kagawad Liza: Sure, I'll be right here by the table.
 	=> END

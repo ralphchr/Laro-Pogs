@@ -1,8 +1,8 @@
 ~ start
 if GameState.has_flag("won_fiesta_tournament")
-	Pipoy: Ate, Kuya, basta ikaw! Pahawak naman ng pamato ng kampeon, saglit lang!
+	Pipoy: Ate, Kuya, whichever, it's you! Let me hold the champion's pamato, just for a second!
 else
-	Pipoy: Nakita mo 'yung tropeo sa mesa? Kumikinang!
-	Pipoy: Ako, taga-cheer lang ngayon. Wala pa akong pangbayad ng entry.
-Pipoy: Tingnan mo 'yung mga banderitas, oh. Tumulong ako magdikit niyan!
+	Pipoy: Did you see the trophy on the table? It's so shiny!
+	Pipoy: I'm just cheering for now. I don't have the entry fee yet.
+Pipoy: Look at the banderitas! I helped stick those up!
 => END
