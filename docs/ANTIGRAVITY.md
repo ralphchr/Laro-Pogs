@@ -23,6 +23,7 @@ Status section of docs/HANDOFF.md through a PR you merge.
   - phase 3 content: 7 areas, 6 rivals, the fiesta tournament, the ending, post-game rematches, 73 pog designs in 7 album sets
   - phase 4 polish: code-drawn pog faces, placeholder sounds with a music player, pause and settings menus, slam feel, **all text in English**, the owner's INKORIA font, a whole-game playthrough test with a balance report, and export setup
   - phase 4 sign-off & fixes (PRs #60–#62): dialogue balloon grows upward / scrolls cleanly with responses stacked above; tournament board, tournament match flow, ending stills, bag Sets section, court (Rina), and school yard (Maricel) all verified on screen at 1920×1080 and 1280×720 with INKORIA 1.3×; stale remote branches `feat/creek` and `feat/plaza-finale` deleted
+- **Balance tuning is applied** (fiesta fee 10 and a mixed field, higher small stakes, harder rematches; see `docs/BALANCE.md`). Antigravity also added outdoor junk, the HUD backdrop, picker polish and Tagalog exit signs (#64–#68).
 - **Nothing has been exported** and no itch.io page exists. The owner said not to export yet.
 - **Nobody has hand-played the full game or listened to the placeholder audio yet.** Only scripted visual runs and simulated playthroughs.
 
