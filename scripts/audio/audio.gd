@@ -67,12 +67,24 @@ func sfx_stream(id: StringName) -> AudioStream:
 
 ## Sets a bus's volume from 0.0 (silent) to 1.0 (full).
 func set_bus_volume(bus: StringName, linear: float) -> void:
-	pass
+	var index := AudioServer.get_bus_index(bus)
+	if index < 0:
+		return
+	var level := clampf(linear, 0.0, 1.0)
+	# Silence is a mute, because 0 in decibels is minus infinity.
+	AudioServer.set_bus_mute(index, level == 0.0)
+	if level > 0.0:
+		AudioServer.set_bus_volume_db(index, linear_to_db(level))
 
 
 ## A bus's volume from 0.0 to 1.0.
 func bus_volume(bus: StringName) -> float:
-	return 1.0
+	var index := AudioServer.get_bus_index(bus)
+	if index < 0:
+		return 1.0
+	if AudioServer.is_bus_mute(index):
+		return 0.0
+	return db_to_linear(AudioServer.get_bus_volume_db(index))
 
 
 func _load_sfx(id: StringName) -> AudioStream:
