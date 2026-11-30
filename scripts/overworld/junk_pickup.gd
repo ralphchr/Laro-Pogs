@@ -34,6 +34,7 @@ func interact() -> void:
 		return
 	_state().add_junk(kind)
 	_state().set_flag(flag())
+	Audio.play_sfx(Audio.SFX_PICKUP)
 	super()
 	queue_free()
 
