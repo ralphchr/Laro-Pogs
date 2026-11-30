@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_slammer"]
 script = ExtResource("2_slammer")
 id = &"biboy_pamato"
-display_name = "Pamato ni Biboy"
+display_name = "Biboy's pamato"
 bigat = 0.5
 gilid = 0.5
 
@@ -19,5 +19,5 @@ accuracy_spread = 0.09
 min_stake = 3
 max_stake = 5
 slammer = SubResource("Resource_slammer")
-refusal_too_small = "Konti naman. Tatlong pares man lang, dobleng tore na 'to."
-refusal_too_big = "Hindi kakayanin ng mesa ko 'yan. Limang pares lang ang pinakamarami."
+refusal_too_small = "That's a bit few. Three pairs at least, this is a double stack now."
+refusal_too_big = "My table can't take that. Five pairs at most."

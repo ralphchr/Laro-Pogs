@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_slammer"]
 script = ExtResource("2_slammer")
 id = &"maricel_pamato"
-display_name = "Pamato ni Maricel"
+display_name = "Maricel's pamato"
 bigat = 0.5
 gilid = 0.5
 
@@ -19,5 +19,5 @@ accuracy_spread = 0.09
 min_stake = 2
 max_stake = 4
 slammer = SubResource("Resource_slammer")
-refusal_too_small = "Kulang 'yan. Dalawang pares man lang, para may saysay ang bilang."
-refusal_too_big = "Sobra 'yan sa kaya kong bilangin. Apat na pares lang, hanggang walong pogs."
+refusal_too_small = "Not enough. Two pairs at least, so the count means something."
+refusal_too_big = "That's more than I can count. Four pairs at most, up to eight pogs."
