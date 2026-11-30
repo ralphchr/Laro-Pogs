@@ -6,6 +6,7 @@ extends Control
 ## Longest name the player can have.
 const NAME_MAX := 12
 
+const _SETTINGS_MENU := preload("res://scenes/menus/settings_menu.tscn")
 const _LOGO := "LARO, POGS!"
 ## Screen pixels per art pixel.
 const _LOGO_SCALE := 14
@@ -43,6 +44,8 @@ static func clean_name(text: String) -> String:
 
 
 func _ready() -> void:
+	Settings.load_and_apply()
+	_add_settings_button()
 	_sky.texture = _sky_art()
 	_logo.texture = _logo_art()
 	_logo.custom_minimum_size = _logo.texture.get_size() * _LOGO_SCALE
@@ -100,6 +103,16 @@ func _start_new_game() -> void:
 func _on_continue_pressed() -> void:
 	if not SceneFlow.continue_game():
 		_message.text = "Couldn't read the save. Start a new game."
+
+
+## Under New game.
+func _add_settings_button() -> void:
+	var button := Button.new()
+	button.name = &"Settings"
+	button.text = "Settings"
+	button.pressed.connect(func() -> void:
+		SettingsMenu.open_over(self, _SETTINGS_MENU.instantiate() as MenuScreen, _menu, button))
+	_new_game.add_sibling(button)
 
 
 func _draw_pogs() -> void:
