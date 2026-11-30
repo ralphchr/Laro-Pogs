@@ -55,6 +55,7 @@ func _ready() -> void:
 	_continue.pressed.connect(_on_continue_pressed)
 	_yes.pressed.connect(_start_new_game)
 	_no.pressed.connect(_close_confirm)
+	Audio.play_music(Audio.MUSIC_TITLE)
 	_continue.visible = GameState.has_save()
 	if _continue.visible:
 		_continue.grab_focus()
@@ -88,6 +89,7 @@ func _on_new_game_pressed() -> void:
 
 
 func _close_confirm() -> void:
+	Audio.play_sfx(Audio.SFX_UI_BACK)
 	_confirm.hide()
 	_menu.show()
 	_new_game.grab_focus()
