@@ -15,7 +15,17 @@ A new player currently learns nothing about the controls or the slam.
 4. Tests: the screens instantiate; the how-to-play text lists every action in the input map that the game uses; each hint flag shows once and then never (pure function over a flag set); the credits omit INKORIA without the font.
 5. Visual check: the title with its new buttons, the three screens, and each hint, with the larger INKORIA text.
 
-## Task B: whole-game QA with real inputs (`feat/qa-playthrough`)
+## Task B: whole-game QA with real inputs, split in two (2026-12-01)
+Tasks A and C are merged. Task B runs as **two parallel branches by two tools**, with disjoint files so they can't collide. The method below (real input events, `--write-movie` frames, a temporary driver never committed) applies to both. A bug in the other half's files goes in your report, not fixed.
+
+| Half | Tool | Branch | Plays | Report | May fix |
+|---|---|---|---|---|---|
+| **B1 core path** | Claude Code | `fix/qa-core` | steps 1, 2 and 4 below (keyboard and controller runs on the street and Jun-Jun's match; save and load), plus the first-time hint strip against the slam power meter in a real match | `docs/QA.md` | `scripts/match/`, `scenes/match/`, `scripts/ui/`, `scenes/ui/`, `scripts/stack/`, `scripts/menus/`, `scenes/menus/`, `scripts/title/`, `scenes/title/`, `scripts/state/`, `scripts/flow/`, `scenes/flow/`, `tests/test_qa_core*.gd` |
+| **B2 areas and finale** | Antigravity | `fix/qa-areas` | step 3 below (every area and its NPCs, one match per house rule including the combined ones, the fiesta tournament start to finish, the ending), plus the plaza's and school yard's ambient groups on screen | `docs/QA-areas.md` | `scripts/overworld/`, `scripts/art/`, `scenes/areas/`, `scenes/overworld/`, `data/`, `dialogue/`, `scripts/npc/`, `scenes/npc/`, `scripts/screens/`, `scenes/screens/`, `scripts/ending/`, `scenes/ending/`, `tests/test_qa_areas*.gd` |
+
+Neither edits `scripts/core/`, `project.godot` (except the temporary driver, restored), `docs/GDD.md`, or the other half's report.
+
+### Original Task B text (both halves follow it)
 **Owns:** `docs/QA.md` (new), `tests/test_qa*.gd` (regression tests), and **bug fixes only in files that Tasks A and C don't own** (not `scripts/menus/`, the title, the pause menu, `scripts/match/match_controller.gd` hint lines, or `scripts/overworld/ambient*.gd`). A bug in those files goes in `docs/QA.md`, not fixed.
 
 Nobody has played the whole game through the real UI. Do it with a temporary autoload driver (never committed) that feeds real input events (`Input.parse_input_event` with action, key and joypad events; no direct method calls on game scripts except to set up flags), reading PNG frames (`--write-movie`, console exe, windowed):

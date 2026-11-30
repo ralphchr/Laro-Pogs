@@ -5,16 +5,38 @@ The owner (Ralph) is low on Claude usage, so Antigravity (Gemini agents) continu
 ## Prompt to paste into Antigravity
 
 ```
-You continue my game Laro, Pogs! in C:\Users\Ralph\Documents\Laro, Pogs! (GitHub: ralphchr/Laro-Pogs).
-It is a single-player Godot 4.6.2 game (statically typed GDScript) about 1990s Filipino pogs played
-"for keeps". Read, in this order: AGENTS.md, docs/ANTIGRAVITY.md (all of it), CLAUDE.md,
-docs/HANDOFF.md (Status and Next steps), docs/GDD.md. Then do "What to do now" in docs/ANTIGRAVITY.md.
+You continue my game Laro, Pogs! in C:\Users\Ralph\Documents\Laro, Pogs! (GitHub: ralphchr/Laro-Pogs),
+a single-player Godot 4.6.2 game (statically typed GDScript). A Claude Code session works on the same
+repo at the same time on a different task, so stay strictly inside your task's files.
 
-Work on your own. Ask me only when a task needs an owner decision (listed in docs/ANTIGRAVITY.md);
-use the Manager view to run several agents in parallel, each on its own branch. Follow every rule in
-"Rules" in docs/ANTIGRAVITY.md, especially: no AI attribution in any commit or PR, commit in groups,
-never commit to main, never export the game, never commit the font. Before you stop, update the
-Status section of docs/HANDOFF.md through a PR you merge.
+READ FIRST: AGENTS.md, docs/ANTIGRAVITY.md (all of it), CLAUDE.md, docs/PHASE5.md (Task B), docs/HANDOFF.md.
+Run `git fetch && git checkout main && git pull` first.
+
+YOUR TASK: Phase 5 Task B2 "areas and finale" in docs/PHASE5.md, branch fix/qa-areas. Play the game
+through its real UI with real input events (a temporary autoload driver, --write-movie frames you read
+yourself; never commit the driver or an edited project.godot): every area and its NPCs, one match per
+house rule (TWO_SLAMS, MISS_HANDS_STACK, DOUBLE_STACK, CHOOSE_TOP, TWO_SLAMS_MISS_HANDS,
+DOUBLE_CHOOSE_TOP), the fiesta tournament start to finish, the ending, and the plaza's and school
+yard's ambient street-game groups on screen. Write docs/QA-areas.md (what you ran, findings by
+severity with repro steps, what you fixed, what you could not check). Fix bugs only in the files your
+half owns (table in docs/PHASE5.md), each with a regression test in tests/test_qa_areas*.gd.
+
+HOW TO WORK (same rules as the Claude side, strict):
+- Use MULTIPLE AGENTS: in the Manager view, split your task into parallel agents (e.g. one per pair
+  of areas, one for the house-rule matches, one for the tournament and ending), each in its own
+  worktree. Combine their work on fix/qa-areas yourself.
+- Commit in GROUPS: a few meaningful commits (e.g. "QA report", "fixes in the court and yard",
+  "regression tests"), conventional messages. Not one commit per file, not one giant commit.
+- NO AI ATTRIBUTION, ever: no Co-Authored-By line (Gemini, Claude or any AI) in any commit, and no
+  "Generated with" footer in the PR. Turn it off if your tool adds one. Check before pushing.
+- Never commit to main. Push fix/qa-areas, open a PR with `gh pr create --base main`, wait for green
+  CI, then STOP: the Claude Code session reviews and rebase-merges it. Never squash, never force-push.
+- Test before every commit:
+  GODOT="/c/Users/Ralph/Downloads/Godot_v4.6.2-stable_win64.exe/Godot_v4.6.2-stable_win64_console.exe" bash tests/run.sh
+- All on-screen text English; text painted into the world stays Tagalog. Never commit the INKORIA
+  font (assets/fonts/local/). Never export the game or touch itch.io. Never edit docs/GDD.md.
+- Edit files as UTF-8. Ask me before downloads or anything hard to undo.
+- When done, report the PR URL and the findings by severity.
 ```
 
 ## State (2026-11-30)
@@ -28,7 +50,7 @@ Status section of docs/HANDOFF.md through a PR you merge.
 - **Nobody has hand-played the full game or listened to the placeholder audio yet.** Only scripted visual runs and simulated playthroughs.
 
 ## What to do now (no owner decision needed)
-All non-blocking polish and visual sign-off items are done. Remaining work waits on the owner's decisions below (or a hand playthrough by the owner).
+**Your task (Antigravity): Phase 5 Task B2, areas and finale QA, on branch `fix/qa-areas`.** See the prompt above and the table in `docs/PHASE5.md`. The Claude Code session runs Task B1 (core path) on `fix/qa-core` at the same time, and merges both PRs.
 
 ## Wait for the owner (do not start these)
 - **Balance changes** from `docs/BALANCE.md` (fiesta fee or field, minimum stakes, a harder post-game, replaying ties, renewable junk). Ask which to apply; the fiesta grind matters most.
