@@ -5,6 +5,8 @@ extends MenuScreen
 
 const BAG := preload("res://scenes/screens/bag_screen.tscn")
 const SETTINGS := preload("res://scenes/menus/settings_menu.tscn")
+const HOW_TO_PLAY := preload("res://scenes/menus/how_to_play.tscn")
+const CREDITS := preload("res://scenes/menus/credits.tscn")
 
 @onready var _menu: Control = %Menu
 
@@ -14,6 +16,12 @@ func _ready() -> void:
 	(%Bag as Button).pressed.connect(_show_over.bind(BAG, %Bag))
 	(%Settings as Button).pressed.connect(_show_over.bind(SETTINGS, %Settings))
 	(%Quit as Button).pressed.connect(_save_and_quit)
+	for entry: Array in [["How to play", HOW_TO_PLAY], ["Credits", CREDITS]]:
+		var button := Button.new()
+		button.text = entry[0]
+		button.pressed.connect(_show_over.bind(entry[1], button))
+		(%Quit as Button).add_sibling(button)
+		(%Quit as Button).get_parent().move_child(button, (%Quit as Button).get_index())
 
 
 ## Shows the menu and pauses the game tree. This node keeps running (process_mode Always).

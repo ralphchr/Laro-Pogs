@@ -7,7 +7,9 @@ extends Control
 const NAME_MAX := 12
 
 const _SETTINGS_MENU := preload("res://scenes/menus/settings_menu.tscn")
-const _LOGO := "LARO, POGS!"
+const _HOW_TO_PLAY := preload("res://scenes/menus/how_to_play.tscn")
+const _CREDITS := preload("res://scenes/menus/credits.tscn")
+const _LOGO :="LARO, POGS!"
 ## Screen pixels per art pixel.
 const _LOGO_SCALE := 14
 const _POG_SCALE := 5
@@ -109,12 +111,16 @@ func _on_continue_pressed() -> void:
 
 ## Under New game.
 func _add_settings_button() -> void:
-	var button := Button.new()
-	button.name = &"Settings"
-	button.text = "Settings"
-	button.pressed.connect(func() -> void:
-		SettingsMenu.open_over(self, _SETTINGS_MENU.instantiate() as MenuScreen, _menu, button))
-	_new_game.add_sibling(button)
+	var after: Control = _new_game
+	for entry: Array in [["Settings", _SETTINGS_MENU], ["How to play", _HOW_TO_PLAY], ["Credits", _CREDITS]]:
+		var button := Button.new()
+		button.name = String(entry[0]).replace(" ", "")
+		button.text = entry[0]
+		var scene: PackedScene = entry[1]
+		button.pressed.connect(func() -> void:
+			SettingsMenu.open_over(self, scene.instantiate() as MenuScreen, _menu, button))
+		after.add_sibling(button)
+		after = button
 
 
 func _draw_pogs() -> void:
