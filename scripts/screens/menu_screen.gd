@@ -7,8 +7,8 @@ extends Control
 ## The player closed the screen; it is already hidden.
 signal closed
 
-## Diameter of a pog's colour swatch, in pixels.
-const SWATCH_SIZE := 36
+## Side of a pog's face, in pixels: the drawn faces doubled, so each of their pixels stays square.
+const FACE_SIZE := PogFaces.SIZE * 2
 const SLAMMER_BAR_SIZE := Vector2(96, 14)
 const RARITY_COLORS: Dictionary[PogData.Rarity, Color] = {
 	PogData.Rarity.COMMON: Color("6b5844"),
@@ -116,20 +116,18 @@ static func commons(count: int) -> String:
 	return "%d common%s" % [count, "" if count == 1 else "s"]
 
 
-## A pog as a round colour swatch with its name and rarity.
+## A pog as its face with its name and rarity.
 static func pog_chip(pog: PogData) -> HBoxContainer:
 	var chip := HBoxContainer.new()
 	chip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var style := StyleBoxFlat.new()
-	style.bg_color = pog.color
-	style.border_color = Color("3b2a1a")
-	style.set_border_width_all(2)
-	style.set_corner_radius_all(SWATCH_SIZE / 2)
-	var swatch := Panel.new()
-	swatch.custom_minimum_size = Vector2(SWATCH_SIZE, SWATCH_SIZE)
-	swatch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	swatch.add_theme_stylebox_override(&"panel", style)
-	chip.add_child(swatch)
+	var face := TextureRect.new()
+	face.texture = PogFaces.texture_for(pog)
+	# Real art of any size is scaled into the chip.
+	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	face.custom_minimum_size = Vector2(FACE_SIZE, FACE_SIZE)
+	face.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	chip.add_child(face)
 	var words := VBoxContainer.new()
 	words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	words.add_theme_constant_override(&"separation", -4)
