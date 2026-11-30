@@ -64,6 +64,7 @@ var _match_started_ms := 0
 
 
 func _ready() -> void:
+	Audio.play_music(Audio.MUSIC_MATCH)
 	rng.randomize()
 	_tuning_panel.bind(tuning)
 	_stake_picker.stake_chosen.connect(_on_stake_chosen)
@@ -270,6 +271,7 @@ func _open_stake_picker() -> void:
 
 ## Out of this match: to the street, or to the test menu.
 func _leave() -> void:
+	Audio.play_sfx(Audio.SFX_UI_BACK)
 	if _story:
 		SceneFlow.return_to_street()
 	else:
@@ -337,6 +339,7 @@ func _resolve(attempt: SlamAttempt) -> void:
 		_end_note = "Mintis! %s gets the whole stack." % _npc.display_name if who == "You" else "Mintis! You get the whole stack."
 	_stack_view.play_outcome(outcome)
 	await _stack_view.outcome_finished
+	if not outcome.won.is_empty(): Audio.play_sfx(Audio.SFX_WIN_POG)
 	_update_hud()
 	await get_tree().create_timer(SETTLE_PAUSE).timeout
 	_stack_view.show_stack(state.stack)
