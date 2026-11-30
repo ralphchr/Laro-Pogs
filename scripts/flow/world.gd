@@ -18,6 +18,7 @@ const SCREENS: Dictionary[StringName, PackedScene] = {
 	&"magbobote": preload("res://scenes/screens/magbobote_screen.tscn"),
 	&"bag": preload("res://scenes/screens/bag_screen.tscn"),
 	&"tournament": preload("res://scenes/screens/tournament_screen.tscn"),
+	&"pause": preload("res://scenes/menus/pause_menu.tscn"),
 }
 
 ## The kid the player walks around as, spawned by the area.
@@ -54,6 +55,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if player.input_enabled and event.is_action_pressed(&"open_bag"):
 		get_viewport().set_input_as_handled()
 		open_screen(&"bag")
+	# input_enabled is off during dialogue, menus and the ending, so those can't be paused over.
+	if player.input_enabled and event.is_action_pressed(&"pause"):
+		get_viewport().set_input_as_handled()
+		open_screen(&"pause")
 
 
 ## Swaps in the area SceneFlow.current_area names, arriving at SceneFlow.current_entry.
