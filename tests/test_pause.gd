@@ -12,12 +12,13 @@ func test_scene_instantiates_and_keeps_running_while_paused() -> void:
 	menu.free()
 
 
-func test_the_buttons_are_exactly_the_four() -> void:
+func test_the_buttons_are_exactly_these() -> void:
 	var menu := SCENE.instantiate()
+	menu.notification(Node.NOTIFICATION_READY)
 	var labels: Array[String] = []
 	for button: Node in menu.find_children("*", "BaseButton", true, false):
 		labels.append((button as Button).text)
-	check_eq(labels, ["Resume", "Bag", "Settings", "Save and quit to title"] as Array[String], "buttons")
+	check_eq(labels, ["Resume", "Bag", "Settings", "How to play", "Credits", "Save and quit to title"] as Array[String], "buttons")
 	menu.free()
 
 
