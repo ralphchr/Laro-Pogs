@@ -110,3 +110,9 @@ func test_npc_post_game_fields_default_to_unchanged() -> void:
 	var npc := NpcData.new()
 	check_eq(npc.postgame_house_rule, MatchEnums.HouseRule.NONE, "no harder rule by default")
 	check(npc.postgame_opponent == null, "no stronger opponent by default")
+
+
+func test_audio_buses_and_pause_action_exist() -> void:
+	check(AudioServer.get_bus_index(Audio.BUS_MUSIC) > 0, "Music bus")
+	check(AudioServer.get_bus_index(Audio.BUS_SFX) > 0, "SFX bus")
+	check(InputMap.has_action(&"pause"), "pause action")
