@@ -1,14 +1,14 @@
 ~ start
 if GameState.has_flag("beat_rival_5")
-	Utoy: Balita ko natalo mo si Nonoy sa sapa. Ang tapang mo, p're.
+	Utoy: I heard you beat Nonoy at the creek. You've got guts, man.
 else
-	Utoy: Galing ka sa eskwela? Ingat sa putik, madulas dyan sa may tulay.
-	Utoy: Si Nonoy, sa tabla 'yan naglalaro. Puro bugtong, nakakahilo.
-Utoy: Naglalaba si Nanay, bantay ako. Nakakainip. Taya tayo, malakihan!
+	Utoy: Coming from school? Watch the mud, it's slippery there by the bridge.
+	Utoy: Nonoy plays on the plank. All riddles, makes your head spin.
+Utoy: Mom's doing laundry and I'm keeping watch. So boring. Let's play for big stakes!
 - Game!
-	Utoy: Yun! Bilisan natin bago ako tawagin ni Nanay.
+	Utoy: Yes! Let's be quick before Mom calls me.
 	do SceneFlow.request_match("creek_kid_2")
 	=> END
-- Pass muna.
-	Utoy: Sayang. Balik ka ha, andito lang ako hanggang matuyo ang labada.
+- Pass for now.
+	Utoy: Too bad. Come back, okay, I'm here till the laundry dries.
 	=> END

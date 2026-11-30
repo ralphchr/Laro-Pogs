@@ -1,30 +1,30 @@
 ~ start
 if GameState.has_flag("won_fiesta_tournament")
-	Nonoy: Bugtong! "Pag nanalo ka na sa lahat, ano ang hahanapin mo?" Ano 'yun, {{GameState.player_name}}?
-	Nonoy: Mas malakas na kalaban! Ako 'yun. Narinig ko, kampeon ka na sa fiesta.
-	Nonoy: Bago ang rule ko. Wala nang dalawang tira, pero dobleng tumpok. Dalawang pogs ang bawat taya, kaya mas matagal ang laban.
-	Nonoy: Mas matagal, mas marami ang pwedeng anurin ng sapa. Pareho tayo.
+	Nonoy: Riddle! "Once you've beaten everyone, what do you look for?" What is it, {{GameState.player_name}}?
+	Nonoy: A tougher opponent! That's me. I heard you're the fiesta champion now.
+	Nonoy: I've got a new rule. No more two slams, but double the stack. Two pogs for every stake, so the match lasts longer.
+	Nonoy: The longer it lasts, the more the creek can wash away. Same for both of us.
 elif GameState.has_flag("beat_rival_5")
-	Nonoy: Uy, {{GameState.player_name}}. Ikaw 'yung nakalusot sa bugtong ko.
-	Nonoy: May bago ako. "Hindi hari, hindi pari, nagdadamit ng sari-sari." Ano?
-	Nonoy: Sampayan! Ayun o, sa kabilang pampang.
-	Nonoy: 'Yung rule, ganun pa rin. Dalawang tira, pero isang mintis, ubos.
+	Nonoy: Hey, {{GameState.player_name}}. You're the one who got past my riddle.
+	Nonoy: I've got a new one. "Not a king, not a priest, yet it wears all sorts of clothes." What is it?
+	Nonoy: A clothesline! Look, over there on the other bank.
+	Nonoy: The rule's still the same. Two slams, but one miss and it's all gone.
 else
-	Nonoy: Teka, bugtong muna. "Dala mo, dala ka, dala ka ng iyong dala." Ano 'yun?
-	Nonoy: Tsinelas! 'Yung sa'yo, basa na. Ganyan talaga dito sa sapa.
-	Nonoy: Nonoy pala. Ikaw si {{GameState.player_name}}, 'di ba?
-	Nonoy: Bugtong din 'yung rule ko. Dalawa ang bigay sa'yo, pero isang sablay, wala na lahat.
-	Nonoy: Sagot: dalawang tira kada turn. Pati ako.
-	Nonoy: Pero pag kahit isang tira walang nabaliktad, tapos ang laro. Sa kalaban na ang buong natitirang tumpok.
-	Nonoy: Basang lupa pa 'to, dumidikit nang konti ang pog. Pareho tayong mahihirapan.
+	Nonoy: Wait, riddle first. "You carry it, it carries you, and what you carry takes you along." What is it?
+	Nonoy: Flip-flops! Yours are already wet. That's how it goes here at the creek.
+	Nonoy: I'm Nonoy, by the way. You're {{GameState.player_name}}, right?
+	Nonoy: My rule's a riddle too. You get two, but fumble one and you lose everything.
+	Nonoy: Answer: two slams per turn. Me too.
+	Nonoy: But if even one slam flips nothing, the game's over. The whole rest of the stack goes to your opponent.
+	Nonoy: And this is wet dirt, so pogs stick a little. We'll both have a hard time.
 if GameState.has_flag("won_fiesta_tournament")
-	Nonoy: Dalawa hanggang apat na pares ang tinatanggap ko. Laro?
+	Nonoy: I'll take two to four pairs. Playing?
 else
-	Nonoy: Apat hanggang walong pogs ang tinatanggap ko. Mabilis matapos 'to, kaya sulitin natin. Laro?
-- Sige, laro tayo!
-	Nonoy: Ayos. Sa tabla tayo, 'yun lang ang tuyo dito.
+	Nonoy: I'll take four to eight pogs. This one ends fast, so let's make it count. Playing?
+- Sure, let's play!
+	Nonoy: Nice. We'll play on the plank, it's the only dry spot here.
 	do SceneFlow.request_match("rival_5")
 	=> END
-- Pag-iisipan ko muna.
-	Nonoy: Sige, upo ka muna. Hindi naman aalis ang sapa... ay, umaagos nga pala.
+- Let me think about it.
+	Nonoy: Sure, have a seat. The creek's not going anywhere... oh wait, it's flowing.
 	=> END
