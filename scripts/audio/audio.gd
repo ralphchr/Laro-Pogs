@@ -23,22 +23,30 @@ const BUS_SFX := &"SFX"
 ## Where the owner's files go (audio/README.md): a sound with a file there replaces its placeholder.
 const _SFX_PATH := "res://audio/sfx/%s.%s"
 const _SFX_EXTENSIONS: Array[String] = ["ogg", "wav"]
+const _MUSIC_PATH := "res://audio/music/%s.ogg"
 ## How many sound effects can ring at once.
 const _SFX_VOICES := 6
 ## Each play is pitched up or down by at most this fraction, so repeats don't sound robotic.
 const _PITCH_SPREAD := 0.06
+## Seconds.
+const _CROSSFADE_TIME := 1.0
 
 var _rng := RandomNumberGenerator.new()
 var _streams: Dictionary[StringName, AudioStream] = {}
 var _voices: Array[AudioStreamPlayer] = []
 var _next_voice := 0
+## The two music players: the current track's first, the one fading out second.
+var _music: Array[AudioStreamPlayer] = []
+var _track := &""
+var _fade: Tween
 
 
 func _ready() -> void:
-	# Sounds carry on under a paused game.
+	# Music and clicks carry on under a paused game.
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for i: int in _SFX_VOICES:
 		_voices.append(_new_player(BUS_SFX))
+	_music = [_new_player(BUS_MUSIC), _new_player(BUS_MUSIC)]
 
 
 ## Plays one sound effect by id. Unknown ids do nothing.
@@ -55,7 +63,10 @@ func play_sfx(id: StringName) -> void:
 
 ## Crossfades to a music track by id; the same track again keeps playing. &"" stops the music.
 func play_music(track: StringName) -> void:
-	pass
+	if track == _track or not is_inside_tree():
+		return
+	_track = track
+	_crossfade(music_stream(track))
 
 
 ## The sound an id plays: the owner's file if there is one, else the placeholder. Null if unknown.
@@ -63,6 +74,17 @@ func sfx_stream(id: StringName) -> AudioStream:
 	if not _streams.has(id):
 		_streams[id] = _load_sfx(id)
 	return _streams[id]
+
+
+## The owner's file for a track, set to loop. Null (silence) if there is none: music is never made up.
+func music_stream(track: StringName) -> AudioStream:
+	var path := _MUSIC_PATH % track
+	if not ResourceLoader.exists(path):
+		return null
+	var stream := load(path) as AudioStreamOggVorbis
+	if stream:
+		stream.loop = true
+	return stream
 
 
 ## Sets a bus's volume from 0.0 (silent) to 1.0 (full).
@@ -85,6 +107,24 @@ func bus_volume(bus: StringName) -> float:
 	if AudioServer.is_bus_mute(index):
 		return 0.0
 	return db_to_linear(AudioServer.get_bus_volume_db(index))
+
+
+## Fades the current music out while stream, if any, fades in on the other player.
+func _crossfade(stream: AudioStream) -> void:
+	_music.reverse()
+	var next := _music[0]
+	var old := _music[1]
+	if _fade:
+		_fade.kill()
+	_fade = create_tween().set_parallel()
+	_fade.tween_property(old, ^"volume_linear", 0.0, _CROSSFADE_TIME)
+	_fade.tween_callback(old.stop).set_delay(_CROSSFADE_TIME)
+	next.stop()
+	if stream:
+		next.stream = stream
+		next.volume_linear = 0.0
+		next.play()
+		_fade.tween_property(next, ^"volume_linear", 1.0, _CROSSFADE_TIME)
 
 
 func _load_sfx(id: StringName) -> AudioStream:
