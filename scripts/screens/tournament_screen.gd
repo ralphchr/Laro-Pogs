@@ -4,6 +4,8 @@ extends MenuScreen
 ## way in, the player's next match and, after the final, the result and the prize.
 
 const NPC_DIR := "res://data/npcs"
+## Rivals invited to each fiesta field; the remaining places go to pog-playing residents.
+const FIELD_RIVALS := 3
 ## A column of the board is at least this wide, in pixels.
 const COLUMN_WIDTH := 220
 const PLAYER_COLOR := Color("1f4f9e")
@@ -28,8 +30,9 @@ static func residents() -> Array[NpcData]:
 	return found
 
 
-## The 7 who join the player: every rival there is, then residents who play pogs, drawn with p_rng
-## to fill the places left. Empty when fewer than 7 residents play.
+## The 7 who join the player: up to FIELD_RIVALS rivals and the rest pog-playing residents, both
+## shuffled with p_rng. Falls back to extra rivals or residents when a smaller pool is short of one
+## kind. Empty when fewer than 7 residents play.
 static func pick_opponents(npcs: Array[NpcData], p_rng: RandomNumberGenerator) -> Array[NpcData]:
 	var rivals: Array[NpcData] = []
 	var others: Array[NpcData] = []
@@ -40,18 +43,30 @@ static func pick_opponents(npcs: Array[NpcData], p_rng: RandomNumberGenerator) -
 			rivals.append(npc)
 		else:
 			others.append(npc)
-	# Fisher-Yates by hand: Array.shuffle() ignores the seeded rng.
-	for i: int in range(others.size() - 1, 0, -1):
-		var j := p_rng.randi_range(0, i)
-		var swapped := others[i]
-		others[i] = others[j]
-		others[j] = swapped
+	_shuffle(rivals, p_rng)
+	_shuffle(others, p_rng)
 	var places := Bracket.FIELD_SIZE - 1
-	var picked := rivals.slice(0, places)
-	picked.append_array(others.slice(0, places - picked.size()))
+	var rival_count := mini(rivals.size(), FIELD_RIVALS)
+	var other_count := mini(others.size(), places - rival_count)
+	var picked: Array[NpcData] = []
+	picked.append_array(rivals.slice(0, rival_count))
+	picked.append_array(others.slice(0, other_count))
+	if picked.size() < places:
+		picked.append_array(rivals.slice(rival_count, rival_count + (places - picked.size())))
+	if picked.size() < places:
+		picked.append_array(others.slice(other_count, other_count + (places - picked.size())))
 	if picked.size() < places:
 		picked.clear()
 	return picked
+
+
+## Fisher-Yates by hand: Array.shuffle() ignores the seeded rng.
+static func _shuffle(list: Array[NpcData], p_rng: RandomNumberGenerator) -> void:
+	for i: int in range(list.size() - 1, 0, -1):
+		var j := p_rng.randi_range(0, i)
+		var swapped := list[i]
+		list[i] = list[j]
+		list[j] = swapped
 
 
 ## "Fiesta King (legendary pog, in your album) and Champion's Pamato (slammer)".
