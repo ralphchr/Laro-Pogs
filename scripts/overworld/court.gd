@@ -9,4 +9,5 @@ func _build() -> void:
 	blocks.name = "Blocks"
 	add_child(blocks)
 	CourtBuilder.new(blocks).build()
+	AmbientGames.add_court(blocks)
 	_camera.half_length = CourtBuilder.HALF_WIDTH

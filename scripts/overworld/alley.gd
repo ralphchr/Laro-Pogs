@@ -12,5 +12,6 @@ func _build() -> void:
 	blocks.name = "Blocks"
 	add_child(blocks)
 	AlleyBuilder.new(blocks).build()
+	AmbientGames.add_alley(blocks)
 	# The view may run past the walls, so the gate's prompt is not cut off when the player stands at it.
 	_camera.half_length = AlleyBuilder.HALF_WIDTH + CAMERA_MARGIN
