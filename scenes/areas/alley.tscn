@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/overworld/alley.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/overworld/street_camera.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/overworld/area_exit.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/overworld/junk_pickup.tscn" id="4"]
 
 [sub_resource type="Environment" id="alley_light"]
 background_mode = 1
@@ -87,3 +88,15 @@ prompt = "To the hall"
 area_id = &"hall"
 entry = &"alley"
 sign_text = "HALL"
+
+[node name="Junk" type="Node3D" parent="."]
+
+[node name="TansanCurb" parent="Junk" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 1.3)
+kind = &"tansan"
+pickup_id = &"alley_tansan_1"
+
+[node name="BoteAlley" parent="Junk" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 0, 1.3)
+kind = &"bote"
+pickup_id = &"alley_bote_1"

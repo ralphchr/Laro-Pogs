@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/overworld/school_yard.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/overworld/street_camera.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/overworld/area_exit.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/overworld/junk_pickup.tscn" id="4"]
 
 [sub_resource type="Environment" id="yard_light"]
 background_mode = 1
@@ -87,3 +88,20 @@ prompt = "To the creek"
 area_id = &"creek"
 entry = &"school_yard"
 sign_text = "SAPA"
+
+[node name="Junk" type="Node3D" parent="."]
+
+[node name="DyaryoBench" parent="Junk" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -1.7)
+kind = &"dyaryo"
+pickup_id = &"yard_dyaryo_1"
+
+[node name="TansanTyres" parent="Junk" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 0, 3.4)
+kind = &"tansan"
+pickup_id = &"yard_tansan_1"
+
+[node name="BoteWalk" parent="Junk" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 0, -2.4)
+kind = &"bote"
+pickup_id = &"yard_bote_1"

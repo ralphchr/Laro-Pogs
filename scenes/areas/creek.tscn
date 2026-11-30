@@ -1,8 +1,9 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/overworld/creek.gd" id="1"]
 [ext_resource type="Script" path="res://scripts/overworld/street_camera.gd" id="2"]
 [ext_resource type="Script" path="res://scripts/overworld/area_exit.gd" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/overworld/junk_pickup.tscn" id="4"]
 
 [sub_resource type="Environment" id="creek_light"]
 background_mode = 1
@@ -76,3 +77,15 @@ prompt = "To the yard"
 area_id = &"school_yard"
 entry = &"creek"
 sign_text = "ESKWELA"
+
+[node name="Junk" type="Node3D" parent="."]
+
+[node name="BoteBridge" parent="Junk" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0, -0.9)
+kind = &"bote"
+pickup_id = &"creek_bote_1"
+
+[node name="DyaryoBank" parent="Junk" instance=ExtResource("4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 2.7)
+kind = &"dyaryo"
+pickup_id = &"creek_dyaryo_1"
