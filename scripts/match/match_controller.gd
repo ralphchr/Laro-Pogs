@@ -55,6 +55,8 @@ var _end_note := ""
 var _match_started_ms := 0
 ## The first-time hint line, made when first needed.
 var _hint: Label
+## Whether the menu on screen has the leave button (not the test menu's opponent list).
+var _menu_has_leave := false
 
 @onready var _stack_view: StackView = $StackView
 @onready var _hud: Label = $UI/Hud
@@ -242,6 +244,7 @@ func _show_menu(title: String, buttons: Dictionary[String, Callable]) -> void:
 		button.text = label
 		button.pressed.connect(buttons[label])
 		_menu_box.add_child(button)
+	_menu_has_leave = buttons.has(_leave_label())
 	_menu.show()
 	(_menu_box.get_child(1) as Button).grab_focus.call_deferred()
 
@@ -306,6 +309,18 @@ func _show_hint(flag: StringName) -> void:
 func _input(event: InputEvent) -> void:
 	if _hint != null and _hint.visible and event.is_pressed() and not event is InputEventMouseMotion:
 		_hint.hide()
+
+
+## Back (Esc / B) acts as the leave button, but only on a menu that has one. Pickers and the slam
+## handle their own input, and the menu is hidden while they are up.
+static func cancel_leaves(menu_visible: bool, menu_has_leave: bool) -> bool:
+	return menu_visible and menu_has_leave
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed(&"ui_cancel") and cancel_leaves(_menu.visible, _menu_has_leave):
+		get_viewport().set_input_as_handled()
+		_leave()
 
 
 func _open_stake_picker() -> void:
