@@ -6,8 +6,8 @@ extends Control
 ## The player confirmed exactly n pogs (per_n * n under a house rule that stakes more), in bag order.
 signal stake_chosen(pogs: Array[PogData])
 
-## Side of a pog's colour swatch, in pixels.
-const SWATCH_SIZE := 24
+## Side of a pog's face icon, in pixels.
+const SWATCH_SIZE := PogFaces.SIZE
 
 var _bag: Array[PogData] = []
 ## Pogs each unit of n stands for: 2 under DOUBLE_STACK, where n counts pairs.
@@ -43,11 +43,9 @@ func _ready() -> void:
 	_confirm.pressed.connect(_on_confirm)
 
 
-## A pog's colour swatch as a button icon.
+## A pog's face art as a picker icon (real face_texture when set, else its drawn face).
 static func swatch_icon(pog: PogData) -> Texture2D:
-	var swatch := Image.create_empty(SWATCH_SIZE, SWATCH_SIZE, false, Image.FORMAT_RGBA8)
-	swatch.fill(pog.color)
-	return ImageTexture.create_from_image(swatch)
+	return PogFaces.texture_for(pog)
 
 
 ## Lists the bag as toggle buttons, with n = 1 and nothing selected. Each n stands for per_n pogs
@@ -82,6 +80,8 @@ func _make_toggle(pog: PogData) -> Button:
 	var button := CheckBox.new()
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	button.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	button.add_theme_constant_override(&"icon_max_width", SWATCH_SIZE)
 	button.icon = swatch_icon(pog)
 	button.text = "%s (%s)" % [pog.display_name, str(PogData.Rarity.find_key(pog.rarity)).capitalize()]
 	button.toggled.connect(func(_on: bool) -> void: _update_confirm())
