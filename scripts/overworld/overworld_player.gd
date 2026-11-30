@@ -40,6 +40,7 @@ static func facing_for(direction: Vector2) -> StringName:
 
 
 func _ready() -> void:
+	_prompt.font_size = FontSetup.scaled(_prompt.font_size)
 	motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
 	var shown := look if look else CharacterLook.new()
 	var height := PixelSprites.ADULT_HEIGHT if shown.is_adult else PixelSprites.KID_HEIGHT

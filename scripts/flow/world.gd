@@ -33,6 +33,7 @@ var _hint_tween: Tween
 
 
 func _ready() -> void:
+	_hint.add_theme_font_size_override("font_size", FontSetup.scaled(_hint.get_theme_font_size("font_size")))
 	if GameState.player_name.is_empty():
 		# Run on its own (F6): nobody has started or loaded a game.
 		GameState.save_path = DEMO_SAVE_PATH

@@ -30,6 +30,8 @@ var _line: DialogueLine:
 
 
 func _ready() -> void:
+	FontSetup.scale_theme(_balloon.theme)
+	_character_label.add_theme_font_size_override("normal_font_size", FontSetup.scaled(_character_label.get_theme_font_size("normal_font_size")))
 	_balloon.hide()
 	_balloon.gui_input.connect(_on_balloon_gui_input)
 	_responses_menu.next_action = NEXT_ACTION
