@@ -78,4 +78,4 @@ script = ExtResource("3")
 prompt = "To the street"
 area_id = &"street"
 entry = &"from_plaza"
-sign_text = "STREET"
+sign_text = "KALYE"
