@@ -1,15 +1,15 @@
 ~ start
 if GameState.has_flag("beat_rival_6")
-	Rommel: Sa'yo raw ang plaza ngayon! Sabi ni Ate Tessie, ikaw na ang pambato natin.
-	Rommel: Binasa ko ulit 'yung abiso sa bulletin. Walang nakalagay, pero alam na ng lahat.
+	Rommel: I hear the plaza's yours now! Ate Tessie says you're our champion.
+	Rommel: I read the bulletin board again. It's not on there, but everybody already knows.
 else
-	Rommel: Binabasa ko 'yung mga abiso. Linis daw ng kanal sa Sabado, tapos may pulong ng mga tanod.
-	Rommel: Hindi ako sigurado kung ano'ng sulat doon sa pink. Parang sulat-kamay ng doktor.
-Rommel: Nag-aaral pa lang ako ng pogs. Laro tayo, konti lang ang taya?
-- Sige, laro tayo.
-	Rommel: Yey! Sandali, ibababa ko muna 'tong walis.
+	Rommel: I'm reading the notices. Drain cleaning on Saturday, then a barangay watch meeting.
+	Rommel: I'm not sure what the pink one says. It looks like a doctor's handwriting.
+Rommel: I'm still learning pogs. Want to play, with just a small stake?
+- Sure, let's play.
+	Rommel: Yay! Hang on, let me put this broom down.
 	do SceneFlow.request_match("hall_kid_1")
 	=> END
-- Mamaya na lang.
-	Rommel: Okay. Tatapusin ko muna 'tong basahin.
+- Maybe later.
+	Rommel: Okay. I'll finish reading this first.
 	=> END
