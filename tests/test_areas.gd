@@ -135,6 +135,27 @@ func test_every_exit_leads_to_a_real_area_and_entry() -> void:
 	check(found >= 2, "the street and the court each have an exit")
 
 
+func test_painted_exit_signs_use_barangay_terms_and_fit() -> void:
+	var areas: Array[StringName] = [&"street", &"court", &"school_yard", &"alley", &"creek", &"hall", &"plaza"]
+	for id: StringName in areas:
+		var data := SceneFlow.area_data(id)
+		check(data != null, "%s has area data" % id)
+		if data == null:
+			continue
+		var area := (load(data.scene_path) as PackedScene).instantiate() as AreaScene
+		for exit: AreaExit in _exits(area):
+			check(exit.sign_text != "STREET" and exit.sign_text != "ALLEY",
+				"%s/%s painted sign stays Tagalog (got %s)" % [id, exit.name, exit.sign_text])
+			if exit.area_id == &"street":
+				check_eq(exit.sign_text, "KALYE", "%s exit to street says KALYE" % id)
+			elif exit.area_id == &"alley":
+				check_eq(exit.sign_text, "ESKINITA", "%s exit to alley says ESKINITA" % id)
+			if not exit.sign_text.is_empty():
+				check(PixelFont.width(exit.sign_text) <= 46,
+					"%s/%s sign '%s' fits inside the 46 px board" % [id, exit.name, exit.sign_text])
+		area.free()
+
+
 func test_a_closed_exit_does_not_travel() -> void:
 	var exit := AreaExit.new()
 	exit.area_id = &"court"
