@@ -174,6 +174,37 @@ func test_new_tunable_without_a_range_still_gets_a_usable_slider() -> void:
 	panel.free()
 
 
+func test_shake_strength_is_zero_for_a_whiff_rises_and_is_capped() -> void:
+	check_eq(StackView.shake_strength(1.0, 0), 0.0, "nothing flipped, no shake")
+	check_eq(StackView.shake_strength(0.0, 5), 0.0, "no power, no shake")
+	check(StackView.shake_strength(0.8, 3) > StackView.shake_strength(0.4, 3), "more power shakes more")
+	check(StackView.shake_strength(0.8, 6) > StackView.shake_strength(0.8, 3), "more flipped pogs shake more")
+	check(StackView.shake_strength(1.0, 1) > 0.0, "one flip shakes a little")
+	check_eq(StackView.shake_strength(1.0, 500), StackView.SHAKE_MAX, "capped")
+	check_eq(StackView.shake_strength(9.0, 500), StackView.SHAKE_MAX, "out-of-range power is clamped")
+
+
+func test_outcome_finishes_exactly_once_with_the_feel_effects_on() -> void:
+	var view := _view()
+	view._ready()
+	var outcome := SlamOutcome.new()
+	outcome.attempt = SlamAttempt.make(0.5, 1.0)
+	outcome.stack_before = _pogs(4)
+	outcome.landings = [MatchEnums.Landing.FACE_UP, MatchEnums.Landing.FACE_DOWN, MatchEnums.Landing.EDGE, MatchEnums.Landing.FACE_DOWN]
+	var finished: Array[int] = [0]
+	view.outcome_finished.connect(func() -> void: finished[0] += 1)
+	view.show_stack(outcome.stack_before)
+	view._squash()
+	check(is_equal_approx(view.get_node("Pogs").scale.y, StackView.SQUASH_SCALE_Y), "the stack squashes on impact")
+	check_eq(finished[0], 0, "the hit does not finish the outcome")
+	view._on_slam_finished(outcome)
+	check_eq(finished[0], 1, "finished once")
+	view.show_stack(_pogs(2))
+	check_eq(view.get_node("Pogs").scale, Vector3.ONE, "a new stack starts unsquashed")
+	check_eq(view.get_node("Camera3D").position, view._camera_home, "and with the camera home")
+	view.free()
+
+
 ## Sliders only emit value_changed inside the scene tree, so emit it here.
 func _drag(slider: HSlider, value: float) -> void:
 	slider.value = value
