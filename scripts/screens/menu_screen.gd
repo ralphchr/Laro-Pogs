@@ -142,7 +142,7 @@ static func pog_chip(pog: PogData) -> HBoxContainer:
 	return chip
 
 
-## A slammer's name over its bigat (weight) and gilid (edge) bars.
+## A slammer's name over its weight (bigat) and edge (gilid) bars.
 static func slammer_card(slammer: SlammerData) -> VBoxContainer:
 	var card := VBoxContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -150,7 +150,7 @@ static func slammer_card(slammer: SlammerData) -> VBoxContainer:
 	var stats := GridContainer.new()
 	stats.columns = 2
 	card.add_child(stats)
-	for stat: Array in [["Bigat", slammer.bigat], ["Gilid", slammer.gilid]]:
+	for stat: Array in [["Weight", slammer.bigat], ["Edge", slammer.gilid]]:
 		var label := Label.new()
 		label.text = stat[0]
 		label.theme_type_variation = &"Small"

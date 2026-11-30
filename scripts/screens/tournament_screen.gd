@@ -54,7 +54,7 @@ static func pick_opponents(npcs: Array[NpcData], p_rng: RandomNumberGenerator) -
 	return picked
 
 
-## "Hari ng Fiesta (legendary pog, in your album) and Pamato ng Kampeon (slammer)".
+## "Fiesta King (legendary pog, in your album) and Champion's Pamato (slammer)".
 static func prize_text() -> String:
 	var prizes := Tournament.new()
 	return "%s (legendary pog, in your album) and %s (slammer)" % [
