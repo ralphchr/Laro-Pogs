@@ -39,6 +39,7 @@ Tests extend `TestCase` and use `check()` / `check_eq()`. New logic needs tests 
 |---|---|---|
 | `feat/slam-feel` | `scripts/stack/`, `scenes/stack/`, `tests/test_stack*.gd` | `docs/tasks/phase4-slam-feel.md` |
 | `feat/playthrough` | `tests/test_playthrough*.gd`, `docs/BALANCE.md` (no game code or data) | `docs/tasks/phase4-playthrough.md` |
+| `feat/export-setup` | `export_presets.cfg`, `tools/`, `docs/ITCH.md`, the `build/` line in `.gitignore`, README's Build section. **Never export the game until the owner says so.** | `docs/tasks/phase4-export.md` |
 
 **Phase 4, wave A owners (merged; kept for reference):**
 | Branch | Owns | Brief |
