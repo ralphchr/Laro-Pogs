@@ -19,3 +19,7 @@ func test_the_buttons_are_exactly_the_four() -> void:
 		labels.append((button as Button).text)
 	check_eq(labels, ["Resume", "Bag", "Settings", "Save and quit to title"] as Array[String], "buttons")
 	menu.free()
+
+
+func test_the_world_can_open_it() -> void:
+	check_eq(World.SCREENS[&"pause"].resource_path, SCENE.resource_path, "the pause screen")
