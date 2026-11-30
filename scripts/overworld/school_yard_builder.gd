@@ -134,7 +134,8 @@ func _flagpole() -> void:
 func _shade_tree() -> void:
 	BlockKit.cylinder(_root, 0.32, 3.2, TREE + Vector3(0.0, 1.6, 0.0), _dark_wood)
 	_bush(TREE + Vector3(0.0, 2.6, 0.0), 2.6)
-	_bush(TREE + Vector3(-1.2, 2.5, 0.2), 1.8)
+	# Kept clear of the bell post to the left so its leaves never hide the bell.
+	_bush(TREE + Vector3(-0.7, 2.8, -0.15), 1.5)
 	_bush(TREE + Vector3(1.3, 2.4, -0.1), 1.8)
 	BlockKit.solid(_root, Vector3(0.7, 3.0, 0.7), TREE + Vector3(0.0, 1.5, 0.0))
 	_bench(TREE + Vector3(0.0, 0.0, 1.1))
@@ -168,7 +169,7 @@ func _tyres() -> void:
 
 ## A brass bell hung from a crossbeam: the school's one bell, struck by hand.
 func _bell_post() -> void:
-	var at := Vector3(2.9, 0.0, -2.9)
+	var at := Vector3(2.55, 0.0, -2.9)
 	for post_x: float in [-0.35, 0.35]:
 		BlockKit.box(_root, Vector3(0.12, 2.1, 0.12), at + Vector3(post_x, 1.05, 0.0), _dark_wood)
 	BlockKit.box(_root, Vector3(0.95, 0.12, 0.14), at + Vector3(0.0, 2.1, 0.0), _dark_wood)
