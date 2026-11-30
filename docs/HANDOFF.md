@@ -111,9 +111,10 @@ _Last updated: 2026-11-29 by the coordinating session._
 - Still later (phase 4, polish and release, GDD §10): pog face art, audio, playtesting and balance, export builds.
 
 ## Next steps
-1. **Phase 4 wave B** (briefs merged): start `feat/slam-feel` and `feat/playthrough` (when the 5-hour window is at 55% or less), review, merge. Also start `feat/export-setup` (`phase4-export.md`): the owner approved downloading the export templates (2026-11-30) but said **do not export the game yet**, so it only installs the templates and adds the preset, script and itch.io draft.
-2. **When wave B is merged:** check phase 4 (tests, a full on-screen run with sound and faces). **Exporting the game waits for the owner's word**; then the owner's own art and sound, and publishing on itch.io (the owner's step).
-3. **The owner decides** (not blocking): provisional house rules for rivals 5 and 6 and every post-game rule (#31, #37, #36; Nonoy's and Rina's rematches are weak); names and looks (Biboy, Nonoy, Tessie, Kagawad Liza); `CHOOSE_TOP` order; Legends set length; the code-made pog faces and sounds (#43, #44). The remote branches `feat/creek` and `feat/plaza-finale` (heads of closed PRs #28 and #30) are safe to delete.
+1. **English text first** (owner's request, 2026-11-30): start the three branches in `docs/tasks/phase4-english.md` (`feat/english-dialogue-a`, `-b`, `feat/english-ui`) when the 5-hour window is at 55% or less; review and merge. The owner's rule replaces GDD §2's Taglish: English with only untranslatable Tagalog words.
+2. **Phase 4 wave B** (briefs merged): start `feat/slam-feel` and `feat/playthrough` (when the 5-hour window is at 55% or less), review, merge. Also start `feat/export-setup` (`phase4-export.md`): the owner approved downloading the export templates (2026-11-30) but said **do not export the game yet**, so it only installs the templates and adds the preset, script and itch.io draft.
+3. **When wave B is merged:** check phase 4 (tests, a full on-screen run with sound and faces). **Exporting the game waits for the owner's word**; then the owner's own art and sound, and publishing on itch.io (the owner's step).
+4. **The owner decides** (not blocking): provisional house rules for rivals 5 and 6 and every post-game rule (#31, #37, #36; Nonoy's and Rina's rematches are weak); names and looks (Biboy, Nonoy, Tessie, Kagawad Liza); `CHOOSE_TOP` order; Legends set length; the code-made pog faces and sounds (#43, #44). The remote branches `feat/creek` and `feat/plaza-finale` (heads of closed PRs #28 and #30) are safe to delete.
 
 ## Autopilot prompt for the next session or account
 Paste this into a new coordinating session. It runs on its own until the 5-hour usage limit is nearly used, then hands over.
