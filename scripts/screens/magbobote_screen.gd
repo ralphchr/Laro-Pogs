@@ -39,6 +39,8 @@ func _refresh() -> void:
 	for kind: StringName in _count_labels:
 		_count_labels[kind].text = str(GameState.junk.get(kind, 0))
 	_sell_all.disabled = total <= 0
+	if _sell_all.disabled and is_inside_tree() and _sell_all.has_focus():
+		(%Close as Button).grab_focus()
 
 
 func _add_cell(text: String) -> Label:
