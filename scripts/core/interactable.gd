@@ -8,8 +8,8 @@ signal interacted
 
 const LAYER_INTERACTABLE := 2
 
-## Shown above the object when the player is in reach, e.g. "Kausapin" or "Pulutin".
-@export var prompt: String = "Kausapin"
+## Shown above the object when the player is in reach, e.g. "Talk" or "Pulutin".
+@export var prompt: String = "Talk"
 
 
 func _init() -> void:

@@ -126,7 +126,7 @@ func test_rival_4_data() -> void:
 	var rival_3 := load("res://data/npcs/rival_3.tres") as NpcData
 	check(data.is_rival, "is_rival")
 	check_eq(data.house_rule, MatchEnums.HouseRule.CHOOSE_TOP, "house rule")
-	check_eq(data.surface_name, "Mesang plywood", "surface")
+	check_eq(data.surface_name, "Plywood table", "surface")
 	check(data.surface_bonus > 0.0 and data.surface_bonus <= 0.05, "a small surface bonus")
 	check_eq(data.opponent.min_stake, 3, "min stake")
 	check_eq(data.opponent.max_stake, 6, "max stake")

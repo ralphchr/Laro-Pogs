@@ -9,4 +9,4 @@ display_name = "Barangay Plaza"
 scene_path = "res://scenes/areas/plaza.tscn"
 lighting = 3
 gate_flag = &"beat_rival_6"
-closed_hint = "Hindi pa piyesta. Barangay hall muna ang hari rito: talunin mo ang kampeon doon."
+closed_hint = "It's not fiesta time yet. The barangay hall comes first: beat the champion there."

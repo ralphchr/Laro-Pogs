@@ -17,7 +17,7 @@ func test_rival_2_rules_the_court() -> void:
 	check_eq(npc.display_name, "Rina", "name")
 	check(npc.is_rival, "is_rival")
 	check_eq(npc.house_rule, MatchEnums.HouseRule.MISS_HANDS_STACK, "a missed slam hands over the stack")
-	check_eq(npc.surface_name, "Pinturang semento", "surface")
+	check_eq(npc.surface_name, "Painted concrete", "surface")
 	check(npc.surface_bonus > 0.0 and npc.surface_bonus <= 0.05, "a small surface bonus")
 	check(npc.opponent != null, "has an opponent template")
 	if npc.opponent == null:

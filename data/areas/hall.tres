@@ -10,4 +10,4 @@ scene_path = "res://scenes/areas/hall.tscn"
 lighting = 2
 gate_flag = &"beat_rival_3"
 also_requires = Array[StringName]([&"beat_rival_4", &"beat_rival_5"])
-closed_hint = "Sarado pa ang barangay hall. Talunin mo muna sina Maricel sa eskwela, Biboy sa eskinita at Nonoy sa sapa."
+closed_hint = "The barangay hall is still closed. First beat Maricel at the school, Biboy in the alley and Nonoy at the creek."

@@ -9,4 +9,4 @@ display_name = "Basketball Court"
 scene_path = "res://scenes/areas/court.tscn"
 lighting = 0
 gate_flag = &"beat_rival_1"
-closed_hint = "Sarado pa ang court. Talunin mo muna si Jun-Jun."
+closed_hint = "The court is still closed. Beat Jun-Jun first."
