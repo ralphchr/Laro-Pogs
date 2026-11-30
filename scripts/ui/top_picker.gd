@@ -46,7 +46,12 @@ func _make_row(pog: PogData) -> HBoxContainer:
 	row.set_meta(&"pog", pog)
 	var swatch := TextureRect.new()
 	swatch.texture = StakePicker.swatch_icon(pog)
-	swatch.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	# Real art of any size scales cleanly into the row without stretching layout.
+	swatch.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	swatch.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	swatch.custom_minimum_size = Vector2(StakePicker.SWATCH_SIZE, StakePicker.SWATCH_SIZE)
+	swatch.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	swatch.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	row.add_child(swatch)
 	var label := Label.new()
 	label.name = "Name"
