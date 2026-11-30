@@ -5,33 +5,59 @@ const SCENE := preload("res://scenes/screens/tournament_screen.tscn")
 const SEED := 1996
 
 
-func test_picks_seven_different_pog_players_with_every_rival() -> void:
+func test_picks_seven_different_pog_players_mixing_rivals_and_residents() -> void:
 	var everyone := TournamentScreen.residents()
 	var picked := TournamentScreen.pick_opponents(everyone, _rng(SEED))
 	check_eq(picked.size(), Bracket.FIELD_SIZE - 1, "seven opponents")
 	var ids: Dictionary[StringName, bool] = {}
+	var rivals := 0
+	var residents := 0
 	for npc: NpcData in picked:
 		check(npc.opponent != null, "%s plays pogs" % npc.id)
 		ids[npc.id] = true
-	check_eq(ids.size(), picked.size(), "all different")
-	for npc: NpcData in everyone:
 		if npc.is_rival:
-			check(ids.has(npc.id), "rival %s is in" % npc.id)
+			rivals += 1
+		else:
+			residents += 1
+	check_eq(ids.size(), picked.size(), "all different")
+	check_eq(rivals, TournamentScreen.FIELD_RIVALS, "three rivals in the field")
+	check_eq(residents, Bracket.FIELD_SIZE - 1 - TournamentScreen.FIELD_RIVALS, "four residents in the field")
 	check(Bracket.make(picked, _rng(SEED)) != null, "the bracket accepts them")
+
+
+func test_pick_falls_back_when_a_pool_is_short_of_rivals_or_residents() -> void:
+	var few_rivals: Array[NpcData] = []
+	for id: String in ["rival_1", "kid_1", "kid_2", "court_kid_1", "court_kid_2", "yard_kid_1", "yard_kid_2"]:
+		few_rivals.append(SceneFlow.npc_data(id))
+	var picked_a := TournamentScreen.pick_opponents(few_rivals, _rng(SEED))
+	check_eq(picked_a.size(), Bracket.FIELD_SIZE - 1, "fills from residents when fewer than 3 rivals")
+	var few_residents: Array[NpcData] = []
+	for id: String in ["rival_1", "rival_2", "rival_3", "rival_4", "rival_5", "rival_6", "kid_1", "kid_2"]:
+		few_residents.append(SceneFlow.npc_data(id))
+	var picked_b := TournamentScreen.pick_opponents(few_residents, _rng(SEED))
+	check_eq(picked_b.size(), Bracket.FIELD_SIZE - 1, "fills from rivals when fewer than 4 residents")
 
 
 func test_the_pick_follows_the_seed() -> void:
 	var everyone := TournamentScreen.residents()
 	check_eq(TournamentScreen.pick_opponents(everyone, _rng(SEED)),
 			TournamentScreen.pick_opponents(everyone, _rng(SEED)), "same seed, same field")
-	var fields: Dictionary[String, bool] = {}
+	var rival_sets: Dictionary[String, bool] = {}
+	var resident_sets: Dictionary[String, bool] = {}
 	for seed_value: int in 30:
-		var ids: Array[String] = []
+		var r_ids: Array[String] = []
+		var o_ids: Array[String] = []
 		for npc: NpcData in TournamentScreen.pick_opponents(everyone, _rng(seed_value)):
-			ids.append(String(npc.id))
-		ids.sort()
-		fields[str(ids)] = true
-	check(fields.size() > 1, "other seeds invite other residents")
+			if npc.is_rival:
+				r_ids.append(String(npc.id))
+			else:
+				o_ids.append(String(npc.id))
+		r_ids.sort()
+		o_ids.sort()
+		rival_sets[str(r_ids)] = true
+		resident_sets[str(o_ids)] = true
+	check(rival_sets.size() > 1, "other seeds invite other rivals")
+	check(resident_sets.size() > 1, "other seeds invite other residents")
 
 
 func test_too_few_players_pick_nobody() -> void:

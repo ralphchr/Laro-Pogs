@@ -108,13 +108,14 @@ func test_bracket_needs_seven_different_npcs_that_play_pogs() -> void:
 # --- Tournament and its place in GameState ---
 
 func test_entry_fee_is_taken_from_the_bag_lowest_rarity_first() -> void:
-	var bag: Array[PogData] = _pogs(15, PogData.Rarity.COMMON)
+	check_eq(Tournament.ENTRY_FEE, 10, "entry fee is 10 commons")
+	var bag: Array[PogData] = _pogs(5, PogData.Rarity.COMMON)
 	bag.append_array(_pogs(2, PogData.Rarity.UNCOMMON))
 	bag.append_array(_pogs(1, PogData.Rarity.RARE))
 	var tournament := Tournament.new()
 	check(Tournament.can_enter(bag), "affordable")
 	check(tournament.enter(bag, _npcs(), _rng(SEED)), "enters")
-	# 15 commons + 2 uncommons = 21 >= the fee of 20; the rare is never needed.
+	# 5 commons + 2 uncommons = 11 >= the fee of 10; the rare is never needed.
 	check_eq(bag.size(), 1, "only the rare is left")
 	check_eq(bag[0].rarity, PogData.Rarity.RARE, "the rare stayed")
 	check(not tournament.enter(bag, _npcs(), _rng(SEED)), "a started tournament can't be entered again")
@@ -139,13 +140,18 @@ func test_game_state_entry_pays_and_never_leaves_an_empty_bag() -> void:
 	check(GameState.can_enter_tournament(), "a new game's bag can pay")
 	check(GameState.enter_tournament(_npcs(), _rng(SEED)), "enters")
 	check(GameState.tournament != null, "in a tournament")
-	# The fee takes all 14 pogs (29 commons' worth, no change given): the safety net refills.
-	check_eq(GameState.bag.size(), 5, "safety net")
+	# A new game starts with 10 commons, 3 uncommons, 1 rare: paying 10 takes only the commons.
+	check_eq(GameState.bag.size(), 4, "uncommons and rare stay in the bag")
 	check(not GameState.can_enter_tournament(), "can't enter while in one")
 	check(not GameState.enter_tournament(_npcs(), _rng(SEED)), "and doesn't pay twice")
-	check_eq(GameState.bag.size(), 5, "nothing taken")
+	check_eq(GameState.bag.size(), 4, "nothing taken")
 	GameState.new_game("Nene")
 	check(GameState.tournament == null, "a new game forgets the tournament")
+	# Paying with a bag that exactly covers the fee empties it, so the safety net refills.
+	GameState.bag = _pogs(Tournament.ENTRY_FEE, PogData.Rarity.COMMON)
+	check(GameState.enter_tournament(_npcs(), _rng(SEED)), "enters on exact fee")
+	check_eq(GameState.bag.size(), 5, "safety net refills an emptied bag")
+	GameState.new_game("Nene")
 	GameState.bag.clear()
 	check(not GameState.enter_tournament(_npcs(), _rng(SEED)), "refused when poor")
 	GameState.new_game("")
@@ -206,6 +212,7 @@ func test_prizes_are_not_in_the_store_or_the_blind_packs() -> void:
 
 func test_a_loser_can_enter_again_by_paying_again() -> void:
 	GameState.new_game("Nene")
+	GameState.bag = _pogs(Tournament.ENTRY_FEE, PogData.Rarity.COMMON)
 	GameState.enter_tournament(_npcs(), _rng(SEED))
 	GameState.apply_tournament_result(true)
 	var line := GameState.apply_tournament_result(false)
