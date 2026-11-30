@@ -8,7 +8,7 @@ const OPPONENT_THINK_TIME := 0.6
 const RESULT_PAUSE := 1.2
 const SETTLE_PAUSE := 0.4
 ## Size of the first-time hint strip, in pixels.
-const HINT_HEIGHT := 64.0
+const HINT_HEIGHT := 56.0
 const HINT_MARGIN := 24.0
 
 const _TEST_MENU_TITLE := "Laro, Pogs!\nPick an opponent.  (F1: tuning panel)"
@@ -281,6 +281,7 @@ func _show_hint(flag: StringName) -> void:
 		_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 		_hint.offset_top = -HINT_HEIGHT - HINT_MARGIN
 		_hint.offset_bottom = -HINT_MARGIN
