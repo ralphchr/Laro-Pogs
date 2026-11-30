@@ -2,7 +2,7 @@
 
 ## Read first
 - **[docs/GDD.md](docs/GDD.md) is the law.** Build only what it describes. Its §11 cut list is forbidden: never add those features, not even "for later".
-- Current phase: **3 — content** (GDD §10). The plan and what needs the owner's approval are in [docs/PHASE3.md](docs/PHASE3.md). Build only the wave that file says is current. Rivals 2–6, areas and pog designs beyond what a brief names wait for the owner's approval of the content proposal. Pog face art and audio are still later.
+- Current phase: **4 — polish and release** (GDD §10). The plan is in [docs/PHASE4.md](docs/PHASE4.md). Build only the wave that file says is current. Art and sound made in code are PROVISIONAL stand-ins for the owner's own (GDD §7–§8).
 - Your task brief, if you were given one, is in [docs/tasks/](docs/tasks/). It names the files you own.
 - **Coordinating session** (not a branch agent)? Start with [docs/HANDOFF.md](docs/HANDOFF.md) and keep its Status section current: the owner switches Claude accounts often.
 
@@ -34,7 +34,14 @@ Tests extend `TestCase` and use `check()` / `check_eq()`. New logic needs tests 
 | `project.godot`, `tests/test_skeleton.gd` | integration | Project settings and contract tests. |
 | `docs/GDD.md` | the owner (Ralph) | Never edit. |
 
-**Phase 3, wave 4 owners (these override the rows above for the files named; each brief lists its exact files):**
+**Phase 4, wave A owners (these override the rows above for the files named; each brief lists its exact files):**
+| Branch | Owns | Brief |
+|---|---|---|
+| `feat/pog-faces` | `scripts/art/pog_faces.gd`, the face parts of `scripts/stack/` and `MenuScreen.pog_chip`, `tests/test_pog_faces*.gd` | `docs/tasks/phase4-pog-faces.md` |
+| `feat/audio` | `scripts/audio/`, `audio/`, `tests/test_audio*.gd`, one-line `Audio` calls in the match, stack, menus, junk pickups, world and title | `docs/tasks/phase4-audio.md` |
+| `feat/pause-menu` | `scripts/menus/`, `scenes/menus/`, `tests/test_pause*.gd`, `tests/test_settings*.gd`, a few lines in `scripts/flow/world.gd` and `scripts/title/title.gd` | `docs/tasks/phase4-pause-menu.md` |
+
+**Phase 3, wave 4 owners (merged; kept for reference):**
 | Branch | Owns | Brief |
 |---|---|---|
 | `feat/hall` | the hall's scene, scripts, data and textures, the alley's scene and scripts (one exit only), `data/npcs/rival_6.tres`, `data/npcs/hall_kid_*.tres`, `data/opponents/rival_6*.tres`, `data/opponents/hall_*.tres`, `dialogue/rival_6.dialogue`, `dialogue/hall_kid_*.dialogue`, `tests/test_hall*.gd` | `docs/tasks/phase3-hall.md` |
