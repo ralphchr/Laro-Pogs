@@ -52,13 +52,23 @@ layout_mode = 2
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="PogList" type="VBoxContainer" parent="Center/Panel/Margin/Rows/Scroll"]
+[node name="Inset" type="MarginContainer" parent="Center/Panel/Margin/Rows/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 6
+
+[node name="PogList" type="VBoxContainer" parent="Center/Panel/Margin/Rows/Scroll/Inset"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 6
 
 [node name="AmountRow" type="HBoxContainer" parent="Center/Panel/Margin/Rows"]
 layout_mode = 2
+theme_override_constants/separation = 8
 
 [node name="AmountLabel" type="Label" parent="Center/Panel/Margin/Rows/AmountRow"]
 unique_name_in_owner = true
