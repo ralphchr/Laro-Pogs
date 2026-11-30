@@ -32,6 +32,7 @@ func open() -> void:
 
 ## Hides the screen and emits closed.
 func close() -> void:
+	Audio.play_sfx(Audio.SFX_UI_BACK)
 	hide()
 	closed.emit()
 
