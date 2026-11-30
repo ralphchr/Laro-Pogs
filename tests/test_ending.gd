@@ -32,7 +32,7 @@ func test_next_walks_the_beats_and_then_finishes_once() -> void:
 		seen.append(words.text)
 		check((ending.get_node("%Picture") as TextureRect).texture != null, "beat %d has a picture" % beat)
 	check_eq(seen, Ending.beats("Luma", GameState.reputation_title()), "every beat in order")
-	check("".join(seen).contains("Alamat ng barangay"), "the title earned")
+	check("".join(seen).contains("Legend of the Barangay"), "the title earned")
 	check_eq(count[0], 0, "still on the last beat")
 	check_eq(next.text, "Back to the plaza", "the way back")
 	next.pressed.emit()
