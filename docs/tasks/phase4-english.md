@@ -7,7 +7,7 @@
 - **Words with no English equivalent:** barangay, sari-sari (store), magbobote, kariton, jeepney, pamato, bato-bato-pik, piko, patintero, sipa, teks, holen, banderitas, parol, halo-halo, bibingka, sorbetes, bahay kubo, palaro, pogs.
 - **Anything else** (Panalo ka, Talo, Tabla, Ulit, Bili, anak, iho/iha, Salamat, sige, naman, ba, po, opo, bugtong, lupa, semento, mesa, baldosa, eskwela, eskinita, purok, bakasyon, and so on) becomes English: "You win!", "You lose.", "It's a tie!", "Again!", "Buy", "kid", "Thanks", "OK", "riddle", "dirt", "concrete", "table", "tiles", "school", "alley", "neighbourhood", "summer vacation".
 - **Reputation titles:** Baguhan → "Rookie", Kilala sa kanto → "Known on the Corner", Sikat sa purok → "Famous in the Neighbourhood", Alamat ng barangay → "Legend of the Barangay".
-- **Painted signs and posters** in the art (e.g. "MALIGAYANG FIYESTA", "ESKWELA") may stay Tagalog as scenery, except signs that tell the player where an exit goes: those get English, e.g. "SCHOOL".
+- **Leave all text that is part of the world in Tagalog, untouched** (owner's rule): wall graffiti and vandalism, store labels and signs (sari-sari, BIBINGKA, HALO-HALO), posters, banners ("MALIGAYANG FIYESTA"), notice boards, and the painted exit signs ("ESKWELA", "ESKINITA"). Don't edit the textures or builders that draw them. Only dialogue and interface text (menus, prompts like "To the yard", HUD, results, hints) become English.
 - **Tests** that assert old strings are updated in the same branch.
 
 ## The three branches (run in parallel)
@@ -15,7 +15,7 @@
 |---|---|
 | `feat/english-dialogue-a` | `dialogue/` files for the street, court and school yard: `intro`, `aling_bining`, `mang_celso`, `kid_1`, `kid_2`, `rival_1`, `rival_2`, `rival_3`, `court_kid_*`, `yard_kid_*`, and the tests that assert their lines |
 | `feat/english-dialogue-b` | `dialogue/` files for the alley, creek, hall and plaza: `rival_4`, `rival_5`, `rival_6`, `alley_kid_*`, `creek_kid_*`, `hall_kid_*`, `plaza_*`, and the tests that assert their lines |
-| `feat/english-ui` | Every other player-visible string: scripts (match results, pickers, screens, tournament, ending, title subtitle, safety-net line, reputation titles in `game_state.gd`, album set names and pog names if Tagalog-only), `data/areas/*.tres` closed hints and display names, `data/opponents/*.tres` refusal lines, `scripts/core/opponent_template.gd` default refusals, the area exit sign labels, and the tests that assert them. Search the whole repo for user-visible strings (`text =`, `"..."` in UI code, `.tres` text fields), not only the files listed. |
+| `feat/english-ui` | Every other player-visible string: scripts (match results, pickers, screens, tournament, ending, title subtitle, safety-net line, reputation titles in `game_state.gd`, album set names and pog names if Tagalog-only), `data/areas/*.tres` closed hints and display names, `data/opponents/*.tres` refusal lines, `scripts/core/opponent_template.gd` default refusals, the floating exit prompts (not the painted signs), and the tests that assert them. Search the whole repo for user-visible strings (`text =`, `"..."` in UI code, `.tres` text fields), not only the files listed. |
 
 **For everyone:**
 - Read `CLAUDE.md`, this brief, and only the files you change.
