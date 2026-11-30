@@ -1,6 +1,7 @@
 # Godot
 .godot/
 /export/
+build/
 *.translation
 
 # Claude Code local state
