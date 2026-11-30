@@ -33,6 +33,7 @@ var _hint_tween: Tween
 
 
 func _ready() -> void:
+	_hud.add_theme_font_size_override("font_size", FontSetup.scaled(_hud.get_theme_font_size("font_size")))
 	_hint.add_theme_font_size_override("font_size", FontSetup.scaled(_hint.get_theme_font_size("font_size")))
 	if GameState.player_name.is_empty():
 		# Run on its own (F6): nobody has started or loaded a game.
@@ -105,6 +106,7 @@ func _refresh_hud() -> void:
 	_hud.text = "%s · %s\nBag %d · Album %d · Junk %d\nTab/I: bag" % [
 		GameState.player_name, GameState.reputation_title(),
 		GameState.bag.size(), GameState.album.size(), junk]
+	_hud.reset_size()
 
 
 ## Builds the current area and puts the player in it: where they stood before a match, else at the
