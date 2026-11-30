@@ -98,6 +98,12 @@ _Last updated: 2026-11-29 by the coordinating session._
 - **Post-game rematches** (#36): after `won_fiesta_tournament`, rivals use `postgame_house_rule` and `postgame_opponent`, the pre-match card says "Harder rematch", and each rival has post-game lines. PROVISIONAL: Jun-Jun and Rina get `TWO_SLAMS_MISS_HANDS`; Maricel and Biboy `DOUBLE_CHOOSE_TOP`; Nonoy `DOUBLE_STACK` (drops his signature rule: a truly harder one needs a new rule); Tessie `TWO_SLAMS_MISS_HANDS`. Rina's rematch is barely harder (win rate only 0.7 points lower).
 - **Checked on screen by the coordinator:** with all gates open, a driver travelled street → court → school yard → alley → creek → hall → plaza. Every trip worked, there were no script errors, and each area showed its residents and exit signs.
 
+**Phase 3 checked and closed; phase 4 started (2026-11-30).** Plan in `docs/PHASE4.md`. **Wave A merged** (contracts #41, then #43 pog faces, #44 audio, #42 pause menu); tests and CI green on `main`.
+- **Pog faces (PROVISIONAL):** a 32×32 face drawn in code for all 73 designs, with a rarity rim (rare and legendary shine), on the stack's face-up side and in bag and shop chips. Real art replaces it through `PogData.face_texture`.
+- **Audio (PROVISIONAL sounds):** `Audio` with SFX and Music buses. Placeholder sounds are synthesized in code (slam, flip, win, UI clicks, pickup, buy). Music plays only files the owner adds: see `audio/README.md` for the exact names. Confirm and move sounds are hooked once inside `Audio`, so new buttons need no calls. Audio keeps running while the game is paused.
+- **Pause and settings:** Esc or Start opens Resume, Bag, Settings, and Save and quit to title. Settings (music, SFX, fullscreen) are kept in `user://settings.cfg`, and the title has a Settings button.
+- Nobody has listened to the placeholder sounds or hand-played with the faces yet.
+
 **Owner may veto (all in the PRs):** pog names and sets (PR #22), Rina (#21), Maricel and the yard's rainy light (#23). Open decisions for the owner: (1) house rules of rivals 5 (creek) and 6 (hall); (2) `CHOOSE_TOP`: the player's pogs on top of the opponent's (now) or interleaved (only `MatchRules.build_stack` changes); (3) Legends set length (move a rare or legendary out of `AlbumSets._SETS` if too long).
 
 **Known open points:**
@@ -105,9 +111,9 @@ _Last updated: 2026-11-29 by the coordinating session._
 - Still later (phase 4, polish and release, GDD §10): pog face art, audio, playtesting and balance, export builds.
 
 ## Next steps
-1. **The owner decides** (all provisional work is in the PRs): house rules of rivals 5 and 6 and every post-game rule (#31, #37, #36; Nonoy's and Rina's rematches are weak); rival names and looks (Biboy #29, Nonoy #31, Tessie #37, Kagawad Liza #32); `CHOOSE_TOP` order; Legends set length. Then a full playtest.
-2. **Small fixes: done** (PR #39): `Bracket.ROUND_NAMES` is public and used by the board. In a real match against Rina, the handed-over pile stays clear of the HUD and the slam meter (checked on screen), so no change. The remote branches `feat/creek` and `feat/plaza-finale` are heads of the closed PRs #28 and #30, safe for the owner to delete.
-3. **Phase 4 (polish and release) starts only when the owner says so.** Plan it in a `docs/PHASE4.md` first.
+1. **Phase 4 wave B** (briefs merged): start `feat/slam-feel` and `feat/playthrough` (when the 5-hour window is at 55% or less), review, merge. The export brief waits for the owner's OK to download Godot's export templates (about 1 GB); ask once.
+2. **When wave B is merged:** check phase 4 (tests, a full on-screen run with sound and faces), then the release step: the export, an itch.io page draft for the owner, and the owner's own art and sound.
+3. **The owner decides** (not blocking): provisional house rules for rivals 5 and 6 and every post-game rule (#31, #37, #36; Nonoy's and Rina's rematches are weak); names and looks (Biboy, Nonoy, Tessie, Kagawad Liza); `CHOOSE_TOP` order; Legends set length; the code-made pog faces and sounds (#43, #44). The remote branches `feat/creek` and `feat/plaza-finale` (heads of closed PRs #28 and #30) are safe to delete.
 
 ## Autopilot prompt for the next session or account
 Paste this into a new coordinating session. It runs on its own until the 5-hour usage limit is nearly used, then hands over.
