@@ -62,7 +62,7 @@ const SHAKE_PER_FLIP := 0.002
 const SHAKE_MAX := 0.02
 const SHAKE_TIME := 0.18
 ## Squash: the stack's height scale at the hit, easing back over SQUASH_TIME.
-const SQUASH_SCALE_Y := 0.7
+const SQUASH_SCALE_Y := 0.85
 const SQUASH_TIME := 0.14
 ## Dust puff at the hit point.
 const DUST_COUNT := 14
@@ -230,6 +230,8 @@ func _on_hit(point: Vector3, strength: float) -> void:
 	var tween := _tween
 	tween.pause()
 	_squash()
+	# The slammer rides the stack down instead of hovering over it.
+	($Slammer as Node3D).position.y -= _top_center().y * (1.0 - SQUASH_SCALE_Y)
 	_dust.position = point
 	_dust.emitting = true
 	# Real time, so a slowed or paused game cannot leave the tween frozen.
