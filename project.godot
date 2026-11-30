@@ -20,6 +20,7 @@ GameState="*res://scripts/state/game_state.gd"
 SceneFlow="*res://scripts/flow/scene_flow.gd"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 Audio="*res://scripts/audio/audio.gd"
+FontSetup="*res://scripts/ui/font_setup.gd"
 
 [debug]
 
