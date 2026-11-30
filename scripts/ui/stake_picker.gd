@@ -81,6 +81,7 @@ func _make_toggle(pog: PogData) -> Button:
 	# A CheckBox is a toggle button whose selected state is easy to see in the default theme.
 	var button := CheckBox.new()
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	button.icon = swatch_icon(pog)
 	button.text = "%s (%s)" % [pog.display_name, str(PogData.Rarity.find_key(pog.rarity)).capitalize()]
 	button.toggled.connect(func(_on: bool) -> void: _update_confirm())

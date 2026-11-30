@@ -42,6 +42,7 @@ func _focus_first() -> void:
 
 func _make_row(pog: PogData) -> HBoxContainer:
 	var row := HBoxContainer.new()
+	row.add_theme_constant_override(&"separation", 10)
 	row.set_meta(&"pog", pog)
 	var swatch := TextureRect.new()
 	swatch.texture = StakePicker.swatch_icon(pog)
@@ -50,6 +51,7 @@ func _make_row(pog: PogData) -> HBoxContainer:
 	var label := Label.new()
 	label.name = "Name"
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	row.add_child(label)
 	for direction: Dictionary in [{"name": "Up", "text": "Up", "step": -1}, {"name": "Down", "text": "Down", "step": 1}]:
 		var button := Button.new()
