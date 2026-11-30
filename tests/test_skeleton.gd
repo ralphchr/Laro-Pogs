@@ -125,3 +125,20 @@ func test_personal_font_is_used_only_when_present() -> void:
 		check_eq(ThemeDB.fallback_font, font, "it is every interface's font")
 	else:
 		check(font == null, "without the file the game keeps Godot's default font")
+
+
+func test_font_sizes_scale_only_with_the_personal_font() -> void:
+	var has_font := FontSetup.load_font() != null
+	check_eq(FontSetup.scaled(20), roundi(20 * FontSetup.SCALE) if has_font else 20, "size scaled only with the font")
+	var theme := Theme.new()
+	theme.default_font_size = 20
+	theme.set_font_size("font_size", "Label", 10)
+	FontSetup.scale_theme(theme, 1.5)
+	check_eq(theme.default_font_size, 30, "default size scaled")
+	check_eq(theme.get_font_size("font_size", "Label"), 15, "item sizes scaled")
+	FontSetup.scale_theme(theme, 1.5)
+	check_eq(theme.default_font_size, 30, "a theme is scaled once")
+	var plain := Theme.new()
+	plain.default_font_size = 20
+	FontSetup.scale_theme(plain, 1.0)
+	check_eq(plain.default_font_size, 20, "factor 1 changes nothing")
