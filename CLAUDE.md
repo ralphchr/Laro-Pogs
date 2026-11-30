@@ -34,7 +34,13 @@ Tests extend `TestCase` and use `check()` / `check_eq()`. New logic needs tests 
 | `project.godot`, `tests/test_skeleton.gd` | integration | Project settings and contract tests. |
 | `docs/GDD.md` | the owner (Ralph) | Never edit. |
 
-**Phase 4, wave A owners (these override the rows above for the files named; each brief lists its exact files):**
+**Phase 4, wave B owners (these override the rows above for the files named; each brief lists its exact files):**
+| Branch | Owns | Brief |
+|---|---|---|
+| `feat/slam-feel` | `scripts/stack/`, `scenes/stack/`, `tests/test_stack*.gd` | `docs/tasks/phase4-slam-feel.md` |
+| `feat/playthrough` | `tests/test_playthrough*.gd`, `docs/BALANCE.md` (no game code or data) | `docs/tasks/phase4-playthrough.md` |
+
+**Phase 4, wave A owners (merged; kept for reference):**
 | Branch | Owns | Brief |
 |---|---|---|
 | `feat/pog-faces` | `scripts/art/pog_faces.gd`, the face parts of `scripts/stack/` and `MenuScreen.pog_chip`, `tests/test_pog_faces*.gd` | `docs/tasks/phase4-pog-faces.md` |
