@@ -8,9 +8,9 @@ signal hand_chosen(hand: MatchEnums.Hand)
 
 ## Display name of each hand.
 const HAND_NAMES: Dictionary[MatchEnums.Hand, String] = {
-	MatchEnums.Hand.BATO: "Bato",
-	MatchEnums.Hand.PAPEL: "Papel",
-	MatchEnums.Hand.GUNTING: "Gunting",
+	MatchEnums.Hand.BATO: "Rock",
+	MatchEnums.Hand.PAPEL: "Paper",
+	MatchEnums.Hand.GUNTING: "Scissors",
 }
 
 ## One button per hand, in MatchEnums.Hand order.
@@ -32,12 +32,12 @@ func open() -> void:
 
 ## result: 1 player wins, -1 opponent wins, 0 tie.
 func show_result(player_hand: MatchEnums.Hand, opponent_hand: MatchEnums.Hand, result: int) -> void:
-	var verdict := "Tabla! Ulit!"
+	var verdict := "It's a tie! Again!"
 	if result > 0:
-		verdict = "Panalo ka! Ikaw ang mauuna."
+		verdict = "You win! You go first."
 	elif result < 0:
-		verdict = "Talo! Siya ang mauuna."
-	_result.text = "Ikaw: %s   Siya: %s\n%s" % [HAND_NAMES[player_hand], HAND_NAMES[opponent_hand], verdict]
+		verdict = "You lose! They go first."
+	_result.text = "You: %s   Them: %s\n%s" % [HAND_NAMES[player_hand], HAND_NAMES[opponent_hand], verdict]
 	show()
 	if result == 0:
 		_enable()

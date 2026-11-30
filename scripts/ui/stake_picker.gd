@@ -55,7 +55,7 @@ static func swatch_icon(pog: PogData) -> Texture2D:
 func open(bag: Array[PogData], per_n: int = 1) -> void:
 	_bag = bag.duplicate()
 	_per_n = per_n
-	_title.text = "Pusta: pick your pogs" if per_n == 1 else "Pusta: double stack, %d pogs for each n" % per_n
+	_title.text = "Stake: pick your pogs" if per_n == 1 else "Stake: double stack, %d pogs for each n" % per_n
 	_amount_label.text = "Pogs per side (n):" if per_n == 1 else "Pairs per side (n):"
 	for child: Node in _list.get_children():
 		child.free()
