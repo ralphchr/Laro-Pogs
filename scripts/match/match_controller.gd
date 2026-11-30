@@ -7,6 +7,9 @@ extends Node
 const OPPONENT_THINK_TIME := 0.6
 const RESULT_PAUSE := 1.2
 const SETTLE_PAUSE := 0.4
+## Size of the first-time hint strip, in pixels.
+const HINT_HEIGHT := 64.0
+const HINT_MARGIN := 24.0
 
 const _TEST_MENU_TITLE := "Laro, Pogs!\nPick an opponent.  (F1: tuning panel)"
 ## The fiesta tournament is played on the plaza's long table: no house rule, no surface bonus.
@@ -50,6 +53,8 @@ var _last_slam := ""
 ## Said on the result screen when the rule ended the match (a miss under MISS_HANDS_STACK).
 var _end_note := ""
 var _match_started_ms := 0
+## The first-time hint line, made when first needed.
+var _hint: Label
 
 @onready var _stack_view: StackView = $StackView
 @onready var _hud: Label = $UI/Hud
@@ -264,7 +269,36 @@ func _leave_label() -> String:
 	return "Back to the street" if _story else "Back to the opponents"
 
 
+## Shows the one-line hint for a flag the first time only (see Onboarding). Never blocks input.
+func _show_hint(flag: StringName) -> void:
+	if not Onboarding.hint_due(flag, GameState.flags):
+		return
+	GameState.set_flag(flag)
+	if _hint == null:
+		_hint = Label.new()
+		_hint.theme = _hud.theme
+		_hint.theme_type_variation = &"HudLabel"
+		_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		_hint.offset_top = -HINT_HEIGHT - HINT_MARGIN
+		_hint.offset_bottom = -HINT_MARGIN
+		_hint.offset_left = HINT_MARGIN
+		_hint.offset_right = -HINT_MARGIN
+		$UI.add_child(_hint)
+	_hint.text = Onboarding.HINTS[flag]
+	_hint.show()
+
+
+## The first press dismisses the hint and is still passed on.
+func _input(event: InputEvent) -> void:
+	if _hint != null and _hint.visible and event.is_pressed() and not event is InputEventMouseMotion:
+		_hint.hide()
+
+
 func _open_stake_picker() -> void:
+	_show_hint(&"hint_stake")
 	_menu.hide()
 	_stake_picker.open(_stake_pool(), MatchRules.stake_size(_npc.house_rule, 1))
 
@@ -301,6 +335,7 @@ func _begin_match(pogs: Array[PogData]) -> void:
 	_last_slam = ""
 	_end_note = ""
 	_stack_view.show_stack(state.stack)
+	_show_hint(&"hint_hand")
 	_hand_picker.open()
 
 
@@ -322,6 +357,7 @@ func _next_turn() -> void:
 	if state.is_over():
 		_finish_match()
 	elif state.turn == MatchEnums.Side.PLAYER:
+		_show_hint(&"hint_slam")
 		_slam_input.begin(tuning, state.player_slammer, _stack_view.get_stack_screen_rect())
 	else:
 		await get_tree().create_timer(OPPONENT_THINK_TIME).timeout
