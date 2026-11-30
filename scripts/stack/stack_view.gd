@@ -52,12 +52,35 @@ const ARCS := {
 	MatchEnums.Landing.KNOCKED_AWAY: 0.15,
 }
 
+## Slam feel (cosmetic only; none of it changes an outcome). Metres and seconds.
+## Hit-stop: the slam tween freezes this long as the slammer lands.
+const HIT_STOP_TIME := 0.065
+## Camera shake: strength = power * (SHAKE_BASE + SHAKE_PER_FLIP * pogs flipped), capped.
+## Metres of camera offset; the cap is a few pixels, so the pixel art never blurs.
+const SHAKE_BASE := 0.006
+const SHAKE_PER_FLIP := 0.002
+const SHAKE_MAX := 0.02
+const SHAKE_TIME := 0.18
+## Squash: the stack's height scale at the hit, easing back over SQUASH_TIME.
+const SQUASH_SCALE_Y := 0.7
+const SQUASH_TIME := 0.14
+## Dust puff at the hit point.
+const DUST_COUNT := 14
+const DUST_LIFETIME := 0.45
+const DUST_SPEED := Vector2(0.4, 0.9)
+const DUST_GRAVITY := 1.6
+const DUST_SIZE := 0.03
+const DUST_COLOR := Color(0.92, 0.85, 0.74, 0.9)
+
 const POG_SHADER: Shader = preload("res://scripts/stack/pog.gdshader")
 
 ## Cosmetic randomness (yaw jitter, landing spots). Seed it for repeatable runs.
 var rng := RandomNumberGenerator.new()
 
 var _tween: Tween
+var _fx_tween: Tween
+var _camera_home := Vector3.ZERO
+var _dust: CPUParticles3D
 var _pog_mesh := _make_pog_mesh()
 
 
@@ -66,12 +89,16 @@ func _ready() -> void:
 	var plane := ($Ground as MeshInstance3D).mesh as PlaneMesh
 	var ground := plane.material as StandardMaterial3D
 	ground.albedo_texture = PixelTextures.road()
+	_camera_home = ($Camera3D as Camera3D).position
+	_dust = _make_dust()
+	add_child(_dust)
 
 
 ## Rebuilds the visible stack. Index 0 = top.
 func show_stack(stack: Array[PogData]) -> void:
 	if _tween:
 		_tween.kill()
+	_reset_feel()
 	($Slammer as Node3D).hide()
 	for old: Node in $Pogs.get_children():
 		$Pogs.remove_child(old)
@@ -106,6 +133,9 @@ func play_outcome(outcome: SlamOutcome) -> void:
 	_tween.tween_property(slammer, ^"position", hit + Vector3.UP * REBOUND_HEIGHT, FLIGHT_TIME * 0.5) \
 			.from(hit).set_delay(DROP_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	_tween.tween_callback(Audio.play_sfx.bind(Audio.SFX_SLAM)).set_delay(DROP_TIME)
+	var flipped := outcome.landings.size() - outcome.landings.count(MatchEnums.Landing.FACE_DOWN)
+	var strength := shake_strength(outcome.attempt.power_accuracy, flipped)
+	_tween.tween_callback(_on_hit.bind(hit, strength)).set_delay(DROP_TIME)
 	if outcome.landings.has(MatchEnums.Landing.FACE_UP): _tween.tween_callback(Audio.play_sfx.bind(Audio.SFX_FLIP)).set_delay(DROP_TIME + STAGGER_TIME)
 	for i: int in ends.size():
 		var pog := $Pogs.get_child(i) as Node3D
@@ -113,6 +143,14 @@ func play_outcome(outcome: SlamOutcome) -> void:
 		_tween.tween_method(_fly.bind(pog, pog.transform, ends[i], arc), 0.0, 1.0, FLIGHT_TIME) \
 				.set_delay(DROP_TIME + STAGGER_TIME * i / ends.size())
 	_tween.finished.connect(_on_slam_finished.bind(outcome))
+
+
+## Camera shake strength in metres: 0 for a whiff (nothing flipped or no power), rising
+## with power (0 to 1) and with pogs flipped, never above SHAKE_MAX.
+static func shake_strength(power_accuracy: float, flipped: int) -> float:
+	if flipped <= 0:
+		return 0.0
+	return minf(clampf(power_accuracy, 0.0, 1.0) * (SHAKE_BASE + SHAKE_PER_FLIP * flipped), SHAKE_MAX)
 
 
 ## The stack's rect on screen, for SlamInput's aim target: a square centred on the
@@ -185,6 +223,78 @@ func _fly(t: float, pog: Node3D, from: Transform3D, to: Transform3D, arc: float)
 	var pose := from.interpolate_with(to, t)
 	pose.origin.y += arc * 4.0 * t * (1.0 - t)
 	pog.transform = pose
+
+
+## The slammer lands: freeze the slam tween (not the game), squash the stack, puff dust.
+func _on_hit(point: Vector3, strength: float) -> void:
+	var tween := _tween
+	tween.pause()
+	_squash()
+	_dust.position = point
+	_dust.emitting = true
+	# Real time, so a slowed or paused game cannot leave the tween frozen.
+	get_tree().create_timer(HIT_STOP_TIME, true, false, true).timeout.connect(_end_hit_stop.bind(tween, strength))
+
+
+func _squash() -> void:
+	($Pogs as Node3D).scale.y = SQUASH_SCALE_Y
+
+
+## Thaws the slam tween, then lets the stack spring back and the camera shake.
+## Does nothing if a new stack was shown during the freeze.
+func _end_hit_stop(tween: Tween, strength: float) -> void:
+	if not tween.is_valid() or tween != _tween:
+		return
+	tween.play()
+	if _fx_tween:
+		_fx_tween.kill()
+	_fx_tween = create_tween().set_parallel()
+	_fx_tween.tween_property($Pogs, ^"scale:y", 1.0, SQUASH_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if strength > 0.0:
+		_fx_tween.tween_method(_shake_step.bind(strength), 0.0, 1.0, SHAKE_TIME)
+	_fx_tween.chain().tween_callback(_reset_feel)
+
+
+## Tween step: a random camera nudge in the screen plane that fades out as t goes 0 to 1.
+func _shake_step(t: float, strength: float) -> void:
+	var camera := $Camera3D as Camera3D
+	var push := strength * (1.0 - t)
+	camera.position = _camera_home + camera.basis.x * randf_range(-push, push) + camera.basis.y * randf_range(-push, push)
+
+
+func _reset_feel() -> void:
+	if _fx_tween:
+		_fx_tween.kill()
+	($Camera3D as Camera3D).position = _camera_home
+	($Pogs as Node3D).scale = Vector3.ONE
+
+
+func _make_dust() -> CPUParticles3D:
+	var dust := CPUParticles3D.new()
+	var quad := QuadMesh.new()
+	quad.size = Vector2.ONE * DUST_SIZE
+	var material := StandardMaterial3D.new()
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	material.vertex_color_use_as_albedo = true
+	quad.material = material
+	dust.mesh = quad
+	dust.emitting = false
+	dust.one_shot = true
+	dust.explosiveness = 1.0
+	dust.amount = DUST_COUNT
+	dust.lifetime = DUST_LIFETIME
+	dust.direction = Vector3.UP
+	dust.spread = 80.0
+	dust.initial_velocity_min = DUST_SPEED.x
+	dust.initial_velocity_max = DUST_SPEED.y
+	dust.gravity = Vector3.DOWN * DUST_GRAVITY
+	dust.color = DUST_COLOR
+	var fade := Gradient.new()
+	fade.set_color(0, Color.WHITE)
+	fade.set_color(1, Color(1, 1, 1, 0))
+	dust.color_ramp = fade
+	return dust
 
 
 func _on_slam_finished(outcome: SlamOutcome) -> void:
