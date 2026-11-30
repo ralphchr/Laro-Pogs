@@ -267,6 +267,50 @@ func test_every_widget_maps_controller_a_to_ui_accept() -> void:
 		second.free()
 
 
+func test_match_pickers_keep_focus_rings_unclipped_and_spaced() -> void:
+	var stake: StakePicker = _spawn("stake_picker")
+	stake.open(_bag())
+	var stake_inset := stake.get_node("%PogList").get_parent() as MarginContainer
+	check(stake_inset != null and stake_inset.get_parent() is ScrollContainer,
+			"StakePicker list sits inside an inset MarginContainer in ScrollContainer")
+	if stake_inset != null:
+		check(stake_inset.get_theme_constant(&"margin_top") >= 6, "StakePicker top inset clears focus border")
+		check(stake_inset.get_theme_constant(&"margin_right") >= 12, "StakePicker right inset clears scrollbar")
+	var first_toggle := stake.get_node("%PogList").get_child(0) as CheckBox
+	check_eq(first_toggle.text_overrun_behavior, TextServer.OVERRUN_TRIM_ELLIPSIS,
+			"StakePicker row trims any unexpected overflow")
+	var amount_row := stake.get_node("Center/Panel/Margin/Rows/AmountRow") as HBoxContainer
+	check(amount_row.get_theme_constant(&"separation") >= 8, "AmountRow buttons clear focus border")
+	stake.free()
+
+	var top: TopPicker = _spawn("top_picker")
+	top.open(_bag())
+	var top_rows := top.get_node("Center/Panel/Margin/Rows") as VBoxContainer
+	check(top_rows.custom_minimum_size.x >= 680.0, "TopPicker fits longest name plus top marker")
+	var top_inset := top.get_node("%PogList").get_parent() as MarginContainer
+	check(top_inset != null and top_inset.get_parent() is ScrollContainer,
+			"TopPicker list sits inside an inset MarginContainer in ScrollContainer")
+	if top_inset != null:
+		check(top_inset.get_theme_constant(&"margin_top") >= 6, "TopPicker top inset clears focus border")
+		check(top_inset.get_theme_constant(&"margin_right") >= 14, "TopPicker right inset clears scrollbar")
+	var top_row := top.get_node("%PogList").get_child(0) as HBoxContainer
+	check(top_row.get_theme_constant(&"separation") >= 10, "TopPicker Up/Down buttons clear focus border")
+	top.free()
+
+	var hand: HandPicker = _spawn("hand_picker")
+	var hands := hand.get_node("Center/Panel/Margin/Rows/Hands") as HBoxContainer
+	check(hands.get_theme_constant(&"separation") >= 12, "HandPicker buttons clear focus border")
+	check((hand.get_node("%Result") as Label).custom_minimum_size.y >= 68.0,
+			"HandPicker reserves two lines for scaled result text")
+	hand.free()
+
+	var theme := load("res://scenes/ui/match_theme.tres") as Theme
+	check(theme.has_color(&"up_icon_modulate", &"SpinBox"), "SpinBox up arrow has contrast color")
+	check(theme.has_color(&"down_icon_modulate", &"SpinBox"), "SpinBox down arrow has contrast color")
+	check(theme.get_color(&"up_icon_modulate", &"SpinBox").get_luminance() < 0.3,
+			"SpinBox arrows are dark ink against the cream panel")
+
+
 func check_near(actual: float, expected: float, message: String) -> void:
 	check(absf(actual - expected) < 0.0001, "%s (expected %s, got %s)" % [message, expected, actual])
 
