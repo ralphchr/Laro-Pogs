@@ -20,7 +20,7 @@ func test_sets_are_well_formed() -> void:
 
 
 func test_the_tournament_prize_is_in_legends_and_not_in_the_catalogue() -> void:
-	check(AlbumSets.designs(&"legends").has(_prize_id()), "Hari ng Fiesta is a Legends design")
+	check(AlbumSets.designs(&"legends").has(_prize_id()), "Fiesta King is a Legends design")
 	check(PogCatalogue.make(_prize_id()) == null, "the blind packs cannot give it")
 
 
@@ -151,7 +151,7 @@ func test_the_tournament_prize_finishes_legends() -> void:
 		GameState.apply_tournament_result(true)
 	check(GameState.has_flag(&"set_legends"), "Legends is complete after the fiesta")
 	check_eq(GameState.slammers.size(), slammers + 2, "the champion's slammer and the set's slammer")
-	check(GameState.slammers.any(func(s: SlammerData) -> bool: return s.id == &"pamato_ng_alamat"), "Pamato ng Alamat")
+	check(GameState.slammers.any(func(s: SlammerData) -> bool: return s.id == &"pamato_ng_alamat"), "Legend Pamato")
 	check(GameState.take_set_message().begins_with("Set complete: Legends!"), "the line")
 
 

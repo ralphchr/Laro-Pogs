@@ -6,13 +6,13 @@ extends RefCounted
 ## Story flag set when the player wins the tournament.
 const WON_FLAG := &"won_fiesta_tournament"
 ## The entry fee in commons (GDD §5 pog values: common 1, uncommon 3, rare 10, legendary 30).
-## 20 is the price of the Tingga slammer, the dearest in the store: a real sink, but a new game's
+## 20 is the price of the Lead slammer, the dearest in the store: a real sink, but a new game's
 ## 14-pog bag (worth 29) can already pay it, so the tournament never needs grinding.
 const ENTRY_FEE := 20
 ## [id, name, rarity, face colour]. Deliberately not in PogCatalogue, so no blind pack or shop can give it.
-const _PRIZE_POG: Array = [&"hari_ng_fiesta", "Hari ng Fiesta", PogData.Rarity.LEGENDARY, "ff7a1a"]
+const _PRIZE_POG: Array = [&"hari_ng_fiesta", "Fiesta King", PogData.Rarity.LEGENDARY, "ff7a1a"]
 ## [id, name, bigat, gilid]. A little better than any store slammer, still a trade-off.
-const _PRIZE_SLAMMER: Array = [&"pamato_ng_kampeon", "Pamato ng Kampeon", 0.75, 0.6]
+const _PRIZE_SLAMMER: Array = [&"pamato_ng_kampeon", "Champion's Pamato", 0.75, 0.6]
 
 ## Null until enter succeeds.
 var bracket: Bracket

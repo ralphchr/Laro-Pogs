@@ -10,20 +10,20 @@ extends RefCounted
 const _GIFT: Dictionary[PogData.Rarity, int] = {PogData.Rarity.COMMON: 4, PogData.Rarity.UNCOMMON: 2}
 
 ## [id, name, design ids, reward slammer [id, name, bigat, gilid] or [] for the pog gift].
-## None of the slammers beats the tournament's Pamato ng Kampeon (0.75, 0.6).
+## None of the slammers beats the tournament's Champion's Pamato (0.75, 0.6).
 const _SETS: Array[Array] = [
 	[&"transport", "Transport", [
 		&"jeepney", &"tricycle", &"banca", &"bisikleta", &"kariton", &"padyak",
 		&"kalesa", &"tren", &"lantsa", &"habal_habal", &"eroplano",
-	], [&"tubo", "Tubo", 0.9, 0.35]],
-	[&"merienda", "Merienda", [
+	], [&"tubo", "Pipe", 0.9, 0.35]],
+	[&"merienda", "Snacks", [
 		&"pandesal", &"fishball", &"banana_cue", &"taho", &"puto", &"mais",
 		&"sorbetes", &"halo_halo", &"turon", &"bibingka", &"lechon",
 	], []],
 	[&"street_games", "Street Games", [
 		&"sipa", &"trumpo", &"saranggola", &"piko", &"holen", &"patintero",
 		&"tumbang_preso", &"luksong_tinik", &"agawan_base", &"sungka", &"dama",
-	], [&"barya", "Barya", 0.4, 0.65]],
+	], [&"barya", "Coin", 0.4, 0.65]],
 	[&"nature", "Nature", [
 		&"sampaguita", &"niyog", &"saging", &"tutubi", &"palaka", &"alitaptap",
 		&"paruparo", &"maya", &"kabibe", &"carabao", &"tarsier",
@@ -39,7 +39,7 @@ const _SETS: Array[Array] = [
 	[&"legends", "Legends", [
 		&"tikbalang", &"kapre", &"diwata",
 		&"gintong_salakot", &"ibong_adarna", &"bakunawa", &"gintong_pamato", &"hari_ng_fiesta",
-	], [&"pamato_ng_alamat", "Pamato ng Alamat", 0.6, 0.7]],
+	], [&"pamato_ng_alamat", "Legend Pamato", 0.6, 0.7]],
 ]
 
 
@@ -107,7 +107,7 @@ static func reward_pogs(set_id: StringName) -> Array[PogData]:
 	return pogs
 
 
-## What the player gets, for the "Set complete" line: "the slammer Tubo" or "6 pogs for your bag".
+## What the player gets, for the "Set complete" line: "the slammer Pipe" or "6 pogs for your bag".
 static func reward_text(set_id: StringName) -> String:
 	var slammer := reward_slammer(set_id)
 	if slammer != null:

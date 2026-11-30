@@ -24,7 +24,7 @@ func test_new_game_gives_the_starter_kit_and_forgets_the_old_game() -> void:
 	check_eq(GameState.slammers.size(), 1, "one slammer")
 	var starter := GameState.equipped_slammer
 	check(starter == GameState.slammers[0], "starter is equipped")
-	check_eq(starter.display_name, "Lumang pamato", "starter name")
+	check_eq(starter.display_name, "Old pamato", "starter name")
 	check(is_equal_approx(starter.bigat, 0.5) and is_equal_approx(starter.gilid, 0.5), "starter stats")
 
 
@@ -54,11 +54,11 @@ func test_flags_and_reputation_title() -> void:
 	check(GameState.has_flag(&"met_tita"), "set flag")
 	GameState.set_flag(&"met_tita", false)
 	check(not GameState.has_flag(&"met_tita"), "cleared flag")
-	check_eq(GameState.reputation_title(), "Baguhan", "no rivals beaten")
+	check_eq(GameState.reputation_title(), "Rookie", "no rivals beaten")
 	var titles: Array[String] = [
-		"Kilala sa kanto", "Kilala sa kanto",
-		"Sikat sa purok", "Sikat sa purok", "Sikat sa purok",
-		"Alamat ng barangay",
+		"Known on the Corner", "Known on the Corner",
+		"Famous in the Neighbourhood", "Famous in the Neighbourhood", "Famous in the Neighbourhood",
+		"Legend of the Barangay",
 	]
 	for i: int in titles.size():
 		GameState.set_flag(StringName("beat_rival_%d" % (i + 1)))
@@ -160,7 +160,7 @@ func test_buy_and_equip_a_slammer() -> void:
 	GameState.new_game("Nene")
 	# name: [bigat, gilid, price]
 	var expected: Dictionary = {
-		"Bakal": [0.85, 0.15, 12], "Goma": [0.2, 0.8, 10], "Tingga": [0.7, 0.5, 20],
+		"Iron": [0.85, 0.15, 12], "Rubber": [0.2, 0.8, 10], "Lead": [0.7, 0.5, 20],
 	}
 	var stock := GameState.slammer_stock()
 	check_eq(stock.size(), expected.size(), "all are for sale")
@@ -361,7 +361,7 @@ func _describe(pogs: Array[PogData]) -> Array[String]:
 
 func _goma() -> SlammerData:
 	for slammer: SlammerData in GameState.slammer_stock():
-		if slammer.display_name == "Goma":
+		if slammer.display_name == "Rubber":
 			return slammer
 	return null
 

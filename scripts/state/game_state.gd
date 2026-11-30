@@ -17,12 +17,12 @@ const _POG_VALUES: Array[int] = [1, 3, 10, 30]
 ## Pogs in a new game's bag, indexed by PogData.Rarity.
 const _STARTING_POGS: Array[int] = [10, 3, 1, 0]
 ## [id, name, bigat, gilid]
-const _STARTER_SLAMMER: Array = [&"lumang_pamato", "Lumang pamato", 0.5, 0.5]
+const _STARTER_SLAMMER: Array = [&"lumang_pamato", "Old pamato", 0.5, 0.5]
 ## [id, name, bigat, gilid, price in commons]
 const _SHOP_SLAMMERS: Array[Array] = [
-	[&"bakal", "Bakal", 0.85, 0.15, 12],
-	[&"goma", "Goma", 0.2, 0.8, 10],
-	[&"tingga", "Tingga", 0.7, 0.5, 20],
+	[&"bakal", "Iron", 0.85, 0.15, 12],
+	[&"goma", "Rubber", 0.2, 0.8, 10],
+	[&"tingga", "Lead", 0.7, 0.5, 20],
 ]
 const _BLIND_PACK_PRICE := 4
 const _BLIND_PACK_SIZE := 3
@@ -31,12 +31,12 @@ const _BLIND_PACK_ODDS: Array[float] = [0.70, 0.22, 0.07, 0.01]
 ## Commons per junk item at the magbobote.
 const JUNK_VALUES: Dictionary[StringName, int] = {&"bote": 2, &"dyaryo": 1, &"tansan": 1}
 const _SAFETY_NET_COMMONS := 5
-const _SAFETY_NET_LINE := "Your bag is empty. A kuya hands you %d common pogs."
+const _SAFETY_NET_LINE := "Your bag is empty. An older kid hands you %d common pogs."
 
 const _RIVAL_COUNT := 6
 ## [rivals beaten at least, title], highest first.
 const _TITLES: Array[Array] = [
-	[6, "Alamat ng barangay"], [3, "Sikat sa purok"], [1, "Kilala sa kanto"], [0, "Baguhan"],
+	[6, "Legend of the Barangay"], [3, "Famous in the Neighbourhood"], [1, "Known on the Corner"], [0, "Rookie"],
 ]
 
 ## Where the save slot lives. Only tests point it elsewhere.
@@ -95,7 +95,7 @@ func set_flag(flag: StringName, value: bool = true) -> void:
 	changed.emit()
 
 
-## Reputation title from the rivals beaten (GDD §6), e.g. "Baguhan".
+## Reputation title from the rivals beaten (GDD §6), e.g. "Rookie".
 func reputation_title() -> String:
 	var beaten := 0
 	for rival: int in range(1, _RIVAL_COUNT + 1):
