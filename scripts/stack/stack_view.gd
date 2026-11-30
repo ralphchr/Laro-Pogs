@@ -5,7 +5,7 @@ extends Node3D
 
 signal outcome_finished
 
-## Grey-box pog size.
+## Pog size in metres.
 const POG_RADIUS := 0.2
 const POG_HEIGHT := 0.02
 ## How far off-centre the slammer lands at aim accuracy 0.
@@ -80,6 +80,8 @@ func show_stack(stack: Array[PogData]) -> void:
 		var material := ShaderMaterial.new()
 		material.shader = POG_SHADER
 		material.set_shader_parameter(&"face_color", stack[i].color)
+		material.set_shader_parameter(&"face_texture", PogFaces.texture_for(stack[i]))
+		material.set_shader_parameter(&"radius", POG_RADIUS)
 		var pog := MeshInstance3D.new()
 		pog.mesh = _pog_mesh
 		pog.material_override = material
