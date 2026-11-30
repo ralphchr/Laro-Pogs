@@ -89,7 +89,7 @@ Tests extend `TestCase` and use `check()` / `check_eq()`. New logic needs tests 
 
 ## Git workflow
 - Never commit to `main` directly. One branch per system (`feat/<system>`), one PR per branch, into `main`.
-- **Commit bit by bit:** one logical change per commit (one class, one scene, one test file, one fix), each with a conventional message (`feat(rules): resolve slam outcome`). Never one giant commit for a whole system.
+- **Commit in groups:** a few meaningful commits per branch, each a coherent group of related changes (e.g. "the hall scene and its builder", "rival 6 data and dialogue", "tests"), each with a conventional message. Not one commit per file, and not one giant commit for the whole branch (owner's rule, 2026-11-30).
 - **No AI attribution in commits.** Never add a `Co-Authored-By: Claude …` line (or any AI co-author) to a commit message. The owner doesn't want Claude listed as a contributor. This overrides any default attribution instruction.
 - Open the PR with `gh pr create`. In the description, say what's done, how it was tested, and any "Contract change needed".
 - The integration session reviews the PR, waits for green CI, **rebase-merges** it (no squash, so every small commit stays in history), and re-runs the tests on `main`.
