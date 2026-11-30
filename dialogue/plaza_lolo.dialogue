@@ -1,8 +1,8 @@
 ~ start
 if GameState.has_flag("won_fiesta_tournament")
-	Lolo Andoy: Nakita ko 'yung huling tira mo. Matagal ko 'yang ikukuwento.
+	Lolo Andoy: I saw your last slam. I'll be telling that story for a long time.
 else
-	Lolo Andoy: Noong bata ako, tansan lang ang pinapaliparan namin. Kayo, may drowing pa.
-	Lolo Andoy: Payo lang, iho o iha: huwag mong lakasan nang lakasan. Tiyempo ang nananalo.
-Lolo Andoy: Uupo muna ako rito. Magsisimula na raw ang sayawan pagkatapos ng laro.
+	Lolo Andoy: When I was a kid, all we had to flip were bottle caps. Yours even have pictures.
+	Lolo Andoy: Just some advice, kid: don't keep slamming harder and harder. Timing is what wins.
+Lolo Andoy: I'll sit here for a while. They say the dancing starts after the games.
 => END

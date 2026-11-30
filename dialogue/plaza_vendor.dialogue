@@ -1,8 +1,8 @@
 ~ start
 if GameState.has_flag("won_fiesta_tournament")
-	Aling Puring: Uy, kampeon! Libre ang bibingka mo ngayong gabi. Isa lang, ha.
+	Aling Puring: Hey, champion! Your bibingka's free tonight. Just one, okay.
 else
-	Aling Puring: Bibingka! Mainit pa, may itlog na maalat sa ibabaw.
-	Aling Puring: Kumain ka muna bago lumaban, anak. Mahirap tumira nang gutom.
-Aling Puring: Taon-taon akong nandito pag piyesta. Mas maingay lang ngayon dahil sa pogs.
+	Aling Puring: Bibingka! Still hot, with salted egg on top.
+	Aling Puring: Eat first before your match, dear. It's hard to slam on an empty stomach.
+Aling Puring: I'm here every year at fiesta time. It's just noisier now because of the pogs.
 => END
