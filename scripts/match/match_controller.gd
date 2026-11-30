@@ -73,6 +73,7 @@ func _ready() -> void:
 	rng.randomize()
 	_tuning_panel.bind(tuning)
 	_stake_picker.stake_chosen.connect(_on_stake_chosen)
+	_stake_picker.cancelled.connect(_on_stake_cancelled)
 	_top_picker.order_chosen.connect(_begin_match)
 	_hand_picker.hand_chosen.connect(_on_hand_chosen)
 	_slam_input.slam_committed.connect(_resolve)
@@ -175,6 +176,13 @@ static func tournament_result_text(opponent_name: String, mine: int, theirs: int
 		text += "\nPrize: %s (legendary pog, in your album) and %s (slammer)." % [
 				run.prize_pog().display_name, run.prize_slammer().display_name]
 	return text + "\nEveryone's staked pogs go back."
+
+
+## How far the hint for flag sits above its usual place: the slam hint clears the power meter.
+static func hint_lift(flag: StringName) -> float:
+	if flag != &"hint_slam":
+		return 0.0
+	return SlamInput.METER_BOTTOM_MARGIN + SlamInput.METER_SIZE.y + SlamInput.MARKER_OVERHANG
 
 
 ## Whether a bag of bag_size pogs covers the smallest stake the opponent accepts under house_rule.
@@ -283,11 +291,13 @@ func _show_hint(flag: StringName) -> void:
 		_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-		_hint.offset_top = -HINT_HEIGHT - HINT_MARGIN
-		_hint.offset_bottom = -HINT_MARGIN
+		# A line that wraps grows away from the meter, not onto it.
+		_hint.grow_vertical = Control.GROW_DIRECTION_BEGIN
 		_hint.offset_left = HINT_MARGIN
 		_hint.offset_right = -HINT_MARGIN
 		$UI.add_child(_hint)
+	_hint.offset_bottom = -HINT_MARGIN - hint_lift(flag)
+	_hint.offset_top = _hint.offset_bottom - HINT_HEIGHT
 	_hint.text = Onboarding.HINTS[flag]
 	_hint.show()
 
@@ -302,6 +312,12 @@ func _open_stake_picker() -> void:
 	_show_hint(&"hint_stake")
 	_menu.hide()
 	_stake_picker.open(_stake_pool(), MatchRules.stake_size(_npc.house_rule, 1))
+
+
+## Back from the stake picker to the pre-match screen; nothing has been staked yet.
+func _on_stake_cancelled() -> void:
+	Audio.play_sfx(Audio.SFX_UI_BACK)
+	_challenge(_npc)
 
 
 ## Out of this match: to the street, or to the test menu.

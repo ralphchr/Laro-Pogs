@@ -5,6 +5,8 @@ extends Control
 
 ## The player confirmed exactly n pogs (per_n * n under a house rule that stakes more), in bag order.
 signal stake_chosen(pogs: Array[PogData])
+## The player backed out without staking; the picker is already hidden.
+signal cancelled
 
 ## Side of a pog's face icon, in pixels.
 const SWATCH_SIZE := PogFaces.SIZE
@@ -37,10 +39,24 @@ static func auto_pick(bag: Array[PogData], n: int) -> Array[int]:
 func _ready() -> void:
 	_amount.value_changed.connect(func(_value: float) -> void: _update_confirm())
 	# A SpinBox's own arrows cannot take focus; these let a controller change n.
+	# Its text field would also trap the stick and arrows on the way to them, so only a click enters it.
+	_amount.get_line_edit().focus_mode = Control.FOCUS_CLICK
+	# Godot's own search can't get past the field, so the row is linked by hand.
+	var row: Array[Button] = [_less, _more, _auto_pick]
+	for i: int in row.size():
+		row[i].focus_neighbor_left = row[i].get_path_to(row[maxi(i - 1, 0)])
+		row[i].focus_neighbor_right = row[i].get_path_to(row[mini(i + 1, row.size() - 1)])
 	_less.pressed.connect(func() -> void: _amount.value -= 1)
 	_more.pressed.connect(func() -> void: _amount.value += 1)
 	_auto_pick.pressed.connect(_on_auto_pick)
 	_confirm.pressed.connect(_on_confirm)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed(&"ui_cancel"):
+		accept_event()
+		hide()
+		cancelled.emit()
 
 
 ## A pog's face art as a picker icon (real face_texture when set, else its drawn face).
