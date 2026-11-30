@@ -1,14 +1,14 @@
 ~ start
 if GameState.has_flag("beat_rival_2")
-	Tonton: Tinalo mo si Ate Rina?! Sige, ako naman! Ayoko ng maliit na taya.
+	Tonton: You beat Ate Rina?! Okay, my turn! No tiny bets.
 else
-	Tonton: Nanalo ka kay Jun-Jun, 'di ba? Pogi points 'yan.
-	Tonton: Pero dito sa court, malaki ang taya. Bawal duwag.
-Tonton: Taya tayo? Lima, anim, kahit ilan! Ikaw bahala.
-- Game, tayahan!
-	Tonton: Yan! Sabi ko na nga eh. Walang bawian ha!
+	Tonton: You beat Jun-Jun, right? Major cool points.
+	Tonton: But here on the court, we bet big. No chickens allowed.
+Tonton: Wanna bet? Five, six, as many as you like! Your call.
+- Game, let's bet!
+	Tonton: That's it! I knew it. No take-backs!
 	do SceneFlow.request_match("court_kid_2")
 	=> END
-- Pass muna.
-	Tonton: Duwag... biro lang! Balik ka pag handa ka na.
+- I'll pass for now.
+	Tonton: Chicken... just kidding! Come back when you're ready.
 	=> END
