@@ -116,3 +116,12 @@ func test_audio_buses_and_pause_action_exist() -> void:
 	check(AudioServer.get_bus_index(Audio.BUS_MUSIC) > 0, "Music bus")
 	check(AudioServer.get_bus_index(Audio.BUS_SFX) > 0, "SFX bus")
 	check(InputMap.has_action(&"pause"), "pause action")
+
+
+func test_personal_font_is_used_only_when_present() -> void:
+	var font := FontSetup.load_font()
+	if ResourceLoader.exists(FontSetup.FONT_PATH):
+		check(font != null, "the local font loads")
+		check_eq(ThemeDB.fallback_font, font, "it is every interface's font")
+	else:
+		check(font == null, "without the file the game keeps Godot's default font")

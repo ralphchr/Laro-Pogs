@@ -9,3 +9,6 @@
 import.log
 test.log
 .claude/worktrees/
+
+# Personal-use fonts: never published (their licence forbids it). The game uses them when present.
+assets/fonts/local/
