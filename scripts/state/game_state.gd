@@ -438,7 +438,8 @@ func _pogs_from(entries: Array) -> Array[PogData]:
 func _is_valid_save(data: Variant) -> bool:
 	if not data is Dictionary or not _is_number(data.get("version")) or data["version"] != _SAVE_VERSION:
 		return false
-	if not (data.get("player_name") is String and data.get("junk") is Dictionary
+	# A nameless game is replaced by the street's demo game (see World), so it can't be continued.
+	if not (data.get("player_name") is String and not data["player_name"].is_empty() and data.get("junk") is Dictionary
 			and data.get("flags") is Dictionary and data.get("npc_pogs") is Dictionary
 			and data.get("slammers") is Array and _is_number(data.get("equipped"))):
 		return false
