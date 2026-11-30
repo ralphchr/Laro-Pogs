@@ -25,7 +25,7 @@
 - Use the **godot-visual-verification** skill to capture at least three changed lines or screens and read them, so text still fits its box.
 - Never commit a driver or a modified `project.godot`.
 - **Owner's git rules (strict):**
-  - Commit bit by bit (e.g. one commit per dialogue file or per screen), with conventional messages.
+  - Commit in groups: a few meaningful commits (e.g. one per area's dialogue, or one per screen family), with conventional messages; not one per file.
   - **Never add a `Co-Authored-By` line or any Claude/AI attribution**, and no "Generated with Claude Code" in the PR. Never force-push.
   - Rebase onto the latest `origin/main` before the PR, and open the PR with `gh pr create`. Do not merge.
 - In the PR, list any Tagalog word you kept that isn't on the allowed list, with a reason.

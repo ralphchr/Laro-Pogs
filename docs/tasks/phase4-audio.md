@@ -47,7 +47,7 @@ Tests run synchronously. No `await`.
 Run a match and the street windowed with a temporary driver (godot-visual-verification skill), and confirm from the log that the sounds play with no errors. Describe how each placeholder sounds in the PR. Never commit the driver or a modified `project.godot`.
 
 ## Owner's git rules (strict)
-Commit bit by bit, one logical change per commit, conventional messages. **Never add a `Co-Authored-By` line or any Claude/AI attribution** to commits, and no "Generated with Claude Code" in the PR. Never force-push.
+Commit in groups: a few meaningful commits per branch, each a coherent group of related changes, with conventional messages; not one per file. **Never add a `Co-Authored-By` line or any Claude/AI attribution** to commits, and no "Generated with Claude Code" in the PR. Never force-push.
 
 ## Done when
 `tests/run.sh` is green, the sounds play without errors, the PR lists every call site and is marked PROVISIONAL for the sounds, and CI is green. Do not merge.

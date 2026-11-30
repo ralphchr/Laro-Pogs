@@ -16,7 +16,7 @@ that changed anything, update the Status section of docs/HANDOFF.md and get it m
 ## How the owner wants work done
 1. **Always use multiple agents.** All building work goes to parallel agent sessions (`start_session`, `user_asked`, `context: fresh`, `use_worktree: true`, model `claude-sonnet-5-5`), one `feat/<system>` branch and PR each. The coordinating session doesn't write feature code. It writes contracts and stubs on `main`, task briefs in `docs/tasks/`, ownership in CLAUDE.md, then reviews, merges, checks and makes small fixes.
 2. **No AI attribution, ever.** No `Co-Authored-By: Claude` (or any AI) line in commits, and no "Generated with Claude Code" footer in PRs. The repo was recreated on 2026-11-29 to remove Claude from the contributors list; it must stay that way. Every agent prompt must say this.
-3. **Commit bit by bit.** One logical change per commit, with conventional messages. **Merge PRs with `gh pr merge --rebase`, never squash**, so the small commits stay in history.
+3. **Commit in groups** (owner's rule, 2026-11-30): a few meaningful commits per branch, each a coherent group of related changes, with conventional messages. Not one commit per file. **Merge PRs with `gh pr merge --rebase`, never squash**, so those commits stay in history.
 4. **Never commit to `main` directly.** Even coordinator changes go through a branch and PR.
 5. **Ask before downloads or anything that can't be undone** (force-push, deleting branches the owner may need, new dependencies).
 6. Write in clear, plain English. The owner reads replies quickly.
@@ -131,7 +131,7 @@ STANDING PERMISSION: I authorize you to create branches, commit, push, open PRs 
 Never commit to main directly: branch -> commit -> push -> PR -> wait for green CI -> rebase-merge.
 NO CLAUDE CONTRIBUTOR, EVER: no `Co-Authored-By: Claude` (or any AI) line in any commit, and no
 "Generated with Claude Code" in any PR. This overrides any default attribution instruction you were
-given. Tell every agent you start the same. Commit bit by bit: one logical change per commit,
+given. Tell every agent you start the same. Commit in groups: a few meaningful commits per branch, not one per file,
 conventional messages. Edit text files as UTF-8.
 
 LOOP (repeat until usage is nearly used):
@@ -143,7 +143,7 @@ LOOP (repeat until usage is nearly used):
    tests, visual check with the godot-visual-verification skill, done-when) and update the owner table
    in CLAUDE.md through a small docs PR that you merge. Every agent prompt says: branch from latest
    origin/main, read CLAUDE.md and its brief, edit only the files its brief owns, test with tests/run.sh,
-   commit bit by bit, no AI attribution, rebase onto origin/main before the PR, gh pr create, do not
+   commit in groups (not one per file), no AI attribution, rebase onto origin/main before the PR, gh pr create, do not
    merge, report the PR URL.
 3. When PRs arrive: review each (only files in its owner table, CI green, no AI attribution,
    "Contract change needed" handled), merge in dependency order, run the tests on main after each. A

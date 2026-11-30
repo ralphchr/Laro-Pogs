@@ -26,7 +26,7 @@
 `tests/run.sh` stays green with `export_presets.cfg` present. Say in the PR how you checked the missing-templates failure without exporting.
 
 ## Owner's git rules (strict)
-Commit bit by bit, one logical change per commit, conventional messages. **Never add a `Co-Authored-By` line or any Claude/AI attribution** to commits, and no "Generated with Claude Code" in the PR. Never force-push. Never commit the templates, `build/`, or any exported file.
+Commit in groups: a few meaningful commits per branch, each a coherent group of related changes, with conventional messages; not one per file. **Never add a `Co-Authored-By` line or any Claude/AI attribution** to commits, and no "Generated with Claude Code" in the PR. Never force-push. Never commit the templates, `build/`, or any exported file.
 
 ## Done when
 The templates are installed, the preset and script are in the PR, nothing was exported, `tests/run.sh` is green, and CI is green. Do not merge.

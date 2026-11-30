@@ -16,7 +16,7 @@
 Keep the test fast: one seeded run in the test, and the big runs in a separate test file that prints the report.
 
 ## Owner's git rules (strict)
-Commit bit by bit, one logical change per commit, conventional messages. **Never add a `Co-Authored-By` line or any Claude/AI attribution** to commits, and no "Generated with Claude Code" in the PR. Never force-push.
+Commit in groups: a few meaningful commits per branch, each a coherent group of related changes, with conventional messages; not one per file. **Never add a `Co-Authored-By` line or any Claude/AI attribution** to commits, and no "Generated with Claude Code" in the PR. Never force-push.
 
 ## Done when
 `tests/run.sh` is green (and stays under about a minute longer than before), `docs/BALANCE.md` has the numbers and recommendations, the PR is open, and CI is green. Do not merge.
