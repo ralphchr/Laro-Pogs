@@ -18,18 +18,16 @@ Status section of docs/HANDOFF.md through a PR you merge.
 ```
 
 ## State (2026-11-30)
-- **Phases 1–4 of the plan are merged on `main`** (313 commits, tests green, CI green, no open PRs):
+- **Phases 1–4 of the plan and Phase 4 visual sign-off are merged on `main`** (320+ commits, tests green, CI green, no open PRs):
   - the match (slam, rules, 3D stack) and the vertical slice
   - phase 3 content: 7 areas, 6 rivals, the fiesta tournament, the ending, post-game rematches, 73 pog designs in 7 album sets
   - phase 4 polish: code-drawn pog faces, placeholder sounds with a music player, pause and settings menus, slam feel, **all text in English**, the owner's INKORIA font, a whole-game playthrough test with a balance report, and export setup
+  - phase 4 sign-off & fixes (PRs #60–#62): dialogue balloon grows upward / scrolls cleanly with responses stacked above; tournament board, tournament match flow, ending stills, bag Sets section, court (Rina), and school yard (Maricel) all verified on screen at 1920×1080 and 1280×720 with INKORIA 1.3×; stale remote branches `feat/creek` and `feat/plaza-finale` deleted
 - **Nothing has been exported** and no itch.io page exists. The owner said not to export yet.
-- **Nobody has hand-played the full game yet.** Only scripted and simulated runs.
+- **Nobody has hand-played the full game or listened to the placeholder audio yet.** Only scripted visual runs and simulated playthroughs.
 
 ## What to do now (no owner decision needed)
-Run these as separate agents on separate branches, each ending in a PR.
-1. **Dialogue box overflow.** The balloon (`scenes/npc/balloon.tscn`, `scripts/npc/dialogue_balloon.gd`) has a fixed height; with the enlarged INKORIA text, a line longer than two rows would overflow the screen. Make the balloon grow upward or scroll, and check the longest lines in `dialogue/*.dialogue`.
-2. **On-screen sign-off of what nobody has seen.** With the "Looking at the game" method below, look at the tournament board, a tournament match result and the ending, with INKORIA's larger text, and fix any clipping or overflow you find. Also look at the bag's Sets section, the court with Rina, and the school yard with Maricel. Fix small problems in the same PRs; list bigger ones in HANDOFF.
-3. **Housekeeping.** Remote branches `feat/creek` and `feat/plaza-finale` are heads of closed PRs and safe to delete once you've confirmed their commits are on `main` (`git log origin/main..origin/<branch>` shows only the rebased duplicates).
+All non-blocking polish and visual sign-off items are done. Remaining work waits on the owner's decisions below (or a hand playthrough by the owner).
 
 ## Wait for the owner (do not start these)
 - **Balance changes** from `docs/BALANCE.md` (fiesta fee or field, minimum stakes, a harder post-game, replaying ties, renewable junk). Ask which to apply; the fiesta grind matters most.
