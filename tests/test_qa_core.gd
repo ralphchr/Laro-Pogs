@@ -79,3 +79,11 @@ func _stake_picker() -> StakePicker:
 	var picker := (load("res://scenes/ui/stake_picker.tscn") as PackedScene).instantiate() as StakePicker
 	picker.notification(Node.NOTIFICATION_READY)
 	return picker
+
+
+## Back (Esc or B) did nothing on the pre-match and result screens.
+func test_cancel_leaves_only_from_a_menu_with_a_leave_button() -> void:
+	check(Match.cancel_leaves(true, true), "pre-match and result screens: back leaves")
+	check(not Match.cancel_leaves(true, false), "test menu's opponent list has nothing to leave")
+	check(not Match.cancel_leaves(false, true), "pickers and the slam: menu hidden, they own the key")
+	check(not Match.cancel_leaves(false, false), "hidden and no leave button")
