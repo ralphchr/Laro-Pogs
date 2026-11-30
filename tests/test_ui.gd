@@ -311,6 +311,69 @@ func test_match_pickers_keep_focus_rings_unclipped_and_spaced() -> void:
 			"SpinBox arrows are dark ink against the cream panel")
 
 
+func test_swatch_icon_returns_pog_face_and_respects_custom_art() -> void:
+	check_eq(StakePicker.SWATCH_SIZE, PogFaces.SIZE, "picker icon size matches PogFaces.SIZE")
+	var pog := PogCatalogue.make(&"jeepney")
+	check(StakePicker.swatch_icon(pog) == PogFaces.texture_for(pog),
+			"swatch_icon returns PogFaces.texture_for(pog)")
+	var custom_art := ImageTexture.create_from_image(Image.create(64, 64, false, Image.FORMAT_RGBA8))
+	pog.face_texture = custom_art
+	check(StakePicker.swatch_icon(pog) == custom_art,
+			"swatch_icon respects a custom pog.face_texture")
+
+
+func test_match_pickers_show_pog_faces_at_swatch_size_with_nearest_filter() -> void:
+	var custom := PogCatalogue.make(&"parol")
+	custom.face_texture = ImageTexture.create_from_image(Image.create(64, 64, false, Image.FORMAT_RGBA8))
+	var pogs: Array[PogData] = [
+		PogCatalogue.make(&"jeepney"),
+		PogCatalogue.make(&"taho"),
+		custom,
+		PogCatalogue.make(&"bakunawa"),
+	]
+
+	var stake: StakePicker = _spawn("stake_picker")
+	stake.open(pogs)
+	var stake_list := stake.get_node("%PogList") as VBoxContainer
+	check_eq(stake_list.get_child_count(), pogs.size(), "StakePicker builds one toggle per pog")
+	for i: int in pogs.size():
+		var toggle := stake_list.get_child(i) as CheckBox
+		check(toggle != null, "StakePicker row %d is a CheckBox" % i)
+		if toggle == null:
+			continue
+		check(toggle.icon == PogFaces.texture_for(pogs[i]),
+				"StakePicker row %d icon uses PogFaces.texture_for" % i)
+		check_eq(toggle.get_theme_constant(&"icon_max_width"), StakePicker.SWATCH_SIZE,
+				"StakePicker row %d caps icon width at SWATCH_SIZE" % i)
+		check_eq(toggle.texture_filter, CanvasItem.TEXTURE_FILTER_NEAREST,
+				"StakePicker row %d uses nearest texture filtering" % i)
+	stake.free()
+
+	var top: TopPicker = _spawn("top_picker")
+	top.open(pogs)
+	var top_list := top.get_node("%PogList") as VBoxContainer
+	check_eq(top_list.get_child_count(), pogs.size(), "TopPicker builds one row per pog")
+	for i: int in pogs.size():
+		var row := top_list.get_child(i) as HBoxContainer
+		var swatch := row.get_child(0) as TextureRect
+		check(swatch != null, "TopPicker row %d leads with a TextureRect" % i)
+		if swatch == null:
+			continue
+		check(swatch.texture == PogFaces.texture_for(pogs[i]),
+				"TopPicker row %d swatch uses PogFaces.texture_for" % i)
+		check_eq(swatch.expand_mode, TextureRect.EXPAND_IGNORE_SIZE,
+				"TopPicker row %d ignores raw texture size for layout" % i)
+		check_eq(swatch.stretch_mode, TextureRect.STRETCH_KEEP_ASPECT_CENTERED,
+				"TopPicker row %d keeps pog face aspect ratio centered" % i)
+		check_eq(swatch.custom_minimum_size, Vector2(StakePicker.SWATCH_SIZE, StakePicker.SWATCH_SIZE),
+				"TopPicker row %d sizes swatch to SWATCH_SIZE" % i)
+		check_eq(swatch.size_flags_vertical, Control.SIZE_SHRINK_CENTER,
+				"TopPicker row %d vertically centers swatch" % i)
+		check_eq(swatch.texture_filter, CanvasItem.TEXTURE_FILTER_NEAREST,
+				"TopPicker row %d uses nearest texture filtering" % i)
+	top.free()
+
+
 func check_near(actual: float, expected: float, message: String) -> void:
 	check(absf(actual - expected) < 0.0001, "%s (expected %s, got %s)" % [message, expected, actual])
 
