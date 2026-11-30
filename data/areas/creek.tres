@@ -9,4 +9,4 @@ display_name = "Creek"
 scene_path = "res://scenes/areas/creek.tscn"
 lighting = 1
 gate_flag = &"beat_rival_2"
-closed_hint = "Ayaw ka pang papuntahin sa sapa. Talunin mo muna si Rina sa court."
+closed_hint = "They won't let you go to the creek yet. Beat Rina at the court first."

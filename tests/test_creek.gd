@@ -130,7 +130,7 @@ func test_rival_5_data_and_dialogue() -> void:
 		return
 	var rival_3 := load("res://data/npcs/rival_3.tres") as NpcData
 	check_eq(data.house_rule, MatchEnums.HouseRule.TWO_SLAMS_MISS_HANDS, "house rule")
-	check_eq(data.surface_name, "Basang Lupa", "surface")
+	check_eq(data.surface_name, "Wet dirt", "surface")
 	check(data.surface_bonus != 0.0 and absf(data.surface_bonus) <= 0.05, "a small surface bonus")
 	check_eq(data.opponent.min_stake, 4, "min stake")
 	check_eq(data.opponent.max_stake, 8, "max stake")

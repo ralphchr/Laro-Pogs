@@ -9,4 +9,4 @@ display_name = "School Yard"
 scene_path = "res://scenes/areas/school_yard.tscn"
 lighting = 2
 gate_flag = &"beat_rival_2"
-closed_hint = "Naka-lock pa ang gate ng eskwela. Talunin mo muna ang kalaban sa court, saka ka papasukin."
+closed_hint = "The school gate is still locked. Beat the rival at the court first, then they'll let you in."

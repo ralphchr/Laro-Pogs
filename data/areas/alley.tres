@@ -9,4 +9,4 @@ display_name = "Alley"
 scene_path = "res://scenes/areas/alley.tscn"
 lighting = 1
 gate_flag = &"beat_rival_2"
-closed_hint = "May nakaharang na yero sa eskinita. Talunin mo muna si Rina sa court, saka ka padadaanin."
+closed_hint = "A sheet of roofing tin blocks the alley. Beat Rina at the court first, then you can get through."

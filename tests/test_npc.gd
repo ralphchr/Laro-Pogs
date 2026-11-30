@@ -52,7 +52,7 @@ func test_rival_1_rules_his_street() -> void:
 	check_eq(data.display_name, "Jun-Jun", "name")
 	check(data.is_rival, "is_rival")
 	check_eq(data.house_rule, MatchEnums.HouseRule.TWO_SLAMS, "house rule")
-	check_eq(data.surface_name, "Semento", "surface")
+	check_eq(data.surface_name, "Concrete", "surface")
 	check_eq(data.surface_bonus, 0.0, "surface bonus")
 	check_eq(data.opponent.resource_path, "res://data/opponents/rival_1.tres", "opponent")
 
@@ -90,7 +90,7 @@ func test_npc_scene_has_a_sprite_and_an_interactable() -> void:
 	var interactable := npc.get_node_or_null("Interactable") as Interactable
 	check(interactable != null, "Interactable child")
 	if interactable != null:
-		check_eq(interactable.prompt, "Kausapin", "prompt")
+		check_eq(interactable.prompt, "Talk", "prompt")
 		check(interactable.get_node_or_null("CollisionShape3D") is CollisionShape3D, "collision shape")
 	var sprite := npc.get_node_or_null("Sprite") as AnimatedSprite3D
 	check(sprite != null, "AnimatedSprite3D child")

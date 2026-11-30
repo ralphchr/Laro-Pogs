@@ -82,7 +82,7 @@ func test_street_has_spawn_spots_and_unique_pickups() -> void:
 	for pickup: JunkPickup in pickups:
 		check(pickup.pickup_id != &"" and not ids.has(pickup.pickup_id), "unique id: %s" % pickup.pickup_id)
 		check(pickup.kind in [&"bote", &"dyaryo", &"tansan"], "known kind: %s" % pickup.kind)
-		check_eq(pickup.prompt, "Pulutin", "pickup prompt")
+		check_eq(pickup.prompt, "Pick up", "pickup prompt")
 		ids[pickup.pickup_id] = true
 	street.free()
 
