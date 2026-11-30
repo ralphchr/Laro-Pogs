@@ -1,28 +1,28 @@
 ~ start
 if GameState.has_flag("won_fiesta_tournament")
-	Rina: Kampeon ng fiesta. Binilang ko ang bawat laban mo doon, {{GameState.player_name}}. Walang sablay sa bilang.
-	Rina: Kaya hindi na kita bibigyan ng madaling laban. Mintis, talo pa rin. Pero ngayon dalawang tira na kada turn.
-	Rina: Mas mabilis maubos ang tumpok. Dalawang tira, dalawang pagkakataong magkamali. Bilangin mong mabuti.
+	Rina: Fiesta champion. I counted every one of your matches there, {{GameState.player_name}}. Not one miscount.
+	Rina: So no more easy matches from me. A miss still loses. But now it's two slams a turn.
+	Rina: The stack runs out faster. Two slams, two chances to slip up. Count carefully.
 elif GameState.has_flag("beat_rival_2")
-	Rina: Ikaw pala. 'Yung nanalo sa'kin.
-	Rina: Binilang ko ulit 'yung huling laban natin. Hindi swerte 'yun. Magaling ka talaga.
-	Rina: Kung gusto mo pang lumayo: may bakuran sa school, tapos may eskinita sa likod ng palengke. Dun ka naman.
-	Rina: Pero kung gusto mo ng rematch, andito lang ako. Pareho pa rin ang rule. Mintis, talo.
+	Rina: It's you. The one who beat me.
+	Rina: I recounted our last match. That wasn't luck. You're really good.
+	Rina: If you want to go further, there's the school yard, and an alley behind the market. Try those next.
+	Rina: But if you want a rematch, I'm right here. Same rule. Miss and you lose.
 else
-	Rina: Ikaw 'yung tumalo kay Jun-Jun, 'di ba? Narinig ko.
-	Rina: Rina. Dito ako sa court.
-	Rina: Isa lang ang rule ko. Talo ang mintis.
-	Rina: Pag tumira ka tapos wala kang nabaliktad, hindi lang turn mo ang mawawala. Sa'kin na ang buong natitirang tumpok. Tapos ang laro.
-	Rina: Kaya hindi ako nagmamadali. Binibilang ko muna lahat bago ako tumira. Dapat ikaw din.
-	Rina: Pinturado 'tong semento, madulas. Mas madaling mabaliktad ang pog dito, para sa'ting dalawa. Konti lang 'yun.
+	Rina: You're the one who beat Jun-Jun, right? I heard.
+	Rina: I'm Rina. This court is my spot.
+	Rina: I only have one rule. A miss loses.
+	Rina: If you slam and nothing flips, you don't just lose your turn. The whole rest of the stack is mine. Game over.
+	Rina: So I don't rush. I count everything before I slam. You should too.
+	Rina: This concrete is painted, so it's slippery. Pogs flip a bit easier here, for both of us. Only a little.
 if GameState.has_flag("beat_rival_2")
-	Rina: Ano, bawi? Apat hanggang walo ang tinatanggap ko.
+	Rina: So, a rematch? I'll take bets of four to eight.
 else
-	Rina: Laro tayo? Apat hanggang walo ang tinatanggap ko.
-- Sige. Bilangan na.
-	Rina: Okay. Dahan-dahan lang. Walang nagmamadali dito.
+	Rina: Want to play? I'll take bets of four to eight.
+- Okay. Start counting.
+	Rina: Okay. Nice and slow. Nobody's in a hurry here.
 	do SceneFlow.request_match("rival_2")
 	=> END
-- Hindi pa ako handa.
-	Rina: Sige lang. Hindi naman ako aalis. Dito lang ako, nagbibilang.
+- I'm not ready yet.
+	Rina: That's fine. I'm not going anywhere. I'll be right here, counting.
 	=> END

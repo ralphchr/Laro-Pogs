@@ -73,7 +73,7 @@ func test_rival_2_dialogue_follows_the_flags() -> void:
 	var source := FileAccess.get_file_as_string(DIALOGUE_DIR + "/rival_2.dialogue")
 	check(source.contains("GameState.has_flag(\"beat_rival_2\")"), "rival_2 reacts to beating her")
 	check(source.contains("request_match(\"rival_2\")"), "rival_2 starts her match")
-	check(source.contains("school") and source.contains("eskinita"), "after the win she points to the school yard and the alley")
+	check(source.contains("school") and source.contains("alley"), "after the win she points to the school yard and the alley")
 	var jun_jun := FileAccess.get_file_as_string(DIALOGUE_DIR + "/rival_1.dialogue")
 	check(jun_jun.contains("court"), "Jun-Jun sends the player to the court")
 	var reactions := 0
