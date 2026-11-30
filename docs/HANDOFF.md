@@ -41,7 +41,7 @@ that changed anything, update the Status section of docs/HANDOFF.md and get it m
   4. Polish and release.
 
 ## Status (update this)
-_Last updated: 2026-11-29 by the coordinating session._
+_Last updated: 2026-11-30 by the coordinating session._
 
 **Merged on `main`:**
 - **Phase 1:** a playable match (rules, AI, slam input, 3D stack, tuning panel).
@@ -109,16 +109,27 @@ _Last updated: 2026-11-29 by the coordinating session._
 **Phase 4 work merged (2026-11-30).** All game text is English (#50, #52, #53; world-painted signs stay Tagalog). The owner's INKORIA font is used for interface text and enlarged 1.3× (#51, #56); its licence is personal use only, so the file stays git-ignored in `assets/fonts/local/` and is left out of exports. Slam feel: hit-stop, squash, dust, small shake (#55). Export **setup** only (#54): templates installed in `%APPDATA%\Godot\export_templates.6.2.stable\`, a preset, `tools/export.sh`, and an itch.io draft in `docs/ITCH.md`. **Nothing has been exported; the owner said not to yet.** Whole-game playthrough tests and `docs/BALANCE.md` (#57).
 - **Balance headlines (`docs/BALANCE.md`, nothing applied):** a practiced player beats every rival and wins the fiesta in all 900 runs. Rivals sit at 44–62% of decided matches. Matches run **short** (Rina, Nonoy and three post-game rivals average under 4 slams). **The fiesta is a grind:** a 20-common fee against a ~1 in 6 chance to win means 4–6 entries and 135–265 grind matches. Post-game rematches are barely harder. Junk doesn't renew. Recommendations: soften the fiesta (fee or field), raise min stakes for rivals 1, 2 and 5, a bigger post-game bump, replay ties, renewable junk.
 
+**Phase 4 on-screen sign-off, dialogue overflow fix, and housekeeping done (2026-11-30).** PRs #60 (`fix/signoff-fiesta`), #61 (`fix/signoff-world-bag`), and #62 (`fix/dialogue-overflow`) are rebase-merged into `main` (`21412ac`, tests and CI green on `main`, no open PRs). Remote branches `feat/creek` and `feat/plaza-finale` were confirmed fully present on `main` and deleted.
+- **Dialogue balloon overflow (#62):** Replaced the fixed-height bottom box and hardcoded response offsets with a bottom-anchored `Stack` (`VBoxContainer`) that keeps short 1–2 row lines at 194 px, grows upward cleanly up to 45% of viewport height (reserving top headroom above visible responses), switches `DialogueLabel` to internal scrolling (`ui_up`/`ui_down`, wheel, scrollbar) if an extreme line exceeds the cap, and shrinks back cleanly on short lines. Scanned and tested all 25 `dialogue/*.dialogue` files (242 lines) with a max 12-char player name at both 1920×1080 and 1280×720, and visually verified short lines, longest standalone lines, longest lines with responses, and overflow scroll behavior with INKORIA 1.3×.
+- **Fiesta tournament, match flow, and ending sign-off (#60):** Visually inspected 18 states at both 1920×1080 and 1280×720 with INKORIA 1.3× (tournament board before entry/empty bag/quarterfinals/semifinals/finals/knocked-out/champion; tournament match pre-match normal & thin-bag, in-match HUD + stack + slam meter, win/tie/finals-win/loss results; all 4 ending stills with captions and buttons). Fixed two layout issues: grouped `%Enter`, `%Play`, and `%Close` on `TournamentScreen` into one centered `HBoxContainer` row (fixing a 734 px vertical overflow at 720p) and widened `Match` menu's `UI/Menu/Panel/Box` from 480 to 560 px to prevent awkward single-word orphan wraps. Ending stills, captions, contrast, and buttons all passed clean.
+- **Bag Sets, basketball court, and school yard sign-off (#61):** Visually inspected at both 1920×1080 and 1280×720 with INKORIA 1.3×. Fixed three issues: wrapped `BagScreen`'s `SetsList` in a `ScrollContainer` (`SetsScroll`) with an `HSeparator` and `autowrap_mode = 3` on `SetMessage` (fixing 720p vertical overflow and slammer bleed), equalized `SlammerColumn` stretch ratio to 1.0 (fixing `Champion's Pamato` truncation at 720p), and shifted the school yard bell post and shade tree left canopy cluster in `school_yard_builder.gd` so foliage no longer buries the brass bell. The basketball court with Rina, Lando, Tonton, morning lighting, props, and prompts passed clean.
+- **Minor non-blocking notes from sign-off (not changed):** (1) INKORIA lacks the `—` em-dash glyph, so empty bracket slots fall back to the default font (readable and no longer overflows). (2) In `scenes/flow/world.tscn`, the top-left `HUD` label has no backdrop and can look slightly thin over busy roof/sky textures with INKORIA. (3) World-painted exit signs mix English and Tagalog across areas (`STREET`/`ALLEY`/`COURT`/`HALL`/`PLAZA` vs `ESKWELA`/`ESKINITA`/`SAPA`).
+
 **Owner may veto (all in the PRs):** pog names and sets (PR #22), Rina (#21), Maricel and the yard's rainy light (#23). Open decisions for the owner: (1) house rules of rivals 5 (creek) and 6 (hall); (2) `CHOOSE_TOP`: the player's pogs on top of the opponent's (now) or interleaved (only `MatchRules.build_stack` changes); (3) Legends set length (move a rare or legendary out of `AlbumSets._SETS` if too long).
 
 **Known open points:**
 - **Balance:** the GDD's ~70% win-rate gate can't be reached by tuning, because ~17% of matches end in ties. Among decided matches a practiced player wins ~68%. The owner kept the current tuning; whether to count decided matches only is their call.
-- Still later (phase 4, polish and release, GDD §10): pog face art, audio, playtesting and balance, export builds.
+- **Audio & hand play:** nobody has listened to the placeholder sounds or hand-played the full game from start to finish yet (only scripted visual sign-off and simulated playthrough runs).
 
 ## Next steps
-1. **Phase 4 check:** tests are green and every wave is merged. Left for a full sign-off: one on-screen run with sound, faces and the larger INKORIA text through the tournament board and the ending (not seen yet). The dialogue balloon is a fixed height, so a line longer than two rows would overflow.
-2. **The owner decides:** which balance recommendations in `docs/BALANCE.md` to apply (the fiesta grind matters most); the provisional rules, names and code-made faces and sounds listed below; when to export (`tools/export.sh`); a public or paid release needs INKORIA's commercial licence or another font.
-3. **After that:** apply the chosen balance changes as agent tasks, add the owner's own art and sound, and export and publish when told.
+1. **The owner decides (blocking further work):**
+   - Which balance recommendations in `docs/BALANCE.md` to apply (the fiesta grind matters most: softening the field or entry fee, raising min stakes for rivals 1/2/5, bigger post-game bump, replaying ties, renewable junk, blind pack pricing).
+   - Whether to keep or change the provisional house rules (rivals 5 & 6, post-game rematches), rival/NPC names and looks, and `CHOOSE_TOP` stacking order.
+   - Real pog face art (`PogData.face_texture`), recorded slam SFX (`audio/sfx/<id>.ogg`), and music (`audio/music/<track>.ogg`).
+   - Font licensing for a public/paid release (INKORIA commercial licence or replacement font).
+   - Whether to address the minor sign-off polish notes above (HUD backdrop, exit-sign wording consistency).
+   - When to export (`tools/export.sh`) and publish on itch.io.
+2. **After the owner decides:** apply chosen balance and polish changes as parallel agent branches, drop in the owner's art/audio/font assets, run a hand playthrough, and export/publish when told.
 
 ## Autopilot prompt for the next session or account
 Paste this into a new coordinating session. It runs on its own until the 5-hour usage limit is nearly used, then hands over.
