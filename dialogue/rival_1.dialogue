@@ -1,25 +1,25 @@
 ~ start
 if GameState.has_flag("won_fiesta_tournament")
-	Jun-Jun: Uy, kampeon! Nabalita sa buong kalye na nanalo ka sa fiesta, {{GameState.player_name}}.
-	Jun-Jun: Hindi ako galit. Nainggit lang nang konti. Konti lang!
-	Jun-Jun: Pero ako pa rin ang hari ng kalyeng 'to, kampeon ka man o hindi. Rematch tayo!
-	Jun-Jun: Dalawang tira pa rin, sa semento. Pero pag nagmintis ka, sa'kin na ang buong natitirang tumpok. Pang-kampeon 'to.
+	Jun-Jun: Hey, champ! The whole street heard you won at the fiesta, {{GameState.player_name}}.
+	Jun-Jun: I'm not mad. Just a little jealous. Just a little!
+	Jun-Jun: But I'm still the king of this street, champion or not. Rematch!
+	Jun-Jun: Still two slams, on concrete. But miss, and the whole rest of the stack is mine. Champion rules.
 elif GameState.has_flag("beat_rival_1")
-	Jun-Jun: O, si {{GameState.player_name}}. Yung naka-tsamba sa'kin.
-	Jun-Jun: Pawis lang kamay ko nu'n, ha. Bawi ako ngayon!
-	Jun-Jun: Dalawang tira pa rin, sa semento. Walang nagbago.
-	Jun-Jun: Kung gusto mo ng mas matindi, sa court ka pumunta. Dun si Rina. Mas malupit 'yun sa'kin, 'wag mong sasabihing sinabi ko 'yan.
+	Jun-Jun: Oh, it's {{GameState.player_name}}. The one who got lucky against me.
+	Jun-Jun: My hands were just sweaty that time. I'm getting you back today!
+	Jun-Jun: Still two slams, on concrete. Nothing's changed.
+	Jun-Jun: Want something tougher? Go to the court. Rina's there. She's even better than me, and don't you dare tell her I said that.
 else
-	Jun-Jun: Uy, bagong kalaban. Ikaw si {{GameState.player_name}}, 'di ba?
-	Jun-Jun: Ako ang hari ng kalyeng 'to. Wala pang tumatalo sa'kin.
-	Jun-Jun: May rule ako dito. Dalawang tira.
-	Jun-Jun: Kada turn, dalawang beses kang titira bago lumipat. Pati ako.
-	Jun-Jun: Semento pa 'to. Walang daya, walang palusot.
-Jun-Jun: Ano, laban ka? For keeps!
-- Game. Laban!
-	Jun-Jun: Walang bawian, ha. Pag nakuha ko, akin na.
+	Jun-Jun: Hey, a new challenger. You're {{GameState.player_name}}, right?
+	Jun-Jun: I'm the king of this street. Nobody's beaten me yet.
+	Jun-Jun: I've got a rule here. Two slams.
+	Jun-Jun: Every turn, you slam twice before we switch. Me too.
+	Jun-Jun: And we're on concrete. No cheating, no excuses.
+Jun-Jun: So, you playing? For keeps!
+- Game. Bring it on!
+	Jun-Jun: No take-backs, okay? Whatever I win is mine.
 	do SceneFlow.request_match("rival_1")
 	=> END
-- Saka na muna.
-	Jun-Jun: Takot ka lang! Sige, mag-practice ka muna.
+- Some other time.
+	Jun-Jun: You're just scared! Fine, go practice first.
 	=> END

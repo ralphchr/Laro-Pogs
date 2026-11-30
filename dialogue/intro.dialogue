@@ -1,9 +1,9 @@
 ~ start
-Nanay: {{GameState.player_name}}! Bangon na! Lumalamig na ang sinangag!
-First day of bakasyon. No uniform, no assignment, no excuses.
-You grab your supot of pogs from under the pillow and count them. Twice.
-Neneng: {{GameState.player_name}}! Narinig mo ba?
-Neneng: Wala pa ring nakakatalo kay Jun-Jun dito sa kalye natin!
+Mom: {{GameState.player_name}}! Get up! Your garlic rice is getting cold!
+First day of summer vacation. No uniform, no homework, no excuses.
+You grab your bag of pogs from under the pillow and count them. Twice.
+Neneng: {{GameState.player_name}}! Did you hear?
+Neneng: Still nobody on our street has beaten Jun-Jun!
 Jun-Jun. Undefeated. And probably very loud about it.
-You slip on your tsinelas. Time to go and see.
+You slip on your flip-flops. Time to go and see.
 => END

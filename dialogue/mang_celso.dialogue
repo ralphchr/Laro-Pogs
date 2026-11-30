@@ -1,8 +1,8 @@
 ~ start
-Mang Celso: Bote, dyaryo! Bote, dyaryooo!
-Mang Celso: O, {{GameState.player_name}}. May kalakal ka ba para sa'kin?
-Mang Celso: Daming nakakalat sa kalyeng 'to. Bote, tansan, lumang dyaryo.
-Mang Celso: Silip-silipin mo sa tabi-tabi. Sayang naman.
-Mang Celso: Dalhin mo rito, papalitan ko ng pogs.
+Mang Celso: Bottles, newspapers! Bottles, newspaaapers!
+Mang Celso: Oh, {{GameState.player_name}}. Got any junk for me?
+Mang Celso: So much lying around this street. Bottles, bottle caps, old newspapers.
+Mang Celso: Have a look in the nooks and corners. Shame to let it go to waste.
+Mang Celso: Bring it here and I'll trade you pogs for it.
 do SceneFlow.open_screen("magbobote")
 => END
