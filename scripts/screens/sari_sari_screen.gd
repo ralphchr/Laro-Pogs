@@ -48,6 +48,8 @@ func _refresh() -> void:
 	for slammer: SlammerData in stock:
 		_slammers.add_child(_slammer_row(slammer, value))
 	_link_columns([[_buy_pack], _buttons_in(_slammers)])
+	if _buy_pack.disabled and is_inside_tree() and _buy_pack.has_focus():
+		_focus_first()
 
 
 func _rebuilt_lists() -> Array[Node]:
