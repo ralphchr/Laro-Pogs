@@ -104,6 +104,9 @@ _Last updated: 2026-11-29 by the coordinating session._
 - **Pause and settings:** Esc or Start opens Resume, Bag, Settings, and Save and quit to title. Settings (music, SFX, fullscreen) are kept in `user://settings.cfg`, and the title has a Settings button.
 - Nobody has listened to the placeholder sounds or hand-played with the faces yet.
 
+**Phase 4 work merged (2026-11-30).** All game text is English (#50, #52, #53; world-painted signs stay Tagalog). The owner's INKORIA font is used for interface text and enlarged 1.3× (#51, #56); its licence is personal use only, so the file stays git-ignored in `assets/fonts/local/` and is left out of exports. Slam feel: hit-stop, squash, dust, small shake (#55). Export **setup** only (#54): templates installed in `%APPDATA%\Godot\export_templates.6.2.stable\`, a preset, `tools/export.sh`, and an itch.io draft in `docs/ITCH.md`. **Nothing has been exported; the owner said not to yet.** Whole-game playthrough tests and `docs/BALANCE.md` (#57).
+- **Balance headlines (`docs/BALANCE.md`, nothing applied):** a practiced player beats every rival and wins the fiesta in all 900 runs. Rivals sit at 44–62% of decided matches. Matches run **short** (Rina, Nonoy and three post-game rivals average under 4 slams). **The fiesta is a grind:** a 20-common fee against a ~1 in 6 chance to win means 4–6 entries and 135–265 grind matches. Post-game rematches are barely harder. Junk doesn't renew. Recommendations: soften the fiesta (fee or field), raise min stakes for rivals 1, 2 and 5, a bigger post-game bump, replay ties, renewable junk.
+
 **Owner may veto (all in the PRs):** pog names and sets (PR #22), Rina (#21), Maricel and the yard's rainy light (#23). Open decisions for the owner: (1) house rules of rivals 5 (creek) and 6 (hall); (2) `CHOOSE_TOP`: the player's pogs on top of the opponent's (now) or interleaved (only `MatchRules.build_stack` changes); (3) Legends set length (move a rare or legendary out of `AlbumSets._SETS` if too long).
 
 **Known open points:**
@@ -111,10 +114,9 @@ _Last updated: 2026-11-29 by the coordinating session._
 - Still later (phase 4, polish and release, GDD §10): pog face art, audio, playtesting and balance, export builds.
 
 ## Next steps
-1. **English text first** (owner's request, 2026-11-30): start the three branches in `docs/tasks/phase4-english.md` (`feat/english-dialogue-a`, `-b`, `feat/english-ui`) when the 5-hour window is at 55% or less; review and merge. The owner's rule replaces GDD §2's Taglish: English with only untranslatable Tagalog words.
-2. **Phase 4 wave B** (briefs merged): start `feat/slam-feel` and `feat/playthrough` (when the 5-hour window is at 55% or less), review, merge. Also start `feat/export-setup` (`phase4-export.md`): the owner approved downloading the export templates (2026-11-30) but said **do not export the game yet**, so it only installs the templates and adds the preset, script and itch.io draft.
-3. **When wave B is merged:** check phase 4 (tests, a full on-screen run with sound and faces). **Exporting the game waits for the owner's word**; then the owner's own art and sound, and publishing on itch.io (the owner's step).
-4. **The owner decides** (not blocking): provisional house rules for rivals 5 and 6 and every post-game rule (#31, #37, #36; Nonoy's and Rina's rematches are weak); names and looks (Biboy, Nonoy, Tessie, Kagawad Liza); `CHOOSE_TOP` order; Legends set length; the code-made pog faces and sounds (#43, #44). The remote branches `feat/creek` and `feat/plaza-finale` (heads of closed PRs #28 and #30) are safe to delete.
+1. **Phase 4 check:** tests are green and every wave is merged. Left for a full sign-off: one on-screen run with sound, faces and the larger INKORIA text through the tournament board and the ending (not seen yet). The dialogue balloon is a fixed height, so a line longer than two rows would overflow.
+2. **The owner decides:** which balance recommendations in `docs/BALANCE.md` to apply (the fiesta grind matters most); the provisional rules, names and code-made faces and sounds listed below; when to export (`tools/export.sh`); a public or paid release needs INKORIA's commercial licence or another font.
+3. **After that:** apply the chosen balance changes as agent tasks, add the owner's own art and sound, and export and publish when told.
 
 ## Autopilot prompt for the next session or account
 Paste this into a new coordinating session. It runs on its own until the 5-hour usage limit is nearly used, then hands over.
