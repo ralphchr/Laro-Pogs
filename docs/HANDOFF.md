@@ -119,6 +119,8 @@ _Last updated: 2026-11-30 by the coordinating session._
 - **Balance applied (#64, report in `docs/BALANCE.md`):** fiesta entry fee 20 → 10 commons and a mixed field (3 rivals + 4 residents), which cut the fiesta grind about 70% (mean entries to win 4.2–4.3 for careful and bold play, 3.0 for geared); min stakes raised for Jun-Jun (3), Rina (5), Nonoy (5) and their post-game versions; harder post-game rematches (accuracy up for all six rivals), now a clean ladder. Match length sits on the GDD target (4.08–5.77 slams in bold play). **Not applied:** replaying ties and renewable junk (junk now exists in four more areas but is still a one-time supply), and blind pack pricing.
 - **Sign-off notes handled:** the HUD backdrop and the exit-sign wording are done (#65, #68). Still open: INKORIA has no `—` glyph, so empty bracket slots use the default font (readable).
 
+**Phase 5 progress (2026-12-01):** Task A onboarding and credits merged (#71: How to play and Credits screens from the title and the pause menu, real key bindings, one-time hints for the stake picker, bato-bato-pik and the slam; credits name INKORIA only when the font is present, with no author name yet). Task C ambient street games merged (#72: sipa on the court, holen and patintero in the school yard, teks in the alley, patintero at the plaza edge; background only, never playable; crouches are squashed sprites until the owner's art). **Task B whole-game QA is not done:** its first agent was stopped; its worktree `.claude/worktrees/agent-ad6dbe908f5e8cc7a` holds only a temporary driver (`qa_tmp/`, an edited `project.godot`), nothing committed. QA must also check: the hint strip against the slam power meter in a real match, and the plaza's and yard's ambient groups on screen.
+
 **Phase 5 (completion) started 2026-12-01.** The owner said to finish the game in the coordinator's terms. An audit found no tutorial or controls help, no credits (Dialogue Manager is MIT), no whole-game test through real inputs, and the GDD's ambient street games present only as piko. `docs/PHASE5.md` has three tasks on three branches: `feat/onboarding`, `feat/qa-playthrough`, `feat/ambient-games`. Still off limits: export, publishing, the owner's own art and sound.
 
 **Owner may veto (all in the PRs):** pog names and sets (PR #22), Rina (#21), Maricel and the yard's rainy light (#23). Open decisions for the owner: (1) house rules of rivals 5 (creek) and 6 (hall); (2) `CHOOSE_TOP`: the player's pogs on top of the opponent's (now) or interleaved (only `MatchRules.build_stack` changes); (3) Legends set length (move a rare or legendary out of `AlbumSets._SETS` if too long).
@@ -128,6 +130,7 @@ _Last updated: 2026-11-30 by the coordinating session._
 - **Audio & hand play:** nobody has listened to the placeholder sounds or hand-played the full game from start to finish yet (only scripted visual sign-off and simulated playthrough runs).
 
 ## Next steps
+0. **Finish phase 5 Task B** (`docs/PHASE5.md`): whole-game QA through the real UI with keyboard and controller input, `docs/QA.md`, fixes for severe bugs. Then phase 5 is done.
 1. **The owner decides** (nothing here blocks building):
    - the remaining balance ideas (replay ties, renewable junk, blind pack price)
    - the provisional house rules (rivals 5 and 6, post-game), names and looks, and `CHOOSE_TOP` order
