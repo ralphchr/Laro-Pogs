@@ -93,7 +93,7 @@ _Last updated: 2026-11-29 by the coordinating session._
 
 **Wave 4 done and merged (2026-11-30). Phase 3's content is complete.** Contracts PR #34: `AreaData.also_requires` and `required_flags()` (`SceneFlow.is_open` checks every flag); `NpcData.postgame_house_rule` and `postgame_opponent`. Then #35, #36 and #37 (run as background sub-agents, because the app won't start sessions from an automated wake-up). Tests and CI green on `main`.
 - **Barangay hall + rival 6, Tessie** (exit from the alley's east wall, `RAINY_AFTERNOON` as a lit room, opens only with rivals 3, 4 and 5 beaten): the barangay secretary's daughter, a gracious host who insists on fair play. `DOUBLE_CHOOSE_TOP` (provisional), baldosa +0.02, stakes 2–4 pairs. Sim: 5.3 slams, 44.2% of decided won, the hardest rival (a test checks this). Her win line sends the player to Kagawad Liza at the plaza. Residents Rommel and Cherry. The alley's end walls are now 1.3 m.
-- **Handed-over pogs animate** (#35): after a miss under a miss-hands rule, the stack slides to the receiver (player = bottom of the screen). Stack demo keys M and O. Not checked in a real match: the pile could touch the match HUD at the bottom.
+- **Handed-over pogs animate** (#35): after a miss under a miss-hands rule, the stack slides to the receiver (player = bottom of the screen). Stack demo keys M and O. Checked in a real match (PR #39): it stays clear of the HUD and the slam meter.
 - **Post-game rematches** (#36): after `won_fiesta_tournament`, rivals use `postgame_house_rule` and `postgame_opponent`, the pre-match card says "Harder rematch", and each rival has post-game lines. PROVISIONAL: Jun-Jun and Rina get `TWO_SLAMS_MISS_HANDS`; Maricel and Biboy `DOUBLE_CHOOSE_TOP`; Nonoy `DOUBLE_STACK` (drops his signature rule: a truly harder one needs a new rule); Tessie `TWO_SLAMS_MISS_HANDS`. Rina's rematch is barely harder (win rate only 0.7 points lower).
 - **Checked on screen by the coordinator:** with all gates open, a driver travelled street → court → school yard → alley → creek → hall → plaza. Every trip worked, there were no script errors, and each area showed its residents and exit signs.
 
@@ -105,7 +105,7 @@ _Last updated: 2026-11-29 by the coordinating session._
 
 ## Next steps
 1. **The owner decides** (all provisional work is in the PRs): house rules of rivals 5 and 6 and every post-game rule (#31, #37, #36; Nonoy's and Rina's rematches are weak); rival names and looks (Biboy #29, Nonoy #31, Tessie #37, Kagawad Liza #32); `CHOOSE_TOP` order; Legends set length. Then a full playtest.
-2. **Small fixes that need no decision** (one agent): make `Bracket._ROUND_NAMES` public and use it in the tournament board; check in a real match that the handed-over pile doesn't hide the match HUD (move it if it does). The remote branches `feat/creek` and `feat/plaza-finale` are heads of the closed PRs #28 and #30, safe for the owner to delete.
+2. **Small fixes: done** (PR #39): `Bracket.ROUND_NAMES` is public and used by the board. In a real match against Rina, the handed-over pile stays clear of the HUD and the slam meter (checked on screen), so no change. The remote branches `feat/creek` and `feat/plaza-finale` are heads of the closed PRs #28 and #30, safe for the owner to delete.
 3. **Phase 4 (polish and release) starts only when the owner says so.** Plan it in a `docs/PHASE4.md` first.
 
 ## Autopilot prompt for the next session or account
