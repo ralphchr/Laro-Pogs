@@ -31,7 +31,7 @@ Each has a regression test in `tests/test_qa_core.gd`.
 | Moderate | Bag screen (`scripts/screens/`) | The Sets list (208 px in a 136 px view with INKORIA) never scrolls by keyboard or controller: it holds nothing focusable. The last sets can only be seen with a mouse wheel. | B2 |
 | Minor | Bag screen (`scripts/screens/`) | Tab / I / Y open the bag but don't close it (Esc / B and Close do). | B2 |
 | Minor | Match | No pause or quit during a match: Esc / Start do nothing. Closing the window loses only the unfinished match (the stake is still in the last save). A new feature, so left alone. | owner's call |
-| Minor | Match | Esc / B do nothing on the pre-match and result screens; their buttons work. | later |
+| Minor | Match | Esc / B do nothing on the pre-match and result screens; their buttons work. | **fixed** in #76 (Esc / B now leave, like the leave button) |
 
 ## Checked and fine
 - No `SCRIPT ERROR` from the game in any run. (Godot's leaked-resource messages appear when the driver quits.)
