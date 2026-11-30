@@ -1,14 +1,14 @@
 ~ start
 if GameState.has_flag("beat_rival_4")
-	Pia: Natalo mo si Kuya Biboy? Ayun, pinapakinis niya ulit 'yung mesa.
+	Pia: You beat Kuya Biboy? So that's why he's sanding the table again.
 else
-	Pia: Shh, tulog 'yung pusa doon sa dulo, sa may kahon. Dahan-dahan lang.
-	Pia: Si Kuya Biboy 'yung nasa mesa. Siya rin nag-ayos ng bangko namin.
-Pia: Nag-aaral pa lang ako mag-pogs. Gusto mo akong kalaban?
-- Sige, laro tayo.
-	Pia: Yay! Konti lang ang taya ko, ha.
+	Pia: Shh, the cat's asleep down at the end, by the boxes. Tiptoe.
+	Pia: That's Kuya Biboy at the table. He fixed our bench too.
+Pia: I'm still learning pogs. Want to play against me?
+- Sure, let's play.
+	Pia: Yay! I'm only staking a few, okay.
 	do SceneFlow.request_match("alley_kid_1")
 	=> END
-- Mamaya na lang.
-	Pia: Okay. Hahanapin ko muna 'yung isa pang pusa.
+- Maybe later.
+	Pia: Okay. I'll go look for the other cat first.
 	=> END

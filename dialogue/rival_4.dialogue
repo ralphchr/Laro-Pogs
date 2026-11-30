@@ -1,27 +1,27 @@
 ~ start
 if GameState.has_flag("won_fiesta_tournament")
-	Biboy: Kampeon! {{GameState.player_name}}, halika, halika. Pinahaba ko 'yung mesa, para sa'yo 'yan.
-	Biboy: Nadagdagan ng plywood, tapos kinuha ko 'yung kahoy sa likod ng bahay. Dobleng tore na rito.
-	Biboy: Ikaw pa rin ang mag-aayos ng ibabaw, pero doble na ang kailangan mong ayusin. Mahirap 'yan, kampeon ka man.
+	Biboy: Champion! {{GameState.player_name}}, come here, come here. I made the table longer, just for you.
+	Biboy: I added some plywood, then took the wood from behind our house. It's double towers here now.
+	Biboy: You still arrange the top, but now there's twice as much to arrange. That's hard, champion or not.
 elif GameState.has_flag("beat_rival_4")
-	Biboy: O, {{GameState.player_name}}. Nilagyan ko ng bagong pako 'yung mesa mula nung tinalo mo 'ko.
-	Biboy: Hindi naman mesa ang may sala. Tiningnan ko lang, para sigurado.
-	Biboy: Ganun pa rin dito. Ikaw ang pipili ng ibabaw.
+	Biboy: Oh, {{GameState.player_name}}. I put new nails in the table since you beat me.
+	Biboy: It's not the table's fault. I just checked it, to be sure.
+	Biboy: Same as always here. You pick what goes on top.
 else
-	Biboy: Sandali lang, isisingit ko lang 'tong karton sa paa ng mesa... Ayan. Pantay na.
-	Biboy: Ako si Biboy. Ako gumawa nitong mesa, galing sa tira-tirang plywood.
-	Biboy: Dito sa mesa ko, ikaw ang mag-aayos. Bago tayo magsimula, pipiliin mo kung aling pog mo ang nasa ibabaw.
-	Biboy: Walang balasa. Nasa taas lahat ng taya mo, nasa ilalim ang akin.
-	Biboy: 'Yung pinakataas, 'yun ang pinakamadaling bumaliktad. Kaya 'wag mong ipatong doon 'yung ayaw mong mawala.
-	Biboy: Matalbog din ang plywood. Mas madaling tumihaya ang pogs, sa'yo man o sa'kin.
+	Biboy: Just a sec, I'll slip this cardboard under the table leg... There. It's level.
+	Biboy: I'm Biboy. I built this table from leftover plywood.
+	Biboy: At my table, you do the arranging. Before we start, you pick which of your pogs go on top.
+	Biboy: No shuffling. Your whole stake goes up top, mine goes underneath.
+	Biboy: The very top one flips the easiest. So don't put one there that you can't bear to lose.
+	Biboy: Plywood's bouncy too. Pogs land face up more easily, yours and mine.
 if GameState.has_flag("won_fiesta_tournament")
-	Biboy: Tatlo hanggang limang pares ang taya ko. Laro tayo?
+	Biboy: I'm staking three to five pairs. Want to play?
 else
-	Biboy: Tatlo hanggang anim ang taya ko. Laro tayo?
-- Game. Aayusin ko na.
-	Biboy: Sige. Dahan-dahan sa pagpatong, ikaw rin ang makikinabang.
+	Biboy: I'm staking three to six. Want to play?
+- Game. I'll arrange them.
+	Biboy: Sure. Stack them slowly, it's for your own good too.
 	do SceneFlow.request_match("rival_4")
 	=> END
-- Saka na muna.
-	Biboy: Walang problema. May aayusin pa naman akong bangko rito.
+- Maybe later.
+	Biboy: No problem. I've still got a bench to fix here.
 	=> END
