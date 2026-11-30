@@ -5,7 +5,7 @@ const Ctl := preload("res://scripts/match/match_controller.gd")
 const SEED := 4321
 const MAX_SLAMS := 500
 const RIVAL_PATH := "res://data/npcs/rival_1.tres"
-const _SAFETY_LINE := "Your bag is empty. A kuya hands you 5 common pogs."
+const _SAFETY_LINE := "Your bag is empty. An older kid hands you 5 common pogs."
 
 
 func test_can_stake_boundaries() -> void:
@@ -20,7 +20,7 @@ func test_pre_match_text_warns_only_when_the_bag_is_too_small() -> void:
 	var npc := load(RIVAL_PATH) as NpcData
 	var short := Ctl.pre_match_text(npc, 1)
 	check(short.contains("You need at least 2 pogs in your bag."), "short bag is told how many")
-	check(short.contains("Semento · House rule: two slams per turn"), "surface and house rule shown")
+	check(short.contains("Concrete · House rule: two slams per turn"), "surface and house rule shown")
 	check(short.contains("2–5"), "stake range shown")
 	check(not Ctl.pre_match_text(npc, 2).contains("You need at least"), "enough pogs, no warning")
 
@@ -57,14 +57,14 @@ func test_double_stack_doubles_the_stake_numbers_in_the_text_and_the_check() -> 
 
 func test_result_text_win_loss_tie() -> void:
 	var win := Ctl.result_text("Jun-Jun", 5, 3, 4, "", "Bagito", "Bagito")
-	check(win.begins_with("Panalo ka!"), "win verdict")
+	check(win.begins_with("You win!"), "win verdict")
 	check(win.contains("You 5 – 3 Jun-Jun"), "win score")
 	check(win.contains("(net +1)"), "win net gain")
 	var loss := Ctl.result_text("Jun-Jun", 1, 7, 4, "", "Bagito", "Bagito")
-	check(loss.begins_with("Talo ka."), "loss verdict")
+	check(loss.begins_with("You lose."), "loss verdict")
 	check(loss.contains("(net -3)"), "loss net")
 	var tie := Ctl.result_text("Jun-Jun", 4, 4, 4, "", "Bagito", "Bagito")
-	check(tie.begins_with("Tabla!"), "tie verdict")
+	check(tie.begins_with("It's a tie!"), "tie verdict")
 	check(tie.contains("(net +0)"), "tie net")
 
 

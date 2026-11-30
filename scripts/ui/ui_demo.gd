@@ -36,7 +36,7 @@ func _open_stake() -> void:
 func _on_stake_chosen(pogs: Array[PogData]) -> void:
 	print("stake_chosen: ", pogs.map(func(pog: PogData) -> String: return pog.display_name))
 	if pogs.size() < FAKE_MIN_STAKE:
-		_stake.show_refusal("Ang konti naman. Dagdagan mo!")
+		_stake.show_refusal("That's too few. Add more!")
 		return
 	_stake.hide()
 	_hand.open()

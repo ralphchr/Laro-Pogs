@@ -53,19 +53,19 @@ alignment = 1
 unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 60)
 layout_mode = 2
-text = "Bato"
+text = "Rock"
 
 [node name="Papel" type="Button" parent="Center/Panel/Margin/Rows/Hands"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 60)
 layout_mode = 2
-text = "Papel"
+text = "Paper"
 
 [node name="Gunting" type="Button" parent="Center/Panel/Margin/Rows/Hands"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(110, 60)
 layout_mode = 2
-text = "Gunting"
+text = "Scissors"
 
 [node name="Result" type="Label" parent="Center/Panel/Margin/Rows"]
 unique_name_in_owner = true

@@ -10,18 +10,18 @@ const SETTLE_PAUSE := 0.4
 
 const _TEST_MENU_TITLE := "Laro, Pogs!\nPick an opponent.  (F1: tuning panel)"
 ## The fiesta tournament is played on the plaza's long table: no house rule, no surface bonus.
-const _TOURNAMENT_SURFACE := "Mesa sa plaza"
+const _TOURNAMENT_SURFACE := "Plaza table"
 ## Said above the rules when a rival is played again after the fiesta tournament was won (GDD §6).
 const _REMATCH_TEXT := "Harder rematch (you won the fiesta)"
 ## How each house rule is worded on screen.
 const _HOUSE_RULE_TEXT: Dictionary[MatchEnums.HouseRule, String] = {
 	MatchEnums.HouseRule.NONE: "none",
-	MatchEnums.HouseRule.TWO_SLAMS: "two slams per turn (dalawang tira)",
-	MatchEnums.HouseRule.MISS_HANDS_STACK: "a missed slam hands over the stack (talo ang mintis)",
-	MatchEnums.HouseRule.DOUBLE_STACK: "double stack, twice the pogs each (dobleng tore)",
-	MatchEnums.HouseRule.CHOOSE_TOP: "you choose which pogs go on top (ikaw ang pipili ng ibabaw)",
-	MatchEnums.HouseRule.TWO_SLAMS_MISS_HANDS: "two slams per turn, but a miss hands over the stack (dalawang tira, talo ang mintis)",
-	MatchEnums.HouseRule.DOUBLE_CHOOSE_TOP: "double stack, and you choose the top (dobleng tore, ikaw ang pipili)",
+	MatchEnums.HouseRule.TWO_SLAMS: "two slams per turn",
+	MatchEnums.HouseRule.MISS_HANDS_STACK: "a missed slam hands over the stack",
+	MatchEnums.HouseRule.DOUBLE_STACK: "double stack, twice the pogs each",
+	MatchEnums.HouseRule.CHOOSE_TOP: "you choose which pogs go on top",
+	MatchEnums.HouseRule.TWO_SLAMS_MISS_HANDS: "two slams per turn, but a miss hands over the stack",
+	MatchEnums.HouseRule.DOUBLE_CHOOSE_TOP: "double stack, and you choose the top",
 }
 
 var tuning := MatchTuning.new()
@@ -164,7 +164,7 @@ static func settle_tournament_match(staked: Array[PogData], mine: int, theirs: i
 ## the tournament the match belonged to.
 static func tournament_result_text(opponent_name: String, mine: int, theirs: int, line: String,
 		run: Tournament) -> String:
-	var verdict := "Panalo ka!" if mine > theirs else ("Talo ka." if mine < theirs else "Tabla!")
+	var verdict := "You win!" if mine > theirs else ("You lose." if mine < theirs else "It's a tie!")
 	var text := "%s  You %d – %d %s\n%s" % [verdict, mine, theirs, opponent_name, line]
 	if run.player_won():
 		text += "\nPrize: %s (legendary pog, in your album) and %s (slammer)." % [
@@ -178,7 +178,7 @@ static func can_stake(bag_size: int, template: OpponentTemplate,
 	return bag_size >= MatchRules.stake_size(house_rule, template.min_stake)
 
 
-## The area's surface and the rival's house rule, e.g. "Semento · House rule: none".
+## The area's surface and the rival's house rule, e.g. "Concrete · House rule: none".
 static func rules_text(npc: NpcData) -> String:
 	return "%s · House rule: %s" % [npc.surface_name, _HOUSE_RULE_TEXT[npc.house_rule]]
 
@@ -198,7 +198,7 @@ static func pre_match_text(npc: NpcData, bag_size: int) -> String:
 ## The result screen's words. line is GameState's safety-net line, usually empty.
 static func result_text(opponent_name: String, mine: int, theirs: int, stake_per_side: int,
 		line: String, old_title: String, new_title: String) -> String:
-	var verdict := "Panalo ka!" if mine > theirs else ("Talo ka." if mine < theirs else "Tabla!")
+	var verdict := "You win!" if mine > theirs else ("You lose." if mine < theirs else "It's a tie!")
 	var text := "%s  You %d – %d %s  (net %+d)" % [verdict, mine, theirs, opponent_name, mine - stake_per_side]
 	if not line.is_empty():
 		text += "\n" + line
@@ -336,7 +336,7 @@ func _resolve(attempt: SlamAttempt) -> void:
 			who, roundi(attempt.aim_accuracy * 100), roundi(attempt.power_accuracy * 100), outcome.won.size()]
 	if outcome.won.is_empty() and state.is_over():
 		# Only MISS_HANDS_STACK can empty the stack while winning nothing.
-		_end_note = "Mintis! %s gets the whole stack." % _npc.display_name if who == "You" else "Mintis! You get the whole stack."
+		_end_note = "Miss! %s gets the whole stack." % _npc.display_name if who == "You" else "Miss! You get the whole stack."
 	_stack_view.play_outcome(outcome)
 	await _stack_view.outcome_finished
 	if not outcome.won.is_empty(): Audio.play_sfx(Audio.SFX_WIN_POG)
