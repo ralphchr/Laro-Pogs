@@ -1,5 +1,7 @@
 # Handoff: coordinating Laro, Pogs!
 
+> **Working in Antigravity now (2026-11-30)?** Use [ANTIGRAVITY.md](ANTIGRAVITY.md): its prompt and rules replace the Claude-specific parts below (sub-agent tool names, the Claude autopilot prompt). The history and lessons here still apply.
+
 The owner (Ralph) moves between Claude accounts often. This file is how a fresh session picks up the work. **The coordinating session keeps it current:** update the Status section before ending any turn that changed the state.
 
 ## Prompt to paste into a new account

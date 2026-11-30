@@ -4,6 +4,7 @@
 - **[docs/GDD.md](docs/GDD.md) is the law.** Build only what it describes. Its §11 cut list is forbidden: never add those features, not even "for later".
 - Current phase: **4 — polish and release** (GDD §10). The plan is in [docs/PHASE4.md](docs/PHASE4.md). Build only the wave that file says is current. Art and sound made in code are PROVISIONAL stand-ins for the owner's own (GDD §7–§8).
 - Your task brief, if you were given one, is in [docs/tasks/](docs/tasks/). It names the files you own.
+- **Using Antigravity or another non-Claude tool?** Start with [AGENTS.md](AGENTS.md) and [docs/ANTIGRAVITY.md](docs/ANTIGRAVITY.md): same rules, plus a paste-in prompt.
 - **Coordinating session** (not a branch agent)? Start with [docs/HANDOFF.md](docs/HANDOFF.md) and keep its Status section current: the owner switches Claude accounts often.
 
 ## Tech
