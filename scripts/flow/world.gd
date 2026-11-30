@@ -118,6 +118,7 @@ func _load_area() -> void:
 	(_area.get_node(^"Camera") as StreetCamera).snap()
 	_hint.hide()
 	_add_residents(_area)
+	Audio.play_music(Audio.MUSIC_FIESTA if data.id == PLAZA else Audio.MUSIC_STREET)
 	GameState.save_game()
 	if data.id == PLAZA and Ending.is_due():
 		_play_ending()
