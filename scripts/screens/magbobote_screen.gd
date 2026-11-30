@@ -4,9 +4,9 @@ extends MenuScreen
 
 ## Display names of the junk kinds in GameState.JUNK_VALUES.
 const KIND_NAMES: Dictionary[StringName, String] = {
-	&"bote": "Bote (bottles)",
-	&"dyaryo": "Dyaryo (newspapers)",
-	&"tansan": "Tansan (bottle caps)",
+	&"bote": "Bottles",
+	&"dyaryo": "Newspapers",
+	&"tansan": "Bottle caps",
 }
 
 var _count_labels: Dictionary[StringName, Label] = {}

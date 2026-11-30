@@ -30,7 +30,7 @@ static func is_due() -> bool:
 static func beats(player_name: String, title: String) -> Array[String]:
 	return [
 		"Fiesta night. The banderitas sway over the plaza, and the whole barangay squeezes in around one long table.",
-		"One last slam. THWACK! \"Panalo!\" The titas, the tropa and your old rivals are all shouting your name.",
+		"One last slam. THWACK! \"You win!\" The titas, the gang and your old rivals are all shouting your name.",
 		"From the first pog on the street to the fiesta crown: %s, %s." % [player_name, title],
 		"Summer is ending and classes start soon. The street will still be there, and someone will want a rematch.\nLaro, pogs!",
 	]

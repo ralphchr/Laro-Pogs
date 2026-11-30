@@ -81,7 +81,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(240, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Ibenta lahat"
+text = "Sell all"
 
 [node name="ReceivedTitle" type="Label" parent="Margin/Panel/Rows"]
 unique_name_in_owner = true
