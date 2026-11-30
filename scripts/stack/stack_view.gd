@@ -103,6 +103,8 @@ func play_outcome(outcome: SlamOutcome) -> void:
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_tween.tween_property(slammer, ^"position", hit + Vector3.UP * REBOUND_HEIGHT, FLIGHT_TIME * 0.5) \
 			.from(hit).set_delay(DROP_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	_tween.tween_callback(Audio.play_sfx.bind(Audio.SFX_SLAM)).set_delay(DROP_TIME)
+	if outcome.landings.has(MatchEnums.Landing.FACE_UP): _tween.tween_callback(Audio.play_sfx.bind(Audio.SFX_FLIP)).set_delay(DROP_TIME + STAGGER_TIME)
 	for i: int in ends.size():
 		var pog := $Pogs.get_child(i) as Node3D
 		var arc: float = ARCS[outcome.landings[i]]
