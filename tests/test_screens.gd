@@ -115,6 +115,24 @@ func test_open_screen_refreshes_when_game_state_changes() -> void:
 	_restore(saved)
 
 
+func test_bag_sets_scroll_and_set_message_wraps() -> void:
+	var screen: BagScreen = _spawn("bag_screen")
+	var sets_list := screen.get_node("%SetsList") as Control
+	var ancestor: Node = sets_list.get_parent()
+	var in_scroll := false
+	while ancestor != null and ancestor != screen:
+		if ancestor is ScrollContainer:
+			in_scroll = true
+			break
+		ancestor = ancestor.get_parent()
+	check(in_scroll, "SetsList sits inside a ScrollContainer so small viewports never overflow")
+	var set_message := screen.get_node("%SetMessage") as Label
+	check(set_message.autowrap_mode != TextServer.AUTOWRAP_OFF, "SetMessage wraps long lines")
+	var slammer_column := screen.get_node("Margin/Panel/Rows/Columns/SlammerColumn") as Control
+	check_eq(slammer_column.size_flags_stretch_ratio, 1.0, "SlammerColumn shares equal width with Bag and Album")
+	screen.free()
+
+
 func test_shop_buy_is_disabled_with_nothing_to_pay_with() -> void:
 	var saved := _use_sample_state()
 	var empty: Array[PogData] = []
