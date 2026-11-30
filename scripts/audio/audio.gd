@@ -1,6 +1,7 @@
 extends Node
 ## Autoload "Audio". Owner: feat/audio. Sound effects and music (GDD §8).
 ## Game code only calls play_sfx / play_music with the ids below; files and synthesis live here.
+## Buttons need no call: every one clicks when pressed or reached with the keys or the d-pad.
 
 ## Sound effect ids.
 const SFX_SLAM := &"slam"
@@ -24,21 +25,30 @@ const BUS_SFX := &"SFX"
 const _SFX_PATH := "res://audio/sfx/%s.%s"
 const _SFX_EXTENSIONS: Array[String] = ["ogg", "wav"]
 const _MUSIC_PATH := "res://audio/music/%s.ogg"
-## How many sound effects can ring at once.
+## How many sound effects can ring at once, besides the one interface sound.
 const _SFX_VOICES := 6
 ## Each play is pitched up or down by at most this fraction, so repeats don't sound robotic.
 const _PITCH_SPREAD := 0.06
 ## Seconds.
 const _CROSSFADE_TIME := 1.0
+## These share one player, so the latest replaces the one before.
+const _UI_SFX: Array[StringName] = [SFX_UI_MOVE, SFX_UI_CONFIRM, SFX_UI_BACK]
+## The actions that move focus.
+const _FOCUS_ACTIONS: Array[StringName] = [
+	&"ui_up", &"ui_down", &"ui_left", &"ui_right", &"ui_focus_next", &"ui_focus_prev",
+]
 
 var _rng := RandomNumberGenerator.new()
 var _streams: Dictionary[StringName, AudioStream] = {}
 var _voices: Array[AudioStreamPlayer] = []
 var _next_voice := 0
+var _ui_voice: AudioStreamPlayer
 ## The two music players: the current track's first, the one fading out second.
 var _music: Array[AudioStreamPlayer] = []
 var _track := &""
 var _fade: Tween
+## The process frame the back sound last played in.
+var _back_frame := -1
 
 
 func _ready() -> void:
@@ -46,7 +56,10 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	for i: int in _SFX_VOICES:
 		_voices.append(_new_player(BUS_SFX))
+	_ui_voice = _new_player(BUS_SFX)
 	_music = [_new_player(BUS_MUSIC), _new_player(BUS_MUSIC)]
+	get_tree().node_added.connect(_on_node_added)
+	get_viewport().gui_focus_changed.connect(_on_focus_changed)
 
 
 ## Plays one sound effect by id. Unknown ids do nothing.
@@ -54,8 +67,12 @@ func play_sfx(id: StringName) -> void:
 	var stream := sfx_stream(id)
 	if stream == null or not is_inside_tree():
 		return
-	var voice := _voices[_next_voice]
-	_next_voice = (_next_voice + 1) % _voices.size()
+	var voice := _ui_voice
+	if not _UI_SFX.has(id):
+		voice = _voices[_next_voice]
+		_next_voice = (_next_voice + 1) % _voices.size()
+	elif id == SFX_UI_BACK:
+		_back_frame = Engine.get_process_frames()
 	voice.stream = stream
 	voice.pitch_scale = _rng.randf_range(1.0 - _PITCH_SPREAD, 1.0 + _PITCH_SPREAD)
 	voice.play()
@@ -140,3 +157,22 @@ func _new_player(bus: StringName) -> AudioStreamPlayer:
 	player.bus = bus
 	add_child(player)
 	return player
+
+
+func _on_node_added(node: Node) -> void:
+	var button := node as BaseButton
+	# A button can enter the tree more than once.
+	if button and not button.pressed.is_connected(_on_button_pressed):
+		button.pressed.connect(_on_button_pressed)
+
+
+func _on_button_pressed() -> void:
+	# A button that goes back may have played its own sound already.
+	if _back_frame != Engine.get_process_frames():
+		play_sfx(SFX_UI_CONFIRM)
+
+
+## Only focus the player moves makes a sound, not focus a screen grabs for itself.
+func _on_focus_changed(_control: Control) -> void:
+	if _FOCUS_ACTIONS.any(func(action: StringName) -> bool: return Input.is_action_pressed(action)):
+		play_sfx(SFX_UI_MOVE)
