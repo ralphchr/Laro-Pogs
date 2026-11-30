@@ -115,6 +115,10 @@ _Last updated: 2026-11-30 by the coordinating session._
 - **Bag Sets, basketball court, and school yard sign-off (#61):** Visually inspected at both 1920×1080 and 1280×720 with INKORIA 1.3×. Fixed three issues: wrapped `BagScreen`'s `SetsList` in a `ScrollContainer` (`SetsScroll`) with an `HSeparator` and `autowrap_mode = 3` on `SetMessage` (fixing 720p vertical overflow and slammer bleed), equalized `SlammerColumn` stretch ratio to 1.0 (fixing `Champion's Pamato` truncation at 720p), and shifted the school yard bell post and shade tree left canopy cluster in `school_yard_builder.gd` so foliage no longer buries the brass bell. The basketball court with Rina, Lando, Tonton, morning lighting, props, and prompts passed clean.
 - **Minor non-blocking notes from sign-off (not changed):** (1) INKORIA lacks the `—` em-dash glyph, so empty bracket slots fall back to the default font (readable and no longer overflows). (2) In `scenes/flow/world.tscn`, the top-left `HUD` label has no backdrop and can look slightly thin over busy roof/sky textures with INKORIA. (3) World-painted exit signs mix English and Tagalog across areas (`STREET`/`ALLEY`/`COURT`/`HALL`/`PLAZA` vs `ESKWELA`/`ESKINITA`/`SAPA`).
 
+**Antigravity continued the work (2026-11-30 to 12-01), all merged with the owner as author:** #63 (handoff), #64 balance tuning, #65 world HUD backdrop plus junk pickups in the court, school yard, alley and creek, #66 and #67 match-picker polish and pog faces in the stake and top pickers, #68 the painted exit signs back to Tagalog. Tests and CI green on `main`.
+- **Balance applied (#64, report in `docs/BALANCE.md`):** fiesta entry fee 20 → 10 commons and a mixed field (3 rivals + 4 residents), which cut the fiesta grind about 70% (mean entries to win 4.2–4.3 for careful and bold play, 3.0 for geared); min stakes raised for Jun-Jun (3), Rina (5), Nonoy (5) and their post-game versions; harder post-game rematches (accuracy up for all six rivals), now a clean ladder. Match length sits on the GDD target (4.08–5.77 slams in bold play). **Not applied:** replaying ties and renewable junk (junk now exists in four more areas but is still a one-time supply), and blind pack pricing.
+- **Sign-off notes handled:** the HUD backdrop and the exit-sign wording are done (#65, #68). Still open: INKORIA has no `—` glyph, so empty bracket slots use the default font (readable).
+
 **Owner may veto (all in the PRs):** pog names and sets (PR #22), Rina (#21), Maricel and the yard's rainy light (#23). Open decisions for the owner: (1) house rules of rivals 5 (creek) and 6 (hall); (2) `CHOOSE_TOP`: the player's pogs on top of the opponent's (now) or interleaved (only `MatchRules.build_stack` changes); (3) Legends set length (move a rare or legendary out of `AlbumSets._SETS` if too long).
 
 **Known open points:**
@@ -122,14 +126,14 @@ _Last updated: 2026-11-30 by the coordinating session._
 - **Audio & hand play:** nobody has listened to the placeholder sounds or hand-played the full game from start to finish yet (only scripted visual sign-off and simulated playthrough runs).
 
 ## Next steps
-1. **The owner decides (blocking further work):**
-   - Which balance recommendations in `docs/BALANCE.md` to apply (the fiesta grind matters most: softening the field or entry fee, raising min stakes for rivals 1/2/5, bigger post-game bump, replaying ties, renewable junk, blind pack pricing).
-   - Whether to keep or change the provisional house rules (rivals 5 & 6, post-game rematches), rival/NPC names and looks, and `CHOOSE_TOP` stacking order.
-   - Real pog face art (`PogData.face_texture`), recorded slam SFX (`audio/sfx/<id>.ogg`), and music (`audio/music/<track>.ogg`).
-   - Font licensing for a public/paid release (INKORIA commercial licence or replacement font).
-   - Whether to address the minor sign-off polish notes above (HUD backdrop, exit-sign wording consistency).
-   - When to export (`tools/export.sh`) and publish on itch.io.
-2. **After the owner decides:** apply chosen balance and polish changes as parallel agent branches, drop in the owner's art/audio/font assets, run a hand playthrough, and export/publish when told.
+1. **The owner decides** (nothing here blocks building):
+   - the remaining balance ideas (replay ties, renewable junk, blind pack price)
+   - the provisional house rules (rivals 5 and 6, post-game), names and looks, and `CHOOSE_TOP` order
+   - the owner's own pog art (`PogData.face_texture`), recorded slam sounds (`audio/sfx/<id>.ogg`) and music (`audio/music/<track>.ogg`)
+   - font licensing for a public or paid release (INKORIA's commercial licence, or another font)
+   - **when to export** (`tools/export.sh`) and publish on itch.io. Nothing has been exported.
+2. **A hand playthrough by the owner** is the main thing missing: only scripted visual runs and simulations have exercised the whole game, and nobody has listened to the placeholder sounds.
+3. **After the owner's feedback:** apply changes as parallel agent branches, drop in the owner's art and audio, then export and publish when told.
 
 ## Autopilot prompt for the next session or account
 Paste this into a new coordinating session. It runs on its own until the 5-hour usage limit is nearly used, then hands over.
