@@ -79,7 +79,7 @@ script = ExtResource("3")
 prompt = "To the street"
 area_id = &"street"
 entry = &"from_court"
-sign_text = "STREET"
+sign_text = "KALYE"
 
 [node name="AlleyExit" type="Area3D" parent="Exits"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7, 0, -1.2)
@@ -87,7 +87,7 @@ script = ExtResource("3")
 prompt = "To the alley"
 area_id = &"alley"
 entry = &"court"
-sign_text = "ALLEY"
+sign_text = "ESKINITA"
 
 [node name="Junk" type="Node3D" parent="."]
 
