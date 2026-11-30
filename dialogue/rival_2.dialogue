@@ -16,9 +16,9 @@ else
 	Rina: So I don't rush. I count everything before I slam. You should too.
 	Rina: This concrete is painted, so it's slippery. Pogs flip a bit easier here, for both of us. Only a little.
 if GameState.has_flag("beat_rival_2")
-	Rina: So, a rematch? I'll take bets of four to eight.
+	Rina: So, a rematch? I'll take bets of five to eight.
 else
-	Rina: Want to play? I'll take bets of four to eight.
+	Rina: Want to play? I'll take bets of five to eight.
 - Okay. Start counting.
 	Rina: Okay. Nice and slow. Nobody's in a hurry here.
 	do SceneFlow.request_match("rival_2")

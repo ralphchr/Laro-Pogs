@@ -149,11 +149,12 @@ func test_rival_6_data() -> void:
 	check(data.opponent.accuracy_mean > rival_4.opponent.accuracy_mean, "stronger than rival 4")
 	check(data.opponent.accuracy_mean > rival_5.opponent.accuracy_mean, "stronger than rival 5")
 	check(data.opponent.accuracy_mean < 0.8, "but not a wall")
-	check(data.postgame_house_rule != MatchEnums.HouseRule.NONE, "a harder rule after the fiesta")
-	check(data.postgame_house_rule != data.house_rule, "different from the normal rule")
+	check_eq(data.postgame_house_rule, MatchEnums.HouseRule.DOUBLE_CHOOSE_TOP, "keeps her hardest double-tower rule after the fiesta")
 	check(data.postgame_opponent != null, "a post-game opponent")
 	if data.postgame_opponent:
-		check(data.postgame_opponent.accuracy_mean > data.opponent.accuracy_mean, "a little sharper after the fiesta")
+		check(data.postgame_opponent.accuracy_mean > data.opponent.accuracy_mean, "sharper after the fiesta")
+		check_eq(data.postgame_opponent.min_stake, 3, "post-game min stake in pairs")
+		check_eq(data.postgame_opponent.max_stake, 5, "post-game max stake in pairs")
 	var dialogue := data.dialogue as DialogueResource
 	check(dialogue != null and dialogue.titles.has("start"), "dialogue compiles with a start")
 	var source := FileAccess.get_file_as_string("res://dialogue/rival_6.dialogue")
@@ -224,11 +225,13 @@ func test_balance_practiced_player_vs_rival_6() -> void:
 
 ## The same for the harder rematch after the fiesta (provisional rule, owner may veto).
 func test_balance_practiced_player_vs_rival_6_after_the_fiesta() -> void:
-	var post := (load(RIVAL_PATH) as NpcData).duplicate() as NpcData
+	var story := load(RIVAL_PATH) as NpcData
+	var post := story.duplicate() as NpcData
 	post.house_rule = post.postgame_house_rule
 	post.opponent = post.postgame_opponent
 	var decided := _balance("rival 6 post-game", post)
 	check(decided >= 0.3 and decided <= 0.75, "decided win rate %.3f is a hard but fair rematch" % decided)
+	check(decided < _balance("rival 6", story), "post-game rematch is harder than the story match")
 
 
 ## Plays MATCHES matches at every stake the rival accepts and prints the report; returns the win rate of decided matches.

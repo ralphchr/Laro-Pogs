@@ -1,9 +1,9 @@
 ~ start
 if GameState.has_flag("won_fiesta_tournament")
 	Tessie: The fiesta champion! I watched the finals from the side of the stage.
-	Tessie: You played really fair. So here you go, our rematch is harder now.
-	Tessie: Two slams per turn, and one miss loses the stack. It's risky for both of us.
-	Tessie: I'm staking four to eight pogs now. Want to play?
+	Tessie: You played really fair. So here you go, our rematch is taller and sharper now.
+	Tessie: Still double towers, and you still pick your top, but I've been practicing my slam.
+	Tessie: I'm staking three to five pairs now. That means six to ten pogs. Want to play?
 elif GameState.has_flag("beat_rival_6")
 	Tessie: {{GameState.player_name}}. I've got nothing to say. It was a fair match, and you won.
 	Tessie: So here's the news, and you're the first to hear it: the plaza is open to you now.

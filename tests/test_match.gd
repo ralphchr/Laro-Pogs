@@ -9,7 +9,7 @@ const _SAFETY_LINE := "Your bag is empty. An older kid hands you 5 common pogs."
 
 
 func test_can_stake_boundaries() -> void:
-	var template := (load(RIVAL_PATH) as NpcData).opponent  # stakes 2-5
+	var template := (load(RIVAL_PATH) as NpcData).opponent  # stakes 3-5
 	check(not Ctl.can_stake(0, template), "empty bag")
 	check(not Ctl.can_stake(template.min_stake - 1, template), "one short of min_stake")
 	check(Ctl.can_stake(template.min_stake, template), "exactly min_stake")
@@ -19,10 +19,10 @@ func test_can_stake_boundaries() -> void:
 func test_pre_match_text_warns_only_when_the_bag_is_too_small() -> void:
 	var npc := load(RIVAL_PATH) as NpcData
 	var short := Ctl.pre_match_text(npc, 1)
-	check(short.contains("You need at least 2 pogs in your bag."), "short bag is told how many")
+	check(short.contains("You need at least 3 pogs in your bag."), "short bag is told how many")
 	check(short.contains("Concrete · House rule: two slams per turn"), "surface and house rule shown")
-	check(short.contains("2–5"), "stake range shown")
-	check(not Ctl.pre_match_text(npc, 2).contains("You need at least"), "enough pogs, no warning")
+	check(short.contains("3–5"), "stake range shown")
+	check(not Ctl.pre_match_text(npc, 3).contains("You need at least"), "enough pogs, no warning")
 
 
 func test_every_house_rule_has_text() -> void:
