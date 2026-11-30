@@ -58,6 +58,7 @@ func _rebuilt_lists() -> Array[Node]:
 func _on_state_changed() -> void:
 	if not visible:
 		return
+	if self is SariSariScreen: Audio.play_sfx(Audio.SFX_BUY)  # Only a purchase changes things while the store is open.
 	var held: Control = get_viewport().gui_get_focus_owner() if is_inside_tree() else null
 	var list: Node = null
 	var index := -1
