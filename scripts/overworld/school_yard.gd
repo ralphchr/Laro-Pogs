@@ -12,5 +12,6 @@ func _build() -> void:
 	blocks.name = "Blocks"
 	add_child(blocks)
 	SchoolYardBuilder.new(blocks).build()
+	AmbientGames.add_school_yard(blocks)
 	# The view may run past the walls, so the gate's prompt is not cut off when the player stands at it.
 	_camera.half_length = SchoolYardBuilder.HALF_WIDTH + CAMERA_MARGIN

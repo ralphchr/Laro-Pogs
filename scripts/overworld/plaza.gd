@@ -12,5 +12,6 @@ func _build() -> void:
 	blocks.name = "Blocks"
 	add_child(blocks)
 	PlazaBuilder.new(blocks).build()
+	AmbientGames.add_plaza(blocks)
 	# The view may run past the walls, so the arch's prompt is not cut off when the player stands at it.
 	_camera.half_length = PlazaBuilder.HALF_WIDTH + CAMERA_MARGIN
