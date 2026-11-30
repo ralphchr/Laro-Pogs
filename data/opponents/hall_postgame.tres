@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_slammer"]
 script = ExtResource("2_slammer")
 id = &"tessie_pamato_postgame"
-display_name = "Pamato ni Tessie"
+display_name = "Tessie's pamato"
 bigat = 0.55
 gilid = 0.5
 
@@ -19,5 +19,5 @@ accuracy_spread = 0.07
 min_stake = 4
 max_stake = 8
 slammer = SubResource("Resource_slammer")
-refusal_too_small = "Apat na pogs man lang, 'yung rematch ng kampeon."
-refusal_too_big = "Walong pogs ang pinakamarami. Patas dapat, hindi sugal."
+refusal_too_small = "Four pogs at least, for a rematch with the champion."
+refusal_too_big = "Eight pogs at most. It should be fair, not a gamble."

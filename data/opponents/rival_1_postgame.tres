@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="Resource_slammer"]
 script = ExtResource("2_slammer")
 id = &"jun_pamato"
-display_name = "Pamato ni Jun-Jun"
+display_name = "Jun-Jun's pamato"
 bigat = 0.6
 gilid = 0.4
 
@@ -19,5 +19,5 @@ accuracy_spread = 0.12
 min_stake = 4
 max_stake = 7
 slammer = SubResource("Resource_slammer")
-refusal_too_small = "Yan lang? Duwag! Apat man lang, para sulit."
-refusal_too_big = "Wag mo kong yabangan. Hanggang pito lang."
+refusal_too_small = "That's all? Chicken! Four at least, make it worth it."
+refusal_too_big = "Don't show off on me. Seven at most."

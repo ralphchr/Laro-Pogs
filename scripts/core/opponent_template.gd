@@ -12,5 +12,5 @@ extends Resource
 @export var min_stake: int = 2
 @export var max_stake: int = 5
 @export var slammer: SlammerData
-@export var refusal_too_small: String = "Ang konti naman. Dagdagan mo!"
-@export var refusal_too_big: String = "Ay, ang dami! Ayoko, baka maubos ako."
+@export var refusal_too_small: String = "That's too few. Add more!"
+@export var refusal_too_big: String = "Whoa, that's a lot! No way, I could lose them all."
