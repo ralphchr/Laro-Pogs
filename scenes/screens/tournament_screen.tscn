@@ -70,22 +70,24 @@ layout_mode = 2
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="Enter" type="Button" parent="Margin/Panel/Rows"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(320, 0)
+[node name="Buttons" type="HBoxContainer" parent="Margin/Panel/Rows"]
 layout_mode = 2
-size_flags_horizontal = 4
+theme_override_constants/separation = 24
+alignment = 1
 
-[node name="Play" type="Button" parent="Margin/Panel/Rows"]
+[node name="Enter" type="Button" parent="Margin/Panel/Rows/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
-size_flags_horizontal = 4
+
+[node name="Play" type="Button" parent="Margin/Panel/Rows/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
 text = "Play next match"
 
-[node name="Close" type="Button" parent="Margin/Panel/Rows"]
+[node name="Close" type="Button" parent="Margin/Panel/Rows/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 2
-size_flags_horizontal = 4
 text = "Close"

@@ -108,6 +108,24 @@ func test_the_world_knows_the_screen() -> void:
 	check(World.SCREENS.has(&"tournament"), "the host can open it")
 
 
+func test_action_buttons_share_a_row_and_fit_the_viewport() -> void:
+	GameState.new_game("Bartolome Jr")
+	SceneFlow.last_tournament = null
+	var screen := _spawn()
+	screen.open()
+	var enter := screen.get_node("%Enter") as Button
+	var play := screen.get_node("%Play") as Button
+	var close := screen.get_node("%Close") as Button
+	check(enter.get_parent() is HBoxContainer, "action buttons sit side by side")
+	check_eq(play.get_parent(), enter.get_parent(), "Play shares the button row")
+	check_eq(close.get_parent(), enter.get_parent(), "Close shares the button row")
+	var margin := screen.get_node("Margin") as MarginContainer
+	check(margin.get_combined_minimum_size().y <= 720.0,
+			"before-entry board fits vertically in 720p (was %.1f)" % margin.get_combined_minimum_size().y)
+	screen.free()
+	GameState.new_game("Luma")
+
+
 ## The screen with its nodes ready, outside a running scene tree.
 func _spawn() -> TournamentScreen:
 	var screen := SCENE.instantiate() as TournamentScreen
