@@ -1,14 +1,14 @@
 ~ start
 if GameState.has_flag("beat_rival_3")
-	Ruby: Tahimik na ang recess ngayon, 'no? Wala nang nagbibilang nang malakas.
+	Ruby: Recess is quiet now, huh? Nobody's counting out loud anymore.
 else
-	Ruby: Mukhang uulan, pero 'di pa naman. Dito muna kami sa lilim ng puno.
-	Ruby: Kapag may bago sa yard, alam agad ni Maricel. Pati kung ilan ang pogs mo.
-Ruby: Chill lang tayo. Isang laro?
+	Ruby: Looks like rain, but not yet. We're sticking to the shade of the tree.
+	Ruby: When someone new shows up in the yard, Maricel knows right away. Even how many pogs you've got.
+Ruby: Let's just chill. One game?
 - Game.
-	Ruby: Sige. 'Wag lang tayong mabasa.
+	Ruby: Okay. Just don't let us get rained on.
 	do SceneFlow.request_match("yard_kid_2")
 	=> END
-- Pass muna.
-	Ruby: Okay lang. Nandito lang ako sa ilalim ng puno.
+- I'll pass for now.
+	Ruby: That's okay. I'll be right here under the tree.
 	=> END

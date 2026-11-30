@@ -1,14 +1,14 @@
 ~ start
 if GameState.has_flag("beat_rival_3")
-	Dodong: Tinalo mo si Maricel?! Isusulat ka na niya sa notebook niya, panalo pa!
+	Dodong: You beat Maricel?! She'll be writing you in her notebook, as a winner too!
 else
-	Dodong: Uy, bago! Kay Maricel ka ba? 'Wag kang lalapit sa kanya nang walang bilang.
-	Dodong: Lahat ng tira niya, nakatala. Nakakatakot, 'di ba?
-Dodong: Ako, wala akong notebook. Malaki lang ang taya, tapos bahala na!
-- Sige, taya tayo!
-	Dodong: Yan! Walang atrasan, ha!
+	Dodong: Hey, a new kid! Here for Maricel? Don't go near her without counting first.
+	Dodong: Every slam she makes is on record. Scary, huh?
+Dodong: Me, I don't have a notebook. I just bet big and see what happens!
+- Sure, let's bet!
+	Dodong: That's it! No backing out!
 	do SceneFlow.request_match("yard_kid_1")
 	=> END
-- Hindi muna.
-	Dodong: Duwag... biro lang! Dito lang ako, balikan mo ko mamaya.
+- Not now.
+	Dodong: Chicken... just kidding! I'll be right here. Come find me later.
 	=> END
