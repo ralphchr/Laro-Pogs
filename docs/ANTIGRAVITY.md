@@ -1,6 +1,6 @@
 # Continuing Laro, Pogs! in Antigravity
 
-The owner (Ralph) is low on Claude usage, so Antigravity (Gemini agents) continues the work for now. This file is the paste-in prompt and the working rules. [HANDOFF.md](HANDOFF.md) holds the detailed history; [../CLAUDE.md](../CLAUDE.md) holds the code rules (they apply to every agent, whatever the tool).
+The owner (Ralph) is low on Claude usage, so Antigravity (Gemini agents) continues the work for now. This file is the paste-in prompt and the working rules. [PROGRESS.md](PROGRESS.md) tracks phase/milestone completion at a glance; [HANDOFF.md](HANDOFF.md) holds the detailed history; [../CLAUDE.md](../CLAUDE.md) holds the code rules (they apply to every agent, whatever the tool).
 
 ## Prompt to paste into Antigravity
 
