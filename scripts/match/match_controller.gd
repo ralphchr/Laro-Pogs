@@ -265,7 +265,7 @@ func _challenge(npc: NpcData) -> void:
 		text = "Fiesta tournament · %s\n%s\nYour staked pogs are not at risk." % [
 				GameState.tournament.bracket.round_name(), text]
 		if not _lent.is_empty():
-			text += "\nThe kagawad lends you %d commons for this match." % _lent.size()
+			text += "\nThe kagawad lends you %s for this match." % MenuScreen.commons(_lent.size())
 	_show_menu(text, buttons)
 
 
@@ -277,7 +277,12 @@ func _stake_pool() -> Array[PogData]:
 func _leave_label() -> String:
 	if _tournament:
 		return "Back to the plaza"
-	return "Back to the street" if _story else "Back to the opponents"
+	if not _story:
+		return "Back to the opponents"
+	var area := SceneFlow.area_data(SceneFlow.current_area)
+	if SceneFlow.current_area == SceneFlow.STREET or area == null:
+		return "Back to the street"
+	return "Back to the %s" % area.display_name.to_lower()
 
 
 ## Shows the one-line hint for a flag the first time only (see Onboarding). Never blocks input.
@@ -361,6 +366,7 @@ func _on_stake_chosen(pogs: Array[PogData]) -> void:
 
 ## Starts the match with the player's staked pogs, in the order they go on the stack.
 func _begin_match(pogs: Array[PogData]) -> void:
+	_top_picker.hide()
 	_staked = take_stake(GameState.bag, pogs)
 	state = new_state(_npc, GameState.equipped_slammer, pogs.size())
 	state.stack = rules.build_stack(pogs, GameState.opponent_stake(_npc, pogs.size(), rng), rng, state.house_rule)
