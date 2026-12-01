@@ -39,22 +39,21 @@ HOW TO WORK (same rules as the Claude side, strict):
 - When done, report the PR URL and the findings by severity.
 ```
 
-## State (2026-11-30)
-- **Phases 1–4 of the plan and Phase 4 visual sign-off are merged on `main`** (320+ commits, tests green, CI green, no open PRs):
+## State (2026-12-01)
+- **Phases 1–5 are merged on `main`** (tests green, CI green, no open PRs, zero open severe/high QA bugs):
   - the match (slam, rules, 3D stack) and the vertical slice
   - phase 3 content: 7 areas, 6 rivals, the fiesta tournament, the ending, post-game rematches, 73 pog designs in 7 album sets
-  - phase 4 polish: code-drawn pog faces, placeholder sounds with a music player, pause and settings menus, slam feel, **all text in English**, the owner's INKORIA font, a whole-game playthrough test with a balance report, and export setup
-  - phase 4 sign-off & fixes (PRs #60–#62): dialogue balloon grows upward / scrolls cleanly with responses stacked above; tournament board, tournament match flow, ending stills, bag Sets section, court (Rina), and school yard (Maricel) all verified on screen at 1920×1080 and 1280×720 with INKORIA 1.3×; stale remote branches `feat/creek` and `feat/plaza-finale` deleted
-- **Balance tuning is applied** (fiesta fee 10 and a mixed field, higher small stakes, harder rematches; see `docs/BALANCE.md`). Antigravity also added outdoor junk, the HUD backdrop, picker polish and Tagalog exit signs (#64–#68).
+  - phase 4 polish & balance: code-drawn pog faces, placeholder sounds with a music player, pause and settings menus, slam feel, **all text in English**, INKORIA font support, playthrough balance report + applied fiesta/rival/post-game tuning (`docs/BALANCE.md`), outdoor junk, HUD backdrop, Tagalog exit signs, dialogue balloon overflow fix, and export setup
+  - phase 5 completion (#71–#79): How to play + Credits + first-time hints, background ambient street games (`sipa`, `holen`, `patintero`, `teks`), and full real-input QA across core path (`docs/QA.md`) and areas/house rules/tournament/ending (`docs/QA-areas.md`) with all severe/high/moderate/low follow-up bugs fixed
 - **Nothing has been exported** and no itch.io page exists. The owner said not to export yet.
-- **Nobody has hand-played the full game or listened to the placeholder audio yet.** Only scripted visual runs and simulated playthroughs.
+- **Nobody has hand-played the full game or listened to the placeholder audio yet.** Only scripted real-input visual runs and simulated playthroughs.
 
 ## What to do now (no owner decision needed)
-**Your task (Antigravity): Phase 5 Task B2, areas and finale QA, on branch `fix/qa-areas`.** See the prompt above and the table in `docs/PHASE5.md`. The Claude Code session runs Task B1 (core path) on `fix/qa-core` at the same time, and merges both PRs.
+All Phase 5 tasks and QA follow-ups are complete. Remaining work waits on the owner's decisions below (or a hand playthrough by the owner).
 
 ## Wait for the owner (do not start these)
-- **Balance changes** from `docs/BALANCE.md` (fiesta fee or field, minimum stakes, a harder post-game, replaying ties, renewable junk). Ask which to apply; the fiesta grind matters most.
-- The **provisional** house rules (rivals 5 and 6, all post-game rules), the rivals' and Kagawad Liza's names and looks, the code-drawn pog faces and the placeholder sounds. The owner supplies real pog art, recorded slam sounds and music later.
+- **Remaining balance ideas** from `docs/BALANCE.md` (replaying ties, renewable junk, blind pack pricing; fiesta/stakes/post-game tuning is already applied).
+- The **provisional** house rules (rivals 5 and 6, all post-game rules), the rivals' and Kagawad Liza's names and looks, the code-drawn pog faces, crouched ambient sprites, and the placeholder sounds. The owner supplies real art, recorded slam sounds and music later.
 - **Exporting** the game (`tools/export.sh`) and **publishing** on itch.io.
 - Anything in GDD §11 (the cut list).
 
