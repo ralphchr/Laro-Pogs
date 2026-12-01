@@ -37,7 +37,7 @@ static func auto_pick(bag: Array[PogData], n: int) -> Array[int]:
 
 
 func _ready() -> void:
-	_amount.value_changed.connect(func(_value: float) -> void: _update_confirm())
+	_amount.value_changed.connect(_on_amount_changed)
 	# A SpinBox's own arrows cannot take focus; these let a controller change n.
 	# Its text field would also trap the stick and arrows on the way to them, so only a click enters it.
 	_amount.get_line_edit().focus_mode = Control.FOCUS_CLICK
@@ -100,8 +100,18 @@ func _make_toggle(pog: PogData) -> Button:
 	button.add_theme_constant_override(&"icon_max_width", SWATCH_SIZE)
 	button.icon = swatch_icon(pog)
 	button.text = "%s (%s)" % [pog.display_name, str(PogData.Rarity.find_key(pog.rarity)).capitalize()]
-	button.toggled.connect(func(_on: bool) -> void: _update_confirm())
+	button.toggled.connect(_on_toggle_changed)
 	return button
+
+
+func _on_amount_changed(_value: float) -> void:
+	_refusal.text = ""
+	_update_confirm()
+
+
+func _on_toggle_changed(_on: bool) -> void:
+	_refusal.text = ""
+	_update_confirm()
 
 
 func _selected() -> Array[PogData]:
@@ -120,6 +130,7 @@ func _update_confirm() -> void:
 
 
 func _on_auto_pick() -> void:
+	_refusal.text = ""
 	var picked := auto_pick(_bag, int(_amount.value) * _per_n)
 	for i: int in _bag.size():
 		(_list.get_child(i) as Button).button_pressed = i in picked
