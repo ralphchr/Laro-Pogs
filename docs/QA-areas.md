@@ -21,14 +21,18 @@ Each has a regression test in `tests/test_qa_areas_bag.gd` (plus contract tests 
 | **Minor** | Bag screen (`scripts/screens/bag_screen.gd`) | Handed off from B1: `open_bag` (`Tab`/`I`/Joypad `Y`) opened `BagScreen` from the street but did not close it; `Tab` was also consumed by `ui_focus_next` before `_unhandled_input`. | Handled `open_bag` when `visible` in `_input` (before `ui_focus_next` eats `Tab`) and `_unhandled_input`, calling `accept_event(); close()` cleanly. |
 | **Minor** | Alley (`scripts/overworld/alley_builder.gd`) | A red-can potted plant on the front wall at `(-1.1, 0.7, 2.45)` sat directly in the fixed camera's sightline in front of the `teks` card pile (`(-1.4, 0.1, 1.65)`) and right `teks` kid, hiding most of the pile. | Moved that plant to `(0.5, 0.7, FRONT_WALL_Z)` in the open gap between the `teks` group and the ginger cat; re-verified unobstructed in `shots_alley_fix`. |
 
-## Found, not fixed (B1-owned files — left untouched per `docs/PHASE5.md`)
+## Found and fixed (follow-up `fix/qa-match-followups`)
+Each has a regression test in `tests/test_qa_areas_rules.gd` and was visually verified in-engine at 1280×720 with INKORIA 1.3× (`biboy` `CHOOSE_TOP` in `alley`, `tessie` `DOUBLE_CHOOSE_TOP` in `hall`, `StakePicker` refusal clearing, and thin-bag tournament lending).
 
-| Severity | Where | Reproduce | Suggested fix |
+| Severity | Where | Reproduce (before the fix) | Fix |
 |---|---|---|---|
-| **High** | Match controller (`scripts/match/match_controller.gd:79, 363`) | Challenge Biboy (`rival_4`, `CHOOSE_TOP`) or Tessie (`rival_6`, `DOUBLE_CHOOSE_TOP`), confirm stake, then press `Confirm order` in `TopPicker`. `_begin_match()` never calls `_top_picker.hide()` (`top_picker.gd:4` notes `Stays open after order_chosen: hide() it`), so `TopPicker` remains visible over the 3D stack, `HandPicker`, `SlamInput`, and the result screen/leave button. | Call `_top_picker.hide()` in `_begin_match()` (matching `_stake_picker.hide()` and `_hand_picker.hide()`), and add a regression test. |
-| **Low** | Match controller (`scripts/match/match_controller.gd:268`) | Start a new game (`14` pogs), enter the fiesta (`10` commons fee leaves `4` pogs), draw an opponent with `min_stake = 5` (e.g. Rina), and open the pre-match card: reads `"The kagawad lends you 1 commons for this match."` | Use `MenuScreen.commons(_lent.size())` so singular reads `"1 common"`. |
-| **Low** | Stake picker (`scripts/ui/stake_picker.gd:39-52, 89-91`) | Trigger a stake refusal (`n=1` vs Jun-Jun), then raise `n` via `+` or press `Auto-pick commons`: the old refusal text stays visible until `Confirm` is pressed again. | Clear `_refusal.text = ""` when `_amount` changes or `_on_auto_pick()` runs. |
-| **Low** | Match controller (`scripts/match/match_controller.gd:277-280`) | Play any non-tournament match in `court`, `school_yard`, `alley`, `creek`, or `hall`: the leave button always says `"Back to the street"`. | Name the current area (or say `"Back to the area"` / look up `AreaData.display_name`). |
+| **High** | Match controller (`scripts/match/match_controller.gd`) | Challenge Biboy (`rival_4`, `CHOOSE_TOP`) or Tessie (`rival_6`, `DOUBLE_CHOOSE_TOP`), confirm stake, then press `Confirm order` in `TopPicker`. `_begin_match()` never called `_top_picker.hide()`, so `TopPicker` stayed visible over the 3D stack, `HandPicker`, `SlamInput`, and the result screen/leave button. | Fixed in `fix/qa-match-followups`: call `_top_picker.hide()` at the start of `_begin_match()`; visually verified unobstructed `HandPicker`, `SlamInput` + 3D stack, and result screens for both Biboy and Tessie. |
+| **Low** | Match controller (`scripts/match/match_controller.gd`) | Enter the fiesta with 1 pog short of an opponent's `min_stake` and open the pre-match card: read `"The kagawad lends you 1 commons for this match."` | Fixed in `fix/qa-match-followups`: use `MenuScreen.commons(_lent.size())` so singular reads `"1 common"`. |
+| **Low** | Stake picker (`scripts/ui/stake_picker.gd`) | Trigger a stake refusal (`n=1`), then raise `n` via `+`, toggle a pog, or press `Auto-pick commons`: the old refusal text stayed visible until `Confirm` was pressed again. | Fixed in `fix/qa-match-followups`: clear `_refusal.text = ""` in `_on_amount_changed()`, `_on_toggle_changed()`, and `_on_auto_pick()`. |
+| **Low** | Match controller (`scripts/match/match_controller.gd`) | Play any non-tournament match in `court`, `school_yard`, `alley`, `creek`, or `hall`: the leave button always said `"Back to the street"`. | Fixed in `fix/qa-match-followups`: look up `SceneFlow.area_data(SceneFlow.current_area)` in `_leave_label()` so non-street areas read `"Back to the <area>"` (e.g. `"Back to the alley"`, `"Back to the barangay hall"`), keeping `"Back to the street"` on street/fallback and `"Back to the plaza"` in tournaments. |
+
+## Found, not fixed
+None — all 4 match-UI follow-ups from B2 were fixed and verified in `fix/qa-match-followups`.
 
 ## Checked and fine
 - Zero `SCRIPT ERROR`, `Parse Error`, or `SHADER` errors across every movie run and `tests/run.sh`.
@@ -39,5 +43,5 @@ Each has a regression test in `tests/test_qa_areas_bag.gd` (plus contract tests 
 ## Not checked
 - Full in-engine playthrough of post-game matches against rivals 1–6 (only Jun-Jun's post-game dialogue & pre-match card were visited in-engine; all post-game rematch rules and opponent templates are covered by `tests/test_postgame.gd`, `tests/test_hall.gd`, and `tests/test_qa_areas_finale.gd`).
 - Second resident NPCs per area (`court_kid_2`, `yard_kid_2`, `alley_kid_2`, `creek_kid_2`, `hall_kid_2`) in-engine (covered by `tests/test_npc.gd` and `tests/test_dialogue_balloon.gd`).
-- `max_stake` refusal lines in-engine and `TopPicker` 3D stack animations behind the unhidden `TopPicker` overlay.
+- `max_stake` refusal lines in-engine (covered in headless tests).
 - Physical controller hardware, audio output, mouse wheel/click, `1920×1080` in-motion runs, `Ending`'s 9-second auto-advance timer in-engine (covered by `tests/test_ending.gd`), and gameplay without `INKORIA.ttf` (covered in headless CI/tests).
