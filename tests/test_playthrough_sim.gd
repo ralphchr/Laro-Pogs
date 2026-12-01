@@ -29,8 +29,16 @@ const SHORT_SLAMS := 4
 const LONG_SLAMS := 8
 ## The one store slammer a "geared" player saves for.
 const IRON_ID := &"bakal"
-## The street has six junk pickups and no other area has any (scenes/overworld/street.tscn): all of them, once.
-const STREET_JUNK: Array[StringName] = [&"bote", &"dyaryo", &"tansan", &"bote", &"dyaryo", &"tansan"]
+## One-time junk pickups in each area (scenes/overworld/street.tscn and scenes/areas/*.tscn).
+const AREA_JUNK: Dictionary[StringName, Array] = {
+	&"street": [&"bote", &"dyaryo", &"tansan", &"bote", &"dyaryo", &"tansan"],
+	&"court": [&"bote", &"tansan", &"dyaryo"],
+	&"school_yard": [&"dyaryo", &"tansan", &"bote"],
+	&"alley": [&"tansan", &"bote"],
+	&"creek": [&"bote", &"dyaryo"],
+	&"hall": [],
+	&"plaza": [],
+}
 ## The most a pack's pogs can be worth (a legendary) beyond the price: the bound on overpaying.
 const MAX_OVERPAY := 30
 
@@ -118,6 +126,7 @@ var _nets := 0
 var _grinds := 0
 var _smallest := 0
 var _album_seen := 0
+var _junk_collected: Dictionary[StringName, bool] = {}
 var _saved_path := GameState.save_path
 
 
@@ -143,6 +152,7 @@ func play_run(seed_value: int, postgame_ids: Array[StringName], postgame_cap: in
 	_nets = 0
 	_grinds = 0
 	_album_seen = 0
+	_junk_collected.clear()
 	runs += 1
 	if round_trips:
 		GameState.save_path = TEMP_SAVE
@@ -150,7 +160,7 @@ func play_run(seed_value: int, postgame_ids: Array[StringName], postgame_cap: in
 	_smallest = GameState.bag.size()
 	_sample("start")
 	_check_gates()
-	_pick_up_street_junk()
+	_pick_up_area_junk(&"street")
 	var beaten := 0
 	for id: StringName in _story_order():
 		var area: StringName = RIVAL_AREA[id]
@@ -270,8 +280,9 @@ func _rematch(id: StringName, cap: int) -> void:
 
 # --- Between rivals ---
 
-## What a player does in an area before the rival: the residents once each, a pack or two, the slammer.
+## What a player does in an area before the rival: pick up and trade its junk once, play residents, buy packs/slammer.
 func _visit(area: StringName) -> void:
+	_pick_up_area_junk(area)
 	for id: StringName in RESIDENTS[area]:
 		_play_resident(id)
 	_buy_packs()
@@ -279,8 +290,14 @@ func _visit(area: StringName) -> void:
 	_shelve_rares()
 
 
-func _pick_up_street_junk() -> void:
-	for kind: StringName in STREET_JUNK:
+func _pick_up_area_junk(area: StringName) -> void:
+	if _junk_collected.get(area, false):
+		return
+	_junk_collected[area] = true
+	var items: Array = AREA_JUNK.get(area, [])
+	if items.is_empty():
+		return
+	for kind: StringName in items:
 		GameState.add_junk(kind)
 	var value := 0
 	for kind: StringName in GameState.junk:

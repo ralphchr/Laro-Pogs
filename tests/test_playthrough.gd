@@ -66,6 +66,30 @@ func test_other_seeds_and_styles_also_finish() -> void:
 		sim.finish()
 
 
+func test_area_junk_matches_scenes() -> void:
+	check_eq(Sim.AREA_JUNK.size(), Sim.OPEN_ORDER.size(), "AREA_JUNK covers every area in OPEN_ORDER")
+	var by_name := func(a: StringName, b: StringName) -> bool: return String(a) < String(b)
+	for area_id: StringName in Sim.OPEN_ORDER:
+		var data := SceneFlow.area_data(area_id)
+		check(data != null, "area data exists for %s" % area_id)
+		if data == null:
+			continue
+		var area := (load(data.scene_path) as PackedScene).instantiate() as AreaScene
+		check(area != null, "%s instantiates as AreaScene" % area_id)
+		if area == null:
+			continue
+		var actual: Array[StringName] = []
+		for node: Node in area.find_children("*", "Area3D", true, false):
+			if node is JunkPickup:
+				actual.append((node as JunkPickup).kind)
+		area.free()
+		var expected: Array[StringName] = []
+		expected.assign(Sim.AREA_JUNK.get(area_id, []))
+		actual.sort_custom(by_name)
+		expected.sort_custom(by_name)
+		check_eq(actual, expected, "AREA_JUNK[%s] matches JunkPickup nodes in %s" % [area_id, data.scene_path])
+
+
 func _play(seed_value: int) -> Sim:
 	var sim := Sim.new()
 	sim.round_trips = true
