@@ -241,7 +241,7 @@ func _plants() -> void:
 	var spots: Array[Vector3] = [
 		Vector3(-7.6, 0.0, -1.35), Vector3(-6.7, 0.0, -1.4), Vector3(-2.3, 0.0, -1.35), Vector3(2.6, 0.0, -1.4),
 		Vector3(3.0, 0.0, -1.3), Vector3(6.4, 0.0, -1.35),
-		Vector3(-5.8, 0.7, FRONT_WALL_Z), Vector3(-5.3, 0.7, FRONT_WALL_Z), Vector3(-1.1, 0.7, FRONT_WALL_Z),
+		Vector3(-5.8, 0.7, FRONT_WALL_Z), Vector3(-5.3, 0.7, FRONT_WALL_Z), Vector3(0.5, 0.7, FRONT_WALL_Z),
 		Vector3(4.2, 0.7, FRONT_WALL_Z), Vector3(4.7, 0.7, FRONT_WALL_Z), Vector3(5.2, 0.7, FRONT_WALL_Z)]
 	for index: int in spots.size():
 		_cut_out(cans[index % cans.size()], spots[index])
