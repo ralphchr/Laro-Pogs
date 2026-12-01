@@ -41,7 +41,7 @@ that changed anything, update the Status section of docs/HANDOFF.md and get it m
   4. Polish and release.
 
 ## Status (update this)
-_Last updated: 2026-11-30 by the coordinating session._
+_Last updated: 2026-12-01 by the coordinating session._
 
 **Merged on `main`:**
 - **Phase 1:** a playable match (rules, AI, slam input, 3D stack, tuning panel).
@@ -119,7 +119,12 @@ _Last updated: 2026-11-30 by the coordinating session._
 - **Balance applied (#64, report in `docs/BALANCE.md`):** fiesta entry fee 20 → 10 commons and a mixed field (3 rivals + 4 residents), which cut the fiesta grind about 70% (mean entries to win 4.2–4.3 for careful and bold play, 3.0 for geared); min stakes raised for Jun-Jun (3), Rina (5), Nonoy (5) and their post-game versions; harder post-game rematches (accuracy up for all six rivals), now a clean ladder. Match length sits on the GDD target (4.08–5.77 slams in bold play). **Not applied:** replaying ties and renewable junk (junk now exists in four more areas but is still a one-time supply), and blind pack pricing.
 - **Sign-off notes handled:** the HUD backdrop and the exit-sign wording are done (#65, #68). Still open: INKORIA has no `—` glyph, so empty bracket slots use the default font (readable).
 
-**Phase 5 progress (2026-12-01):** Task A onboarding and credits merged (#71: How to play and Credits screens from the title and the pause menu, real key bindings, one-time hints for the stake picker, bato-bato-pik and the slam; credits name INKORIA only when the font is present, with no author name yet). Task C ambient street games merged (#72: sipa on the court, holen and patintero in the school yard, teks in the alley, patintero at the plaza edge; background only, never playable; crouches are squashed sprites until the owner's art). **Task B whole-game QA is not done:** its first agent was stopped; its worktree `.claude/worktrees/agent-ad6dbe908f5e8cc7a` holds only a temporary driver (`qa_tmp/`, an edited `project.godot`), nothing committed. QA must also check: the hint strip against the slam power meter in a real match, and the plaza's and yard's ambient groups on screen.
+**Phase 5 complete (2026-12-01):** All Phase 5 tasks (onboarding #71, ambient street games #72, core-path QA #75/#76/#77, areas/finale QA #78, and match-UI QA follow-ups #79) are rebase-merged into `main` (`1fe1945`), CI and `tests/run.sh` green, with zero open severe/high bugs in `docs/QA.md` or `docs/QA-areas.md`.
+- **Task A (`feat/onboarding`, #71):** How to play and Credits screens from the title and pause menu, real key bindings from `InputMap`, one-time hints (`hint_stake`, `hint_hand`, `hint_slam`); Credits name INKORIA only when present.
+- **Task C (`feat/ambient-games`, #72):** Background looping ambient street-game groups (`court` `sipa`, `school_yard` `holen` and `patintero`, `alley` `teks`, `plaza` `patintero`); never playable, no collisions with player paths.
+- **Task B1 (`fix/qa-core`, #75, #76, #77; `docs/QA.md`):** Keyboard/controller core-path playthrough and save/load edge cases. Fixed SpinBox focus trap and added Esc/B back-out in `StakePicker`, controller New Game ("Jojo") on Title, slam hint positioning above the power meter, empty-name save rejection, and Esc/B leaving pre-match/result menus.
+- **Task B2 (`fix/qa-areas`, #78; `docs/QA-areas.md`):** Real-input playthroughs across BagScreen, all 7 areas/gates/exits/NPCs/outdoor junk/ambient groups, all 6 house-rule matches (`TWO_SLAMS`, `MISS_HANDS_STACK`, `DOUBLE_STACK`, `CHOOSE_TOP`, `TWO_SLAMS_MISS_HANDS`, `DOUBLE_CHOOSE_TOP`), the fiesta tournament start-to-finish (win, knocked-out, thin-bag lending), the 4-still ending (`Next`, `Skip`, one-shot guard), and post-game rematch check. Fixed `BagScreen` keyboard/controller `Sets` scrolling and `open_bag` (`Tab`/`I`/`Y`) toggle-close (resolving both B1 handoffs in `docs/QA.md`), and moved the alley front-wall potted plant clear of the `teks` ambient view.
+- **Match QA follow-ups (`fix/qa-match-followups`, #79):** Fixed all 4 B1-owned findings from `docs/QA-areas.md` — hid `TopPicker` on `order_chosen` (high bug verified visually on both Biboy and Tessie end-to-end), fixed `"1 common"` singular lent text, cleared stale `StakePicker` refusal text on amount/selection changes, and made non-tournament `_leave_label()` name the current area (`"Back to the alley"`, etc.).
 
 **Phase 5 (completion) started 2026-12-01.** The owner said to finish the game in the coordinator's terms. An audit found no tutorial or controls help, no credits (Dialogue Manager is MIT), no whole-game test through real inputs, and the GDD's ambient street games present only as piko. `docs/PHASE5.md` has three tasks on three branches: `feat/onboarding`, `feat/qa-playthrough`, `feat/ambient-games`. Still off limits: export, publishing, the owner's own art and sound.
 
@@ -127,17 +132,17 @@ _Last updated: 2026-11-30 by the coordinating session._
 
 **Known open points:**
 - **Balance:** the GDD's ~70% win-rate gate can't be reached by tuning, because ~17% of matches end in ties. Among decided matches a practiced player wins ~68%. The owner kept the current tuning; whether to count decided matches only is their call.
-- **Audio & hand play:** nobody has listened to the placeholder sounds or hand-played the full game from start to finish yet (only scripted visual sign-off and simulated playthrough runs).
+- **Audio & hand play:** nobody has listened to the placeholder sounds or hand-played the full game from start to finish yet (only scripted visual QA runs and simulated playthroughs).
 
 ## Next steps
-0. **Finish phase 5 Task B** (`docs/PHASE5.md`): whole-game QA through the real UI with keyboard and controller input, `docs/QA.md`, fixes for severe bugs. Then phase 5 is done.
-1. **The owner decides** (nothing here blocks building):
+1. **The owner decides** (Phases 1–5 code and QA are complete; nothing else blocks except owner assets/choices):
    - the remaining balance ideas (replay ties, renewable junk, blind pack price)
    - the provisional house rules (rivals 5 and 6, post-game), names and looks, and `CHOOSE_TOP` order
-   - the owner's own pog art (`PogData.face_texture`), recorded slam sounds (`audio/sfx/<id>.ogg`) and music (`audio/music/<track>.ogg`)
+   - whether to add pause/quit mid-match (noted as a minor owner call in `docs/QA.md`)
+   - the owner's own pog art (`PogData.face_texture`), sprite art for crouched ambient kids, recorded slam sounds (`audio/sfx/<id>.ogg`), and music (`audio/music/<track>.ogg`)
    - font licensing for a public or paid release (INKORIA's commercial licence, or another font)
    - **when to export** (`tools/export.sh`) and publish on itch.io. Nothing has been exported.
-2. **A hand playthrough by the owner** is the main thing missing: only scripted visual runs and simulations have exercised the whole game, and nobody has listened to the placeholder sounds.
+2. **A hand playthrough by the owner** to try the game feel and listen to the placeholder sounds.
 3. **After the owner's feedback:** apply changes as parallel agent branches, drop in the owner's art and audio, then export and publish when told.
 
 ## Autopilot prompt for the next session or account
