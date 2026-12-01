@@ -6,37 +6,37 @@ The owner (Ralph) is low on Claude usage, so Antigravity (Gemini agents) continu
 
 ```
 You continue my game Laro, Pogs! in C:\Users\Ralph\Documents\Laro, Pogs! (GitHub: ralphchr/Laro-Pogs),
-a single-player Godot 4.6.2 game (statically typed GDScript). A Claude Code session works on the same
-repo at the same time on a different task, so stay strictly inside your task's files.
+a single-player Godot 4.6.2 game (statically typed GDScript). Phases 1–5 are complete on main; remaining
+work waits on owner decisions/assets.
 
-READ FIRST: AGENTS.md, docs/ANTIGRAVITY.md (all of it), CLAUDE.md, docs/PHASE5.md (Task B), docs/HANDOFF.md.
-Run `git fetch && git checkout main && git pull` first.
+READ FIRST: AGENTS.md, docs/ANTIGRAVITY.md (all of it), CLAUDE.md, docs/PROGRESS.md, docs/HANDOFF.md,
+and docs/GDD.md.
+Run `git fetch && git checkout main && git pull` and verify the baseline with:
+GODOT="/c/Users/Ralph/Downloads/Godot_v4.6.2-stable_win64.exe/Godot_v4.6.2-stable_win64_console.exe" bash tests/run.sh
 
-YOUR TASK: Phase 5 Task B2 "areas and finale" in docs/PHASE5.md, branch fix/qa-areas. Play the game
-through its real UI with real input events (a temporary autoload driver, --write-movie frames you read
-yourself; never commit the driver or an edited project.godot): every area and its NPCs, one match per
-house rule (TWO_SLAMS, MISS_HANDS_STACK, DOUBLE_STACK, CHOOSE_TOP, TWO_SLAMS_MISS_HANDS,
-DOUBLE_CHOOSE_TOP), the fiesta tournament start to finish, the ending, and the plaza's and school
-yard's ambient street-game groups on screen. Write docs/QA-areas.md (what you ran, findings by
-severity with repro steps, what you fixed, what you could not check). Fix bugs only in the files your
-half owns (table in docs/PHASE5.md), each with a regression test in tests/test_qa_areas*.gd.
+YOUR TASK: Check docs/PROGRESS.md ("Remaining items") and docs/HANDOFF.md ("Next steps") together
+with my message to see what I authorized next. Do NOT start owner-gated items (balance changes,
+provisional rules/names/art/audio replacements, GDD §11, or exporting/publishing) unless I ask for
+them in this prompt or updated those docs. If nothing new is authorized yet, confirm main is clean and
+report which owner decisions/assets are waiting.
 
-HOW TO WORK (same rules as the Claude side, strict):
-- Use MULTIPLE AGENTS: in the Manager view, split your task into parallel agents (e.g. one per pair
-  of areas, one for the house-rule matches, one for the tournament and ending), each in its own
-  worktree. Combine their work on fix/qa-areas yourself.
-- Commit in GROUPS: a few meaningful commits (e.g. "QA report", "fixes in the court and yard",
-  "regression tests"), conventional messages. Not one commit per file, not one giant commit.
+HOW TO WORK (strict):
+- Use MULTIPLE AGENTS for non-trivial changes: split independent work into parallel agents (each in
+  its own worktree on a feat/<thing> or fix/<thing> branch) and combine/verify cleanly.
+- Commit in GROUPS: a few meaningful commits per branch (conventional messages), not one commit per
+  file and not one giant commit.
 - NO AI ATTRIBUTION, ever: no Co-Authored-By line (Gemini, Claude or any AI) in any commit, and no
   "Generated with" footer in the PR. Turn it off if your tool adds one. Check before pushing.
-- Never commit to main. Push fix/qa-areas, open a PR with `gh pr create --base main`, wait for green
-  CI, then STOP: the Claude Code session reviews and rebase-merges it. Never squash, never force-push.
+- Never commit to main. Branch from origin/main, push your branch, open a PR with `gh pr create --base main`,
+  wait for green CI (`gh run list` + `gh run watch`), and rebase-merge (`gh pr merge <n> --rebase --delete-branch`)
+  or stop for review if another session is coordinating. Never squash, never force-push.
 - Test before every commit:
   GODOT="/c/Users/Ralph/Downloads/Godot_v4.6.2-stable_win64.exe/Godot_v4.6.2-stable_win64_console.exe" bash tests/run.sh
+- Never commit a temporary visual-check driver or an edited project.godot.
 - All on-screen text English; text painted into the world stays Tagalog. Never commit the INKORIA
   font (assets/fonts/local/). Never export the game or touch itch.io. Never edit docs/GDD.md.
 - Edit files as UTF-8. Ask me before downloads or anything hard to undo.
-- When done, report the PR URL and the findings by severity.
+- When done, report the PR URL, test results, and any status updates to docs/HANDOFF.md / docs/PROGRESS.md.
 ```
 
 ## State (2026-12-01)
