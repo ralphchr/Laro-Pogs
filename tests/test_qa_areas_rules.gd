@@ -86,3 +86,115 @@ func test_top_picker_reorders_and_preserves_top_marker_up_to_eight_pogs() -> voi
 	picker._move(list.get_child(2) as Control, -1)
 	check_eq(picker.order()[1], pogs[2], "third pog moved up to second")
 	picker.free()
+
+
+func test_top_picker_hides_after_confirming_order_in_choose_top_matches() -> void:
+	for npc_id: StringName in [&"rival_4", &"rival_6"]:
+		GameState.new_game("Tester")
+		var npc := SceneFlow.npc_data(npc_id)
+		SceneFlow.current_npc = npc
+		SceneFlow.tournament_match = false
+		var root := (load("res://scenes/match/match.tscn") as PackedScene).instantiate()
+		var stake_picker := root.get_node("UI/StakePicker") as StakePicker
+		var top_picker := root.get_node("UI/TopPicker") as TopPicker
+		var hand_picker := root.get_node("UI/HandPicker") as HandPicker
+		stake_picker.notification(Node.NOTIFICATION_READY)
+		top_picker.notification(Node.NOTIFICATION_READY)
+		hand_picker.notification(Node.NOTIFICATION_READY)
+		root.notification(Node.NOTIFICATION_READY)
+		var stake_count := npc.opponent.min_stake * MatchRules.stake_size(npc.house_rule, 1)
+		var staked: Array[PogData] = []
+		staked.assign(GameState.bag.slice(0, stake_count))
+		root.call(&"_on_stake_chosen", staked)
+		check(top_picker.visible, "%s: TopPicker opens after stake" % npc_id)
+		(top_picker.get_node(^"%Confirm") as Button).pressed.emit()
+		check(not top_picker.visible, "%s: TopPicker hides after order_chosen" % npc_id)
+		check(hand_picker.visible, "%s: HandPicker opens cleanly after TopPicker hides" % npc_id)
+		SceneFlow.current_npc = null
+		root.free()
+	GameState.new_game("Luma")
+
+
+func test_tournament_lent_commons_text_uses_singular_and_plural() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1996
+	for lent_count: int in [1, 3]:
+		GameState.new_game("Kiko")
+		GameState.bag.append_array(PogCatalogue.commons(10))
+		var opponents := TournamentScreen.pick_opponents(TournamentScreen.residents(), rng)
+		check(GameState.enter_tournament(opponents, rng), "entered tournament")
+		var opp_id := GameState.tournament.opponent_for_player()
+		var npc := SceneFlow.npc_data(opp_id)
+		var keep := maxi(npc.opponent.min_stake - lent_count, 0)
+		GameState.bag.resize(keep)
+		SceneFlow.current_npc = npc
+		SceneFlow.tournament_match = true
+		var root := (load("res://scenes/match/match.tscn") as PackedScene).instantiate()
+		root.notification(Node.NOTIFICATION_READY)
+		var title := (root.get_node("UI/Menu/Panel/Box/Title") as Label).text
+		var expected := "The kagawad lends you %s for this match." % MenuScreen.commons(lent_count)
+		check(title.contains(expected), "lent=%d text: %s" % [lent_count, expected])
+		if lent_count == 1:
+			check(not title.contains("1 commons"), "no plural '1 commons'")
+		SceneFlow.current_npc = null
+		SceneFlow.tournament_match = false
+		root.free()
+	GameState.new_game("Luma")
+
+
+func test_stake_picker_clears_stale_refusal_when_stake_changes() -> void:
+	var picker := (load("res://scenes/ui/stake_picker.tscn") as PackedScene).instantiate() as StakePicker
+	picker.notification(Node.NOTIFICATION_READY)
+	picker.open(PogCatalogue.commons(5))
+	var refusal := picker.get_node(^"%Refusal") as Label
+	var amount := picker.get_node(^"%Amount") as SpinBox
+	var list := picker.get_node(^"%PogList") as VBoxContainer
+	var auto_pick := picker.get_node(^"%AutoPick") as Button
+
+	picker.show_refusal("Too small.")
+	check_eq(refusal.text, "Too small.", "refusal shown")
+	amount.value = 2
+	amount.value_changed.emit(2.0)
+	check_eq(refusal.text, "", "amount change clears refusal")
+
+	picker.show_refusal("Too small.")
+	var toggle := list.get_child(0) as CheckBox
+	toggle.button_pressed = true
+	toggle.toggled.emit(true)
+	check_eq(refusal.text, "", "pog toggle clears refusal")
+
+	picker.show_refusal("Too small.")
+	auto_pick.pressed.emit()
+	check_eq(refusal.text, "", "auto-pick clears refusal even when selection already matches")
+
+	picker.free()
+
+
+func test_leave_label_names_current_area_and_tournament_plaza() -> void:
+	SceneFlow.current_npc = null
+	SceneFlow.tournament_match = false
+	var root := (load("res://scenes/match/match.tscn") as PackedScene).instantiate()
+	root.notification(Node.NOTIFICATION_READY)
+	check_eq(root.call(&"_leave_label"), "Back to the opponents", "test mode label")
+
+	root.set(&"_story", true)
+	root.set(&"_tournament", false)
+	var expected_areas := {
+		&"street": "Back to the street",
+		&"court": "Back to the basketball court",
+		&"school_yard": "Back to the school yard",
+		&"alley": "Back to the alley",
+		&"creek": "Back to the creek",
+		&"hall": "Back to the barangay hall",
+		&"unknown_area": "Back to the street",
+	}
+	for area_id: StringName in expected_areas:
+		SceneFlow.current_area = area_id
+		check_eq(root.call(&"_leave_label"), expected_areas[area_id], "leave label for %s" % area_id)
+
+	root.set(&"_tournament", true)
+	SceneFlow.current_area = &"plaza"
+	check_eq(root.call(&"_leave_label"), "Back to the plaza", "tournament leave label")
+
+	SceneFlow.current_area = SceneFlow.STREET
+	root.free()
