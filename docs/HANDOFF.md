@@ -33,7 +33,7 @@ that changed anything, update the Status section of docs/HANDOFF.md and get it m
   ```bash
   GODOT="/c/Users/Ralph/Downloads/Godot_v4.6.2-stable_win64.exe/Godot_v4.6.2-stable_win64_console.exe" bash tests/run.sh
   ```
-- **Rules for agents:** `CLAUDE.md` (ownership table, conventions). **Task briefs:** `docs/tasks/`.
+- **Rules for agents:** `CLAUDE.md` (ownership table, conventions). **Progress snapshot:** `docs/PROGRESS.md`. **Task briefs:** `docs/tasks/`.
 - **Phases (GDD §10):**
   1. Match prototype: done.
   2. **Vertical slice: in progress.**
