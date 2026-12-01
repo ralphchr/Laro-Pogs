@@ -2,20 +2,48 @@ class_name BagScreen
 extends MenuScreen
 ## Owner: feat/screens. The Playing bag, the Album, the owned slammers (GDD §3.3, §5) and the album sets.
 
+const SETS_SCROLL_STEP := 36
+
 @onready var _header: Label = %Header
 @onready var _bag_title: Label = %BagTitle
 @onready var _bag: VBoxContainer = %BagList
 @onready var _album_title: Label = %AlbumTitle
 @onready var _album: VBoxContainer = %AlbumList
 @onready var _slammers: VBoxContainer = %SlammerList
+@onready var _sets_scroll: ScrollContainer = %SetsScroll
 @onready var _sets: VBoxContainer = %SetsList
 @onready var _set_message: Label = %SetMessage
+@onready var _close: Button = %Close
+
+
+func _ready() -> void:
+	super()
+	_sets_scroll.gui_input.connect(_on_sets_gui_input)
+	_sets_scroll.draw.connect(_draw_sets_focus)
+	_sets_scroll.focus_entered.connect(_sets_scroll.queue_redraw)
+	_sets_scroll.focus_exited.connect(_sets_scroll.queue_redraw)
 
 
 ## Shows the screen; a "Set complete" line from before the screen was open is shown now, once.
 func open() -> void:
 	_set_message.hide()
+	_sets_scroll.scroll_vertical = 0
 	super()
+
+
+func _input(event: InputEvent) -> void:
+	# Handle open_bag before Viewport's built-in ui_focus_next consumes Tab.
+	if visible and event.is_action_pressed(&"open_bag") and not event.is_echo():
+		accept_event()
+		close()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if visible and event.is_action_pressed(&"open_bag") and not event.is_echo():
+		accept_event()
+		close()
+		return
+	super(event)
 
 
 func _refresh() -> void:
@@ -51,7 +79,59 @@ func _refresh() -> void:
 		row.add_child(equip)
 		_slammers.add_child(row)
 	_show_sets()
-	_link_columns([_buttons_in(_bag), _buttons_in(_album), _buttons_in(_slammers)])
+	var bag_buttons := _buttons_in(_bag)
+	var album_buttons := _buttons_in(_album)
+	var slammer_buttons := _buttons_in(_slammers)
+	_link_columns([bag_buttons, album_buttons, slammer_buttons])
+	_link_sets_scroll(bag_buttons, album_buttons, slammer_buttons)
+
+
+func _link_sets_scroll(bag_buttons: Array[Node], album_buttons: Array[Node], slammer_buttons: Array[Node]) -> void:
+	if slammer_buttons.is_empty():
+		_sets_scroll.focus_neighbor_top = NodePath()
+	else:
+		var last_slammer := slammer_buttons.back() as Control
+		last_slammer.focus_neighbor_bottom = last_slammer.get_path_to(_sets_scroll)
+		_sets_scroll.focus_neighbor_top = _sets_scroll.get_path_to(last_slammer)
+	_sets_scroll.focus_neighbor_bottom = _sets_scroll.get_path_to(_close)
+	_close.focus_neighbor_top = _close.get_path_to(_sets_scroll)
+	var left_col: Array[Node] = album_buttons if not album_buttons.is_empty() else bag_buttons
+	if left_col.is_empty():
+		_sets_scroll.focus_neighbor_left = _sets_scroll.get_path_to(_sets_scroll)
+	else:
+		_sets_scroll.focus_neighbor_left = _sets_scroll.get_path_to(left_col.back() as Control)
+	_sets_scroll.focus_neighbor_right = _sets_scroll.get_path_to(_sets_scroll)
+
+
+func _on_sets_gui_input(event: InputEvent) -> void:
+	if not _sets_scroll.has_focus():
+		return
+	if event.is_action_pressed(&"ui_down", true) and _scroll_sets(SETS_SCROLL_STEP):
+		_sets_scroll.accept_event()
+	elif event.is_action_pressed(&"ui_up", true) and _scroll_sets(-SETS_SCROLL_STEP):
+		_sets_scroll.accept_event()
+
+
+func _scroll_sets(delta: int) -> bool:
+	var bar := _sets_scroll.get_v_scroll_bar()
+	var max_scroll := maxi(0, int(bar.max_value - bar.page))
+	var before := _sets_scroll.scroll_vertical
+	var target := clampi(before + delta, 0, max_scroll)
+	if target == before:
+		return false
+	_sets_scroll.scroll_vertical = target
+	return _sets_scroll.scroll_vertical != before
+
+
+func _draw_sets_focus() -> void:
+	if _sets_scroll.has_focus():
+		var style := get_theme_stylebox(&"focus", &"Button")
+		# Inset by the style's expand margin so ScrollContainer.clip_contents doesn't crop the ring.
+		var pad := Vector2(style.expand_margin_left, style.expand_margin_top)
+		var size := _sets_scroll.size - Vector2(
+			style.expand_margin_left + style.expand_margin_right,
+			style.expand_margin_top + style.expand_margin_bottom)
+		_sets_scroll.draw_style_box(style, Rect2(pad, size))
 
 
 ## One row per album set: its name and "have/need", or "Done" once its reward was given.
