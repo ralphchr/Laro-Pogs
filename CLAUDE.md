@@ -2,7 +2,7 @@
 
 ## Read first
 - **[docs/GDD.md](docs/GDD.md) is the law.** Build only what it describes. Its §11 cut list is forbidden: never add those features, not even "for later".
-- Current phase: **5 — completion** (after GDD §10's four phases). The plan and the three tasks are in [docs/PHASE5.md](docs/PHASE5.md). Build only your task. Art and sound made in code are PROVISIONAL stand-ins for the owner's own (GDD §7–§8).
+- **Status:** Phases 1–5 are complete on `main`; remaining work waits on owner decisions/assets in [docs/PROGRESS.md](docs/PROGRESS.md) and [docs/HANDOFF.md](docs/HANDOFF.md). Build only your task. Art and sound made in code are PROVISIONAL stand-ins for the owner's own (GDD §7–§8).
 - Your task brief, if you were given one, is in [docs/tasks/](docs/tasks/). It names the files you own.
 - **Using Antigravity or another non-Claude tool?** Start with [AGENTS.md](AGENTS.md) and [docs/ANTIGRAVITY.md](docs/ANTIGRAVITY.md): same rules, plus a paste-in prompt.
 - **Coordinating session** (not a branch agent)? Start with [docs/HANDOFF.md](docs/HANDOFF.md) and keep its Status section current: the owner switches Claude accounts often.
@@ -35,12 +35,14 @@ Tests extend `TestCase` and use `check()` / `check_eq()`. New logic needs tests 
 | `project.godot`, `tests/test_skeleton.gd` | integration | Project settings and contract tests. |
 | `docs/GDD.md` | the owner (Ralph) | Never edit. |
 
-**Phase 5 owners (these override the rows above for the files named; each task lists its exact files):**
+**Phase 5 owners (merged; kept for reference):**
 | Branch | Owns | Task |
 |---|---|---|
 | `feat/onboarding` | `scripts/menus/`, `scenes/menus/`, `tests/test_onboarding*.gd`, `tests/test_credits*.gd`, small additive edits to the title, the pause menu and the match controller's hint lines | `docs/PHASE5.md` Task A |
-| `feat/qa-playthrough` | `docs/QA.md`, `tests/test_qa*.gd`, bug fixes outside Tasks A and C's files | `docs/PHASE5.md` Task B |
 | `feat/ambient-games` | `scripts/overworld/ambient*.gd`, `scripts/art/ambient_textures.gd`, `tests/test_ambient*.gd`, placement lines in the court, yard, alley and plaza builders | `docs/PHASE5.md` Task C |
+| `fix/qa-core` | `docs/QA.md`, `tests/test_qa_core*.gd`, core-path & save/load fixes (`scripts/match/`, `scenes/match/`, `scripts/ui/`, `scenes/ui/`, `scripts/stack/`, `scripts/menus/`, `scenes/menus/`, `scripts/title/`, `scenes/title/`, `scripts/state/`, `scripts/flow/`, `scenes/flow/`) | `docs/PHASE5.md` Task B1 |
+| `fix/qa-areas` | `docs/QA-areas.md`, `tests/test_qa_areas*.gd`, area/screen/NPC/ending fixes (`scripts/overworld/`, `scripts/art/`, `scenes/areas/`, `scenes/overworld/`, `data/`, `dialogue/`, `scripts/npc/`, `scenes/npc/`, `scripts/screens/`, `scenes/screens/`, `scripts/ending/`, `scenes/ending/`) | `docs/PHASE5.md` Task B2 |
+| `fix/qa-match-followups` | `docs/QA-areas.md`, `scripts/match/match_controller.gd`, `scripts/ui/stake_picker.gd`, `tests/test_qa_areas_rules.gd` | `docs/QA-areas.md` follow-up |
 
 **Phase 4, wave B owners (these override the rows above for the files named; each brief lists its exact files):**
 | Branch | Owns | Brief |
