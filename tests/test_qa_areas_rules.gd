@@ -198,3 +198,80 @@ func test_leave_label_names_current_area_and_tournament_plaza() -> void:
 
 	SceneFlow.current_area = SceneFlow.STREET
 	root.free()
+
+
+func test_max_stake_refusal_contracts_across_all_rivals_normal_and_postgame() -> void:
+	for postgame: bool in [false, true]:
+		GameState.new_game("Tester")
+		GameState.bag.append_array(PogCatalogue.commons(25))
+		GameState.set_flag(Tournament.WON_FLAG, postgame)
+		for row: Array in EXPECTED_RIVALS:
+			var npc_id: StringName = row[0]
+			var base_npc := SceneFlow.npc_data(npc_id)
+			var npc := Match.effective_rules(base_npc, postgame)
+			var opp := npc.opponent
+			check(OpponentAI.accepts_stake(opp, opp.max_stake),
+				"%s (postgame=%s) accepts max_stake=%d" % [npc_id, str(postgame), opp.max_stake])
+			check(not OpponentAI.accepts_stake(opp, opp.max_stake + 1),
+				"%s (postgame=%s) refuses max_stake+1=%d" % [npc_id, str(postgame), opp.max_stake + 1])
+			check(not opp.refusal_too_big.is_empty(),
+				"%s (postgame=%s) has refusal_too_big text" % [npc_id, str(postgame)])
+
+			SceneFlow.current_npc = base_npc
+			SceneFlow.tournament_match = false
+			var root := (load("res://scenes/match/match.tscn") as PackedScene).instantiate()
+			var stake_picker := root.get_node("UI/StakePicker") as StakePicker
+			stake_picker.notification(Node.NOTIFICATION_READY)
+			root.notification(Node.NOTIFICATION_READY)
+			var per_n := MatchRules.stake_size(npc.house_rule, 1)
+			stake_picker.open(GameState.bag, per_n)
+			var over_n := opp.max_stake + 1
+			var over_pogs: Array[PogData] = []
+			over_pogs.assign(GameState.bag.slice(0, over_n * per_n))
+			root.call(&"_on_stake_chosen", over_pogs)
+			var refusal := stake_picker.get_node(^"%Refusal") as Label
+			check_eq(refusal.text, opp.refusal_too_big,
+				"%s (postgame=%s) shows refusal_too_big in StakePicker" % [npc_id, str(postgame)])
+			var amount := stake_picker.get_node(^"%Amount") as SpinBox
+			amount.value = opp.max_stake
+			amount.value_changed.emit(float(opp.max_stake))
+			check_eq(refusal.text, "",
+				"%s (postgame=%s) lowering n clears refusal_too_big" % [npc_id, str(postgame)])
+			SceneFlow.current_npc = null
+			root.free()
+	GameState.new_game("Luma")
+
+
+func test_second_resident_npcs_are_placed_with_opponents_and_compiled_dialogue() -> void:
+	const RESIDENTS: Array[Array] = [
+		[&"court_kid_2", &"court"],
+		[&"yard_kid_2", &"school_yard"],
+		[&"alley_kid_2", &"alley"],
+		[&"creek_kid_2", &"creek"],
+		[&"hall_kid_2", &"hall"],
+	]
+	for row: Array in RESIDENTS:
+		var npc_id: StringName = row[0]
+		var area_id: StringName = row[1]
+		var npc := SceneFlow.npc_data(npc_id)
+		check(npc != null, "%s loads" % npc_id)
+		if npc == null:
+			continue
+		check(not npc.is_rival, "%s is a resident, not a rival" % npc_id)
+		check(npc.opponent != null, "%s has an opponent template" % npc_id)
+		var path := "res://dialogue/%s.dialogue" % npc_id
+		var source := FileAccess.get_file_as_string(path)
+		check(source.contains("do SceneFlow.request_match(\"%s\")" % npc_id),
+			"%s dialogue can start match" % npc_id)
+		check(source.contains("=> END"), "%s dialogue ends cleanly on decline" % npc_id)
+		var compiled := DMCompiler.compile_string(source, path)
+		check_eq(compiled.errors.size(), 0, "%s.dialogue compiles cleanly" % npc_id)
+
+		var area := SceneFlow.area_data(area_id)
+		check(area != null, "%s area loads" % area_id)
+		if area == null:
+			continue
+		var scene := (load(area.scene_path) as PackedScene).instantiate()
+		check(scene.get_node_or_null(NodePath("NpcSpots/%s" % npc_id)) != null,
+			"%s has NpcSpots/%s" % [area_id, npc_id])
+		scene.free()

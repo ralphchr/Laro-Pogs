@@ -135,6 +135,42 @@ func test_rival_6_postgame_rematch_rules_and_dialogue() -> void:
 	check_eq(compiled.errors.size(), 0, "rival_6.dialogue compiles cleanly")
 
 
+func test_postgame_rematch_cards_show_harder_rules_for_all_six_rivals() -> void:
+	const EXPECTED_POSTGAME: Array[Array] = [
+		[&"rival_1", MatchEnums.HouseRule.TWO_SLAMS_MISS_HANDS, "two slams per turn, but a miss hands over the stack", "5–7 pogs per side"],
+		[&"rival_2", MatchEnums.HouseRule.TWO_SLAMS_MISS_HANDS, "two slams per turn, but a miss hands over the stack", "5–8 pogs per side"],
+		[&"rival_3", MatchEnums.HouseRule.DOUBLE_CHOOSE_TOP, "double stack, and you choose the top", "4–8 pogs per side"],
+		[&"rival_4", MatchEnums.HouseRule.DOUBLE_CHOOSE_TOP, "double stack, and you choose the top", "6–10 pogs per side"],
+		[&"rival_5", MatchEnums.HouseRule.DOUBLE_STACK, "double stack, twice the pogs each", "4–8 pogs per side"],
+		[&"rival_6", MatchEnums.HouseRule.DOUBLE_CHOOSE_TOP, "double stack, and you choose the top", "6–10 pogs per side"],
+	]
+	var Ctl := preload("res://scripts/match/match_controller.gd")
+	GameState.new_game("Kiko")
+	GameState.bag.append_array(PogCatalogue.commons(20))
+	for rival: int in range(1, 7):
+		GameState.set_flag(StringName("beat_rival_%d" % rival))
+	GameState.set_flag(Tournament.WON_FLAG)
+	for row: Array in EXPECTED_POSTGAME:
+		var npc_id: StringName = row[0]
+		var expected_rule: MatchEnums.HouseRule = row[1]
+		var expected_phrase: String = row[2]
+		var expected_stake: String = row[3]
+		var base_npc := SceneFlow.npc_data(npc_id)
+		var harder := Ctl.effective_rules(base_npc, true)
+		check_eq(harder.house_rule, expected_rule, "%s post-game house rule" % npc_id)
+		SceneFlow.current_npc = base_npc
+		SceneFlow.tournament_match = false
+		var root := (load("res://scenes/match/match.tscn") as PackedScene).instantiate()
+		root.notification(Node.NOTIFICATION_READY)
+		var card := (root.get_node("UI/Menu/Panel/Box/Title") as Label).text
+		check(card.contains("Harder rematch (you won the fiesta)"), "%s card marks harder rematch" % npc_id)
+		check(card.contains(expected_phrase), "%s card shows post-game rule: %s" % [npc_id, card])
+		check(card.contains(expected_stake), "%s card shows post-game stake range: %s" % [npc_id, card])
+		SceneFlow.current_npc = null
+		root.free()
+	GameState.new_game("Luma")
+
+
 func _spawn_tournament() -> TournamentScreen:
 	var screen := TOURNAMENT_SCENE.instantiate() as TournamentScreen
 	screen.notification(Node.NOTIFICATION_READY)
